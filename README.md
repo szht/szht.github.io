@@ -1,1 +1,5 @@
-# szht.github.io
+# hasany.me
+
+سایت پورتفولیو ساخته شده با Hugo.
+
+برای آپدیت محتوا فقط فایل‌های Markdown در پوشه `content/` رو ویرایش کن و push کن.

@@ -1,0 +1,33 @@
+baseURL: "https://hasany.me/"
+languageCode: "fa-ir"
+title: "زهرا حسنی"
+defaultContentLanguage: "fa"
+
+params:
+  description: "پورتفولیو شخصی، بلاگ و رزومه"
+  author: "زهرا حسنی"
+  email: "your.email@example.com"
+  github: "https://github.com/szht"
+
+menu:
+  main:
+    - name: "خانه"
+      url: "/"
+      weight: 1
+    - name: "درباره من"
+      url: "/about/"
+      weight: 2
+    - name: "پروژه‌ها"
+      url: "/projects/"
+      weight: 3
+    - name: "بلاگ"
+      url: "/blog/"
+      weight: 4
+    - name: "CV"
+      url: "/cv/"
+      weight: 5
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
