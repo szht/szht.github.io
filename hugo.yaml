@@ -1,5 +1,5 @@
 baseURL: "https://hasany.me/"
-title: "زهرا حسنی"
+title: "زهرا حسنی (را)"
 defaultContentLanguage: "fa"
 defaultContentLanguageInSubdir: false
 
@@ -21,7 +21,8 @@ languages:
       description: "Նկարներ և գրություններ Զահրա Հասանիի կողմից"
 
 params:
-  author: "زهرا حسنی"
+  author: "زهرا حسنی (را)"
+  email: "zahrahasanyt@gmail.com"
   github: "https://github.com/szht"
 
 menu:
