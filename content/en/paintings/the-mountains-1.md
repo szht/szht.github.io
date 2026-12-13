@@ -1,0 +1,13 @@
+---
+title: "The Mountains 1"
+date: 2026-12-13
+image: "/the-mountains-1.jpg"
+summary: "Oil and charcoal on compressed canvas board — 30 × 40 cm — 2026"
+medium: "Oil and charcoal on compressed canvas board"
+size: "30 × 40 cm"
+year: "2026"
+---
+
+Oil and charcoal on compressed canvas board  
+30 × 40 cm  
+2026
