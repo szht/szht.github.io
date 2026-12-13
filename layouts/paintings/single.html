@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="container">
+  <h1>{{ .Title }}</h1>
+  {{ if .Params.image }}
+  <div class="painting-full">
+    <div class="protected-image full" style="background-image: url('{{ .Params.image | absURL }}');"></div>
+  </div>
+  {{ end }}
+  <div class="painting-meta">
+    {{ if .Params.medium }}<p><strong>ماده:</strong> {{ .Params.medium }}</p>{{ end }}
+    {{ if .Params.size }}<p><strong>اندازه:</strong> {{ .Params.size }}</p>{{ end }}
+    {{ if .Params.year }}<p><strong>سال:</strong> {{ .Params.year }}</p>{{ end }}
+  </div>
+  {{ .Content }}
+</article>
+{{ end }}
