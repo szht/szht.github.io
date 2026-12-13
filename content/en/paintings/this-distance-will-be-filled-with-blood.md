@@ -1,13 +1,13 @@
 ---
-title: "این فاصله با خون پر خواهد شد"
+title: "This Distance Will Be Filled with Blood"
 date: 2026-12-13
 image: "/this-distance-will-be-filled-with-blood.jpg"
-summary: "اکرلیک و زغال روی مقوا — ۴۰ × ۳۰ cm — ۱۴۰۴ / 2025"
-medium: "اکرلیک و زغال روی مقوا"
+summary: "Acrylic and charcoal on cardboard — 40 × 30 cm — 2025"
+medium: "Acrylic and charcoal on cardboard"
 size: "40 × 30 cm"
-year: "1404 / 2025"
+year: "2025"
 ---
 
-اکرلیک و زغال روی مقوا  
-۴۰ × ۳۰ cm  
-۱۴۰۴ - ۲۰۲۵
+Acrylic and charcoal on cardboard  
+40 × 30 cm  
+2025
