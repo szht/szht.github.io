@@ -39,28 +39,36 @@
         <button id="theme-toggle" aria-label="Toggle theme">☾</button>
         <div class="langs">
           {{ $defaultLang := "fa" }}
+          {{ $currentLang := .Site.Language.Lang }}
+          {{ $currentPath := .RelPermalink }}
+          {{/* Strip current language prefix from path */}}
+          {{ $cleanPath := $currentPath }}
+          {{ if ne $currentLang $defaultLang }}
+            {{ $prefix := printf "/%s" $currentLang }}
+            {{ if hasPrefix $currentPath $prefix }}
+              {{ $cleanPath = strings.TrimPrefix $prefix $currentPath }}
+            {{ end }}
+          {{ end }}
+          {{ if not $cleanPath }}{{ $cleanPath = "/" }}{{ end }}
+
           {{ range .Site.Languages }}
             {{ $lang := . }}
-            {{ $url := "/" }}
-            {{ if ne $lang.Lang $defaultLang }}
-              {{ $url = printf "/%s/" $lang.Lang }}
-            {{ end }}
-            {{ $translated := false }}
+            {{ $url := $cleanPath }}
+            {{/* Prefer real translation if it exists */}}
             {{ range $.Translations }}
               {{ if eq .Language.Lang $lang.Lang }}
                 {{ $url = .RelPermalink }}
-                {{ $translated = true }}
               {{ end }}
             {{ end }}
-            {{ if not $translated }}
-              {{ $currentPath := $.RelPermalink }}
+            {{/* Otherwise build language-prefixed path */}}
+            {{ if not (eq $url .RelPermalink) }}
               {{ if ne $lang.Lang $defaultLang }}
-                {{ $url = printf "/%s%s" $lang.Lang $currentPath }}
+                {{ $url = printf "/%s%s" $lang.Lang $cleanPath }}
               {{ else }}
-                {{ $url = $currentPath }}
+                {{ $url = $cleanPath }}
               {{ end }}
             {{ end }}
-            <a href="{{ $url }}" {{ if eq $lang.Lang $.Site.Language.Lang }}class="active"{{ end }}>{{ $lang.LanguageName }}</a>
+            <a href="{{ $url }}" {{ if eq $lang.Lang $currentLang }}class="active"{{ end }}>{{ $lang.LanguageName }}</a>
           {{ end }}
         </div>
       </div>
