@@ -1,13 +1,13 @@
 ---
-title: "Vault"
+title: "طاق"
 date: 2026-12-13
 image: "/vault.jpg"
-summary: "Oil on board — 40 × 30 cm — 2026"
-medium: "Oil on board"
-size: "40 × 30 cm"
-year: "2026"
+summary: "رنگ روغن روی فیبر — ۳۰ × ۴۰ سانتی‌متر — ۱۴۰۵ / 2026"
+medium: "رنگ روغن روی فیبر"
+size: "30 × 40 cm"
+year: "1405 / 2026"
 ---
 
-Oil on board  
-40 × 30 cm  
-2026
+رنگ روغن روی فیبر  
+۳۰ × ۴۰ سانتی‌متر  
+۱۴۰۵ ـ ۲۰۲۶
