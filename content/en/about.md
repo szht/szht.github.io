@@ -1,9 +1,9 @@
 ---
-title: "About"
+title: "درباره من"
 ---
 
-<img src="/profile.jpg" alt="Zahra Hasany" style="width:200px;border-radius:12px;margin-bottom:1.5rem;">
+<img src="/profile.jpg" alt="زهرا حسنی" style="width:200px;border-radius:12px;margin-bottom:1.5rem;">
 
-I am Ra. I paint.
+«را» هستم. نقاشی می‌کنم.
 
-I studied Biotechnology and Graphic Design at university.
+در دانشگاه بیوتکنولوژی و طراحی گرافیک خواندم.
