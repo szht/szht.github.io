@@ -1,10 +1,10 @@
 ---
-title: "جنگل‌زده"
+title: "Jungle-Stricken"
 date: 2026-12-13
 weight: 100
 image: "/jungle-stricken.jpg"
-summary: "رنگ روغن روی بوم فشرده — ۴۰ × ۳۰ cm — ۱۴۰۵ / 2026"
-medium: "رنگ روغن روی بوم فشرده"
+summary: "Oil on canvas mounted on compressed board — 40 × 30 cm — 2026"
+medium: "Oil on canvas mounted on compressed board"
 size: "40 × 30 cm"
-year: "1405 / 2026"
+year: "2026"
 ---
