@@ -1,6 +1,29 @@
 {{ define "main" }}
+{{ $isPainting := or (eq .Section "paintings") (in .RelPermalink "/paintings/") }}
 <article class="container">
+  {{ if $isPainting }}
+  <a href="{{ "paintings/" | relLangURL }}" class="close-btn" aria-label="Close">×</a>
+  <h1>{{ .Title }}</h1>
+  {{ if .Params.image }}
+  <div class="painting-full">
+    <div class="protected-image full" style="background-image: url('{{ .Params.image | absURL }}');"></div>
+  </div>
+  {{ end }}
+  <div class="painting-meta">
+    {{ $lang := .Site.Language.Lang }}
+    {{ if .Params.medium }}
+      <p><strong>{{ if eq $lang "fa" }}ماده{{ else if eq $lang "hy" }}Նյութ{{ else }}Medium{{ end }}:</strong> {{ .Params.medium }}</p>
+    {{ end }}
+    {{ if .Params.size }}
+      <p><strong>{{ if eq $lang "fa" }}اندازه{{ else if eq $lang "hy" }}Չափս{{ else }}Size{{ end }}:</strong> {{ .Params.size }}</p>
+    {{ end }}
+    {{ if .Params.year }}
+      <p><strong>{{ if eq $lang "fa" }}سال{{ else if eq $lang "hy" }}Տարի{{ else }}Year{{ end }}:</strong> {{ .Params.year }}</p>
+    {{ end }}
+  </div>
+  {{ else }}
   <h1>{{ .Title }}</h1>
   {{ .Content }}
+  {{ end }}
 </article>
 {{ end }}
