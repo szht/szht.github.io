@@ -2,6 +2,8 @@
 <html lang="{{ .Site.Language.Lang }}" dir="{{ if eq .Site.Language.Lang `fa` }}rtl{{ else }}ltr{{ end }}">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" type="image/jpeg" href="/favicon.jpg">
+  <link rel="apple-touch-icon" href="/favicon.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="{{ if .Params.description }}{{ .Params.description }}{{ else if .Summary }}{{ .Summary }}{{ else }}{{ .Site.Params.description | default .Site.Title }}{{ end }}">
