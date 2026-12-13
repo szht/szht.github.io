@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Lang }}" dir="{{ if eq .Site.Language.Lang `fa` }}rtl{{ else }}ltr{{ end }}">
+{{ $lang := .Language.Lang }}{{ if or (in .RelPermalink "/en/") (eq $lang "en") }}{{ $lang = "en" }}{{ else if or (in .RelPermalink "/hy/") (eq $lang "hy") }}{{ $lang = "hy" }}{{ else }}{{ $lang = "fa" }}{{ end }}<html lang="{{ $lang }}" dir="{{ if eq $lang "fa" }}rtl{{ else }}ltr{{ end }}">
 <head>
   <meta charset="utf-8">
   <link rel="icon" type="image/jpeg" href="/favicon.jpg">
