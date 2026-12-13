@@ -193,3 +193,20 @@ footer {
   nav ul { order: 3; width: 100%; justify-content: center; margin-top: 0.5rem; gap: 1rem; }
   .hero h1 { font-size: 1.8rem; }
 }
+
+html[dir="ltr"] body,
+html[dir="ltr"] .container,
+html[dir="ltr"] .painting-meta,
+html[dir="ltr"] .painting-info,
+html[dir="ltr"] article {
+  text-align: left;
+  direction: ltr;
+}
+html[dir="rtl"] body,
+html[dir="rtl"] .container,
+html[dir="rtl"] .painting-meta,
+html[dir="rtl"] .painting-info,
+html[dir="rtl"] article {
+  text-align: right;
+  direction: rtl;
+}
