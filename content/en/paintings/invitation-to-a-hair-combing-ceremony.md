@@ -1,14 +1,14 @@
 ---
-title: "دعوت به مراسمِ شانه‌زنی"
+title: "Invitation to a Hair-Combing Ceremony"
 date: 2026-12-13
 weight: 40
 image: "/invitation-to-a-hair-combing-ceremony.jpg"
-summary: "رنگ روغن روی فیبر — ۴۰ × ۳۰ سانتی‌متر — ۱۴۰۵ / 2026"
-medium: "رنگ روغن روی فیبر"
-size: "40 × 30 cm"
-year: "1405 / 2026"
+summary: "Oil on board — 30 × 40 cm — 2026"
+medium: "Oil on board"
+size: "30 × 40 cm"
+year: "2026"
 ---
 
-رنگ روغن روی فیبر  
-۴۰ × ۳۰ سانتی‌متر  
-۱۴۰۵ ـ ۲۰۲۶
+Oil on board  
+30 × 40 cm  
+2026

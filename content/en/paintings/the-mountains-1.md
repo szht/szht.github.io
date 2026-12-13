@@ -1,14 +1,14 @@
 ---
-title: "کوهسار ۱"
+title: "The Mountains 1"
 date: 2026-12-13
 weight: 10
 image: "/the-mountains-1.jpg"
-summary: "رنگ‌ روغن و زغال روی بوم فشرده — ۴۰ × ۳۰ سانتی‌متر — ۱۴۰۵ / 2026"
-medium: "رنگ‌ روغن و زغال روی بوم فشرده"
-size: "40 × 30 cm"
-year: "1405 / 2026"
+summary: "Oil and charcoal on compressed canvas board — 30 × 40 cm — 2026"
+medium: "Oil and charcoal on compressed canvas board"
+size: "30 × 40 cm"
+year: "2026"
 ---
 
-رنگ‌ روغن و زغال روی بوم فشرده  
-۴۰ × ۳۰ سانتی‌متر  
-۱۴۰۵ - ۲۰۲۶
+Oil and charcoal on compressed canvas board  
+30 × 40 cm  
+2026

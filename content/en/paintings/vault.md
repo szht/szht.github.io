@@ -1,14 +1,14 @@
 ---
-title: "طاق"
+title: "Vault"
 date: 2026-12-13
 weight: 50
 image: "/vault.jpg"
-summary: "رنگ روغن روی فیبر — ۳۰ × ۴۰ سانتی‌متر — ۱۴۰۵ / 2026"
-medium: "رنگ روغن روی فیبر"
-size: "30 × 40 cm"
-year: "1405 / 2026"
+summary: "Oil on board — 40 × 30 cm — 2026"
+medium: "Oil on board"
+size: "40 × 30 cm"
+year: "2026"
 ---
 
-رنگ روغن روی فیبر  
-۳۰ × ۴۰ سانتی‌متر  
-۱۴۰۵ ـ ۲۰۲۶
+Oil on board  
+40 × 30 cm  
+2026
