@@ -2,6 +2,8 @@
 title: "رزومه"
 ---
 
+<img src="/profile.jpg" alt="زهرا حسنی" style="width:200px;border-radius:12px;margin-bottom:1.5rem;">
+
 ## درباره من
 
 «را» هستم. نقاشی می‌کنم.

@@ -1,9 +1,9 @@
 ---
-title: "درباره من"
+title: "About"
 ---
 
-اینجا یه معرفی کوتاه از خودت بنویس. می‌تونی این فایل رو هر وقت که خواستی ویرایش کنی.
+<img src="/profile.jpg" alt="Zahra Hasany" style="width:200px;border-radius:12px;margin-bottom:1.5rem;">
 
-- مهارت‌های اصلی
-- علایق
-- تجربه‌ها
+I am Ra. I paint.
+
+I studied Biotechnology and Graphic Design at university.
