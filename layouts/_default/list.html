@@ -1,9 +1,24 @@
 {{ define "main" }}
 <div class="container">
   <h1>{{ .Title }}</h1>
+  {{ if eq .Section "paintings" }}
+  <div class="gallery">
+    {{ range .Pages.ByWeight }}
+      <a href="{{ .RelPermalink }}" class="painting-card">
+        {{ if .Params.image }}
+        <div class="protected-image" style="background-image: url('{{ .Params.image | absURL }}');"></div>
+        {{ end }}
+        <div class="painting-info">
+          <h3>{{ .Title }}</h3>
+          <p>{{ .Summary }}</p>
+        </div>
+      </a>
+    {{ end }}
+  </div>
+  {{ else }}
   {{ .Content }}
   <div class="list">
-    {{ range .Pages }}
+    {{ range .Pages.ByDate.Reverse }}
       <a href="{{ .RelPermalink }}" class="card">
         <h2>{{ .Title }}</h2>
         <p>{{ .Summary }}</p>
@@ -11,5 +26,6 @@
       </a>
     {{ end }}
   </div>
+  {{ end }}
 </div>
 {{ end }}

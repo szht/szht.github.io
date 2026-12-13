@@ -8,7 +8,3 @@ medium: "Oil on board"
 size: "30 × 40 cm"
 year: "2026"
 ---
-
-Oil on board  
-30 × 40 cm  
-2026

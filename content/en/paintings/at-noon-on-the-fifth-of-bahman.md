@@ -8,7 +8,3 @@ medium: "Oil on canvas mounted on compressed board"
 size: "30 × 40 cm"
 year: "2026"
 ---
-
-Oil on canvas mounted on compressed board  
-30 × 40 cm  
-2026

@@ -8,7 +8,3 @@ medium: "Acrylic and charcoal on cardboard"
 size: "40 × 30 cm"
 year: "2025"
 ---
-
-Acrylic and charcoal on cardboard  
-40 × 30 cm  
-2025
