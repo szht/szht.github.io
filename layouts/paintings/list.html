@@ -2,7 +2,7 @@
 <div class="container">
   <h1>{{ .Title }}</h1>
   <div class="gallery">
-    {{ range .Pages.ByDate.Reverse }}
+    {{ range .Pages.ByWeight }}
       <a href="{{ .RelPermalink }}" class="painting-card">
         {{ if .Params.image }}
         <div class="protected-image" style="background-image: url('{{ .Params.image | absURL }}');"></div>
