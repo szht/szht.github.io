@@ -1,11 +1,11 @@
 {{ define "main" }}
 <section class="hero">
   <div class="container">
-    {{ .Content }}
-    <div class="actions">
-      <a href="/projects/" class="btn">پروژه‌ها</a>
-      <a href="/blog/" class="btn secondary">بلاگ</a>
-      <a href="/cv/" class="btn secondary">CV</a>
+    <h1>{{ if eq .Site.Language.Lang "fa" }}سلام، من زهرا هستم{{ else if eq .Site.Language.Lang "en" }}Hi, I'm Zahra{{ else }}Բարեւ, ես Զահրան եմ{{ end }}</h1>
+    <p>{{ if eq .Site.Language.Lang "fa" }}نقاش و نویسنده{{ else if eq .Site.Language.Lang "en" }}Painter & Writer{{ else }}Նկարիչ և գրող{{ end }}</p>
+    <div class="actions" style="margin-top:2rem;">
+      <a href="{{ "/paintings/" | relLangURL }}" class="btn">{{ if eq .Site.Language.Lang "fa" }}نقاشی‌ها{{ else if eq .Site.Language.Lang "en" }}Paintings{{ else }}Նկարներ{{ end }}</a>
+      <a href="{{ "/blog/" | relLangURL }}" class="btn secondary">{{ if eq .Site.Language.Lang "fa" }}بلاگ{{ else if eq .Site.Language.Lang "en" }}Blog{{ else }}Բլոգ{{ end }}</a>
     </div>
   </div>
 </section>

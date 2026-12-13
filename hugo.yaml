@@ -1,12 +1,27 @@
 baseURL: "https://hasany.me/"
-languageCode: "fa-ir"
 title: "زهرا حسنی"
 defaultContentLanguage: "fa"
+defaultContentLanguageInSubdir: false
+
+languages:
+  fa:
+    languageName: "فارسی"
+    weight: 1
+    params:
+      description: "نقاشی‌ها و نوشته‌های زهرا حسنی"
+  en:
+    languageName: "English"
+    weight: 2
+    params:
+      description: "Paintings and writings by Zahra Hasany"
+  hy:
+    languageName: "Հայերեն"
+    weight: 3
+    params:
+      description: "Նկարներ և գրություններ Զահրա Հասանիի կողմից"
 
 params:
-  description: "پورتفولیو شخصی، بلاگ و رزومه"
   author: "زهرا حسنی"
-  email: "zahrahasanyt@gmail.com"
   github: "https://github.com/szht"
 
 menu:
@@ -14,18 +29,19 @@ menu:
     - name: "خانه"
       url: "/"
       weight: 1
-    - name: "درباره من"
-      url: "/about/"
+      identifier: home
+    - name: "نقاشی‌ها"
+      url: "/paintings/"
       weight: 2
-    - name: "پروژه‌ها"
-      url: "/projects/"
-      weight: 3
+      identifier: paintings
     - name: "بلاگ"
       url: "/blog/"
-      weight: 4
-    - name: "CV"
+      weight: 3
+      identifier: blog
+    - name: "رزومه"
       url: "/cv/"
-      weight: 5
+      weight: 4
+      identifier: cv
 
 markup:
   goldmark:

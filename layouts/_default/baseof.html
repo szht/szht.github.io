@@ -1,21 +1,34 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="{{ .Site.Language.Lang }}" dir="{{ if eq .Site.Language.Lang `fa` }}rtl{{ else }}ltr{{ end }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ .Site.Params.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
+  <script>
+    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+  </script>
 </head>
 <body>
   <header>
     <nav>
-      <a href="/" class="logo">{{ .Site.Title }}</a>
+      <a href="{{ "/" | relLangURL }}" class="logo">{{ .Site.Title }}</a>
       <ul>
         {{ range .Site.Menus.main }}
-          <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
         {{ end }}
       </ul>
+      <div class="controls">
+        <button id="theme-toggle" aria-label="Toggle theme">☾</button>
+        <div class="langs">
+          {{ range .Site.Languages }}
+            <a href="{{ .Lang | relLangURL }}" {{ if eq .Lang $.Site.Language.Lang }}class="active"{{ end }}>{{ .LanguageName }}</a>
+          {{ end }}
+        </div>
+      </div>
     </nav>
   </header>
 
@@ -24,7 +37,21 @@
   </main>
 
   <footer>
-    <p>&copy; {{ now.Year }} {{ .Site.Title }} — ساخته شده با Hugo</p>
+    <p>&copy; {{ now.Year }} {{ .Site.Title }}</p>
   </footer>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('light');
+      localStorage.setItem('theme', document.documentElement.classList.contains('light') ? 'light' : 'dark');
+    });
+    // Basic image protection
+    document.addEventListener('contextmenu', e => {
+      if (e.target.closest('.protected-image')) e.preventDefault();
+    });
+    document.addEventListener('dragstart', e => {
+      if (e.target.closest('.protected-image')) e.preventDefault();
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="container">
+  <h1>{{ .Title }}</h1>
+  <div class="gallery">
+    {{ range .Pages }}
+      <div class="painting-card">
+        <div class="protected-image" style="background-image: url('{{ .Params.image }}');"></div>
+        <div class="painting-info">
+          <h3>{{ .Title }}</h3>
+          <p>{{ .Summary }}</p>
+        </div>
+      </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
