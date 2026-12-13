@@ -270,3 +270,55 @@ html[dir="rtl"] body, html[dir="rtl"] .container, html[dir="rtl"] .painting-meta
   .home-gallery-bg { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); }
   .hero-overlay h1 { font-size: 1.8rem; }
 }
+
+/* Force left alignment for English and Armenian */
+html[dir="ltr"] *,
+html[dir="ltr"] body,
+html[dir="ltr"] .container,
+html[dir="ltr"] .painting-meta,
+html[dir="ltr"] .painting-info,
+html[dir="ltr"] .painting-info h3,
+html[dir="ltr"] .painting-info p,
+html[dir="ltr"] article,
+html[dir="ltr"] .card,
+html[dir="ltr"] .card h2,
+html[dir="ltr"] .card p,
+html[dir="ltr"] .list,
+html[dir="ltr"] main,
+html[dir="ltr"] h1,
+html[dir="ltr"] h2,
+html[dir="ltr"] h3,
+html[dir="ltr"] p {
+  text-align: left !important;
+  direction: ltr !important;
+}
+
+/* Keep home hero centered */
+html[dir="ltr"] .hero-overlay,
+html[dir="ltr"] .hero-overlay h1,
+html[dir="ltr"] .hero-overlay .subtitle,
+html[dir="ltr"] .hero-center,
+html[dir="ltr"] .hero-center h1,
+html[dir="ltr"] .hero-center .subtitle {
+  text-align: center !important;
+}
+
+/* Force right alignment for Persian */
+html[dir="rtl"] *,
+html[dir="rtl"] body,
+html[dir="rtl"] .container,
+html[dir="rtl"] .painting-meta,
+html[dir="rtl"] .painting-info,
+html[dir="rtl"] article,
+html[dir="rtl"] .card,
+html[dir="rtl"] main {
+  text-align: right !important;
+  direction: rtl !important;
+}
+html[dir="rtl"] .hero-overlay,
+html[dir="rtl"] .hero-overlay h1,
+html[dir="rtl"] .hero-overlay .subtitle,
+html[dir="rtl"] .hero-center,
+html[dir="rtl"] .hero-center h1 {
+  text-align: center !important;
+}
