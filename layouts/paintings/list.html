@@ -3,7 +3,7 @@
   <h1>{{ .Title }}</h1>
   <div class="gallery">
     {{ range .Pages }}
-      <div class="painting-card">
+      <a href="{{ .RelPermalink }}" class="painting-card">
         {{ if .Params.image }}
         <div class="protected-image" style="background-image: url('{{ .Params.image | absURL }}');"></div>
         {{ end }}
@@ -11,7 +11,7 @@
           <h3>{{ .Title }}</h3>
           <p>{{ .Summary }}</p>
         </div>
-      </div>
+      </a>
     {{ end }}
   </div>
 </div>
