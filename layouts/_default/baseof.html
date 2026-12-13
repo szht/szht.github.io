@@ -38,37 +38,18 @@
       <div class="controls">
         <button id="theme-toggle" aria-label="Toggle theme">☾</button>
         <div class="langs">
-          {{ $defaultLang := "fa" }}
-          {{ $currentLang := .Site.Language.Lang }}
-          {{ $currentPath := .RelPermalink }}
-          {{/* Strip current language prefix from path */}}
-          {{ $cleanPath := $currentPath }}
-          {{ if ne $currentLang $defaultLang }}
-            {{ $prefix := printf "/%s" $currentLang }}
-            {{ if hasPrefix $currentPath $prefix }}
-              {{ $cleanPath = strings.TrimPrefix $prefix $currentPath }}
-            {{ end }}
-          {{ end }}
-          {{ if not $cleanPath }}{{ $cleanPath = "/" }}{{ end }}
-
           {{ range .Site.Languages }}
-            {{ $lang := . }}
-            {{ $url := $cleanPath }}
-            {{/* Prefer real translation if it exists */}}
+            {{ $langCode := .Lang }}
+            {{ $url := "/" }}
+            {{ if ne $langCode "fa" }}
+              {{ $url = printf "/%s/" $langCode }}
+            {{ end }}
             {{ range $.Translations }}
-              {{ if eq .Language.Lang $lang.Lang }}
-                {{ $url = .RelPermalink }}
+              {{ if eq .Language.Lang $langCode }}
+                {{ $url = .Permalink }}
               {{ end }}
             {{ end }}
-            {{/* Otherwise build language-prefixed path */}}
-            {{ if not (eq $url .RelPermalink) }}
-              {{ if ne $lang.Lang $defaultLang }}
-                {{ $url = printf "/%s%s" $lang.Lang $cleanPath }}
-              {{ else }}
-                {{ $url = $cleanPath }}
-              {{ end }}
-            {{ end }}
-            <a href="{{ $url }}" {{ if eq $lang.Lang $currentLang }}class="active"{{ end }}>{{ $lang.LanguageName }}</a>
+            <a href="{{ $url }}" {{ if eq $langCode $.Site.Language.Lang }}class="active"{{ end }}>{{ .LanguageName }}</a>
           {{ end }}
         </div>
       </div>
