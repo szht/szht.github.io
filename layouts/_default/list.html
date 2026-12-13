@@ -1,7 +1,8 @@
 {{ define "main" }}
 <div class="container">
   <h1>{{ .Title }}</h1>
-  {{ if eq .Section "paintings" }}
+  {{ $isPaintings := or (eq .Section "paintings") (in .RelPermalink "/paintings/") }}
+  {{ if $isPaintings }}
   <div class="gallery">
     {{ range .Pages.ByWeight }}
       <a href="{{ .RelPermalink }}" class="painting-card">
