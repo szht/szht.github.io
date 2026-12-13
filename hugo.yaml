@@ -24,6 +24,7 @@ params:
   author: "زهرا حسنی (را)"
   email: "zahrahasanyt@gmail.com"
   github: "https://github.com/szht"
+  description: "نقاشی‌ها و نوشته‌های زهرا حسنی (را)"
 
 menu:
   main:
@@ -43,6 +44,11 @@ menu:
       url: "/cv/"
       weight: 4
       identifier: cv
+
+sitemap:
+  changefreq: weekly
+  priority: 0.5
+  filename: sitemap.xml
 
 markup:
   goldmark:
