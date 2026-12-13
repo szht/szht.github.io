@@ -322,3 +322,33 @@ html[dir="rtl"] .hero-center,
 html[dir="rtl"] .hero-center h1 {
   text-align: center !important;
 }
+
+/* Light mode contrast fixes for home page */
+.light .hero-overlay {
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0.85));
+}
+.light .hero-overlay h1 {
+  color: #1a1b26;
+  text-shadow: none;
+}
+.light .hero-overlay .subtitle {
+  color: #0969da;
+  text-shadow: none;
+  font-weight: 600;
+}
+.light .hero-overlay .btn {
+  background: #0969da;
+  color: white;
+}
+.light .hero-overlay .btn.secondary {
+  background: white;
+  color: #0969da;
+  border: 2px solid #0969da;
+}
+.light .hero-overlay .btn.secondary:hover {
+  background: #0969da;
+  color: white;
+}
+.light .profile-img {
+  border-color: #0969da;
+}
