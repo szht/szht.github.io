@@ -38,13 +38,13 @@
       <div class="controls">
         <button id="theme-toggle" aria-label="Toggle theme">☾</button>
         <div class="langs">
+          {{ $defaultLang := "fa" }}
           {{ range .Site.Languages }}
             {{ $lang := . }}
             {{ $url := "/" }}
-            {{ if ne $lang.Lang $.Site.DefaultContentLanguage }}
+            {{ if ne $lang.Lang $defaultLang }}
               {{ $url = printf "/%s/" $lang.Lang }}
             {{ end }}
-            {{/* Try to find translated page */}}
             {{ $translated := false }}
             {{ range $.Translations }}
               {{ if eq .Language.Lang $lang.Lang }}
@@ -52,10 +52,9 @@
                 {{ $translated = true }}
               {{ end }}
             {{ end }}
-            {{/* If no translation, keep current path with new lang prefix */}}
             {{ if not $translated }}
               {{ $currentPath := $.RelPermalink }}
-              {{ if ne $lang.Lang $.Site.DefaultContentLanguage }}
+              {{ if ne $lang.Lang $defaultLang }}
                 {{ $url = printf "/%s%s" $lang.Lang $currentPath }}
               {{ else }}
                 {{ $url = $currentPath }}
