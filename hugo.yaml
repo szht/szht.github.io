@@ -35,7 +35,6 @@ languages:
           url: "/contact/"
           weight: 6
           identifier: contact
-
   en:
     languageName: "English"
     title: "Zahra Hasany (Ra)"
@@ -43,7 +42,6 @@ languages:
     params:
       description: "Paintings and writings by Zahra Hasany"
     menu:
-      main:
       main:
         - name: "Home"
           url: "/"
@@ -69,7 +67,6 @@ languages:
           url: "/contact/"
           weight: 6
           identifier: contact
-
   hy:
     languageName: "Հայերեն"
     title: "Զահրա Հասանի (Րա)"
@@ -90,10 +87,18 @@ languages:
           url: "/blog/"
           weight: 3
           identifier: blog
-        - name: "Կենսագրություն"
-          url: "/cv/"
+        - name: "Լուսանկարներ"
+          url: "/photos/"
           weight: 4
-          identifier: cv
+          identifier: photos
+        - name: "Իմ մասին"
+          url: "/about/"
+          weight: 5
+          identifier: about
+        - name: "Կապ"
+          url: "/contact/"
+          weight: 6
+          identifier: contact
 
 params:
   author: "زهرا حسنی (را)"
