@@ -1,5 +1,24 @@
 {{ define "main" }}
-<section class="hero-center">
+<div class="home-gallery-bg">
+  {{ $paintings := slice
+    "/the-mountains-1.jpg"
+    "/a-portrait-of-the-engineer-as-a-young-man.jpg"
+    "/in-the-mountains-of-rapture.jpg"
+    "/invitation-to-a-hair-combing-ceremony.jpg"
+    "/vault.jpg"
+    "/at-noon-on-the-fifth-of-bahman.jpg"
+    "/cut.jpg"
+    "/the-moment-of-a-secret-revealed.jpg"
+    "/lonely.jpg"
+    "/jungle-stricken.jpg"
+    "/i-had-run-through-the-indigo-turquoise-scent.jpg"
+    "/this-distance-will-be-filled-with-blood.jpg"
+  }}
+  {{ range $paintings }}
+  <div class="bg-tile" style="background-image: url('{{ . }}');"></div>
+  {{ end }}
+</div>
+<section class="hero-overlay">
   <div class="container">
     <img src="/profile.jpg" alt="{{ .Site.Title }}" class="profile-img">
     <h1>{{ if eq .Site.Language.Lang "fa" }}زهرا حسنی (را){{ else if eq .Site.Language.Lang "en" }}Zahra Hasany (Ra){{ else }}Զահրա Հասանի (Րա){{ end }}</h1>
