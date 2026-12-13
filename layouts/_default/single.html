@@ -10,15 +10,19 @@
   </div>
   {{ end }}
   <div class="painting-meta">
-    {{ $lang := .Site.Language.Lang }}
-    {{ if .Params.medium }}
-      <p><strong>{{ if eq $lang "fa" }}ماده{{ else if eq $lang "hy" }}Նյութ{{ else }}Medium{{ end }}:</strong> {{ .Params.medium }}</p>
-    {{ end }}
-    {{ if .Params.size }}
-      <p><strong>{{ if eq $lang "fa" }}اندازه{{ else if eq $lang "hy" }}Չափս{{ else }}Size{{ end }}:</strong> {{ .Params.size }}</p>
-    {{ end }}
-    {{ if .Params.year }}
-      <p><strong>{{ if eq $lang "fa" }}سال{{ else if eq $lang "hy" }}Տարի{{ else }}Year{{ end }}:</strong> {{ .Params.year }}</p>
+    {{ $path := .RelPermalink }}
+    {{ if in $path "/en/" }}
+      {{ if .Params.medium }}<p><strong>Medium:</strong> {{ .Params.medium }}</p>{{ end }}
+      {{ if .Params.size }}<p><strong>Size:</strong> {{ .Params.size }}</p>{{ end }}
+      {{ if .Params.year }}<p><strong>Year:</strong> {{ .Params.year }}</p>{{ end }}
+    {{ else if in $path "/hy/" }}
+      {{ if .Params.medium }}<p><strong>Նյութ:</strong> {{ .Params.medium }}</p>{{ end }}
+      {{ if .Params.size }}<p><strong>Չափս:</strong> {{ .Params.size }}</p>{{ end }}
+      {{ if .Params.year }}<p><strong>Տարի:</strong> {{ .Params.year }}</p>{{ end }}
+    {{ else }}
+      {{ if .Params.medium }}<p><strong>ماده:</strong> {{ .Params.medium }}</p>{{ end }}
+      {{ if .Params.size }}<p><strong>اندازه:</strong> {{ .Params.size }}</p>{{ end }}
+      {{ if .Params.year }}<p><strong>سال:</strong> {{ .Params.year }}</p>{{ end }}
     {{ end }}
   </div>
   {{ else }}
