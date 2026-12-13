@@ -64,14 +64,27 @@ nav a {
 nav a:hover { color: var(--accent-hover); }
 .controls { display: flex; align-items: center; gap: 0.75rem; }
 #theme-toggle {
-  background: transparent;
+  background: var(--bg-secondary);
   border: 1px solid var(--border);
   color: var(--text);
-  border-radius: 6px;
-  width: 36px;
-  height: 36px;
+  border-radius: 20px;
+  width: 56px;
+  height: 30px;
   cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  font-size: 0.85rem;
 }
+#theme-toggle .icon-sun,
+#theme-toggle .icon-moon {
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+.light #theme-toggle .icon-sun { opacity: 1; }
+html:not(.light) #theme-toggle .icon-moon { opacity: 1; }
 .langs { display: flex; gap: 0.25rem; }
 .langs a {
   padding: 0.3rem 0.6rem;
