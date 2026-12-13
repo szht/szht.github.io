@@ -39,19 +39,29 @@
         <button id="theme-toggle" aria-label="Toggle theme">☾</button>
         <div class="langs">
           {{ range .Site.Languages }}
-            {{ $lang := .Lang }}
+            {{ $lang := . }}
             {{ $url := "/" }}
-            {{ if ne $lang $.Site.DefaultContentLanguage }}
-              {{ $url = printf "/%s/" $lang }}
+            {{ if ne $lang.Lang $.Site.DefaultContentLanguage }}
+              {{ $url = printf "/%s/" $lang.Lang }}
             {{ end }}
-            {{ if .IsTranslated }}
-              {{ range $.Translations }}
-                {{ if eq .Language.Lang $lang }}
-                  {{ $url = .RelPermalink }}
-                {{ end }}
+            {{/* Try to find translated page */}}
+            {{ $translated := false }}
+            {{ range $.Translations }}
+              {{ if eq .Language.Lang $lang.Lang }}
+                {{ $url = .RelPermalink }}
+                {{ $translated = true }}
               {{ end }}
             {{ end }}
-            <a href="{{ $url }}" {{ if eq $lang $.Site.Language.Lang }}class="active"{{ end }}>{{ .LanguageName }}</a>
+            {{/* If no translation, keep current path with new lang prefix */}}
+            {{ if not $translated }}
+              {{ $currentPath := $.RelPermalink }}
+              {{ if ne $lang.Lang $.Site.DefaultContentLanguage }}
+                {{ $url = printf "/%s%s" $lang.Lang $currentPath }}
+              {{ else }}
+                {{ $url = $currentPath }}
+              {{ end }}
+            {{ end }}
+            <a href="{{ $url }}" {{ if eq $lang.Lang $.Site.Language.Lang }}class="active"{{ end }}>{{ $lang.LanguageName }}</a>
           {{ end }}
         </div>
       </div>
