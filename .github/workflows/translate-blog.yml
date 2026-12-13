@@ -1,0 +1,95 @@
+name: Translate Blog Posts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/blog/**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install deep-translator pyyaml
+
+      - name: Translate posts
+        run: |
+          python << 'PY'
+          import os
+          import re
+          from pathlib import Path
+          from deep_translator import GoogleTranslator
+
+          SRC_DIR = Path("content/blog")
+          LANGS = {"en": "en", "hy": "hy"}
+
+          def extract_frontmatter(content):
+              if content.startswith("---"):
+                  end = content.find("---", 3)
+                  if end != -1:
+                      return content[:end+3], content[end+3:]
+              return "", content
+
+          def translate_text(text, target):
+              if not text.strip():
+                  return text
+              try:
+                  return GoogleTranslator(source="fa", target=target).translate(text)
+              except Exception as e:
+                  print(f"Translation error: {e}")
+                  return text
+
+          for md in SRC_DIR.glob("*.md"):
+              if md.name == "_index.md":
+                  continue
+              content = md.read_text(encoding="utf-8")
+              front, body = extract_frontmatter(content)
+
+              for lang_code, target in LANGS.items():
+                  out_dir = Path(f"content/{lang_code}/blog")
+                  out_dir.mkdir(parents=True, exist_ok=True)
+                  out_path = out_dir / md.name
+
+                  # Translate body
+                  translated_body = translate_text(body, target)
+
+                  # Simple title translation from frontmatter if present
+                  new_front = front
+                  if "title:" in front:
+                      m = re.search(r'title:\s*["\']?(.*?)["\']?\s*$', front, re.M)
+                      if m:
+                          orig_title = m.group(1)
+                          trans_title = translate_text(orig_title, target)
+                          new_front = re.sub(r'(title:\s*["\']?)(.*?)(["\']?\s*$)', 
+                                             f'\\1{trans_title}\\3', front, count=1, flags=re.M)
+
+                  final = new_front + "\n" + translated_body
+                  out_path.write_text(final, encoding="utf-8")
+                  print(f"Translated {md.name} -> {out_path}")
+
+          print("Done")
+          PY
+
+      - name: Commit translations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add content/en/blog content/hy/blog
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Auto-translate blog posts to English and Armenian"
+            git push
+          fi
