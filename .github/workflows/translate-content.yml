@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies
         run: pip install openai
 
-      - name: Translate with GitHub Models
+      - name: Translate with GitHub Models (gpt-4o)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -56,12 +56,12 @@ jobs:
                   return text
               try:
                   resp = client.chat.completions.create(
-                      model="gpt-4o-mini",
+                      model="gpt-4o",
                       messages=[
-                          {"role": "system", "content": f"You are a professional translator. Translate the following Persian text to {target_lang}. Keep the original meaning, tone, and style as natural as possible. Preserve any markdown formatting, links, and structure. Do not add explanations."},
+                          {"role": "system", "content": f"You are a professional literary translator. Translate the following Persian text to {target_lang}. Keep the original meaning, tone, and artistic style as natural as possible. Preserve any markdown formatting, links, and structure exactly. Do not add explanations or extra text."},
                           {"role": "user", "content": text}
                       ],
-                      temperature=0.3,
+                      temperature=0.2,
                   )
                   return resp.choices[0].message.content.strip()
               except Exception as e:
@@ -110,7 +110,7 @@ jobs:
                   out_path.write_text(final.strip() + "\n", encoding="utf-8")
                   print(f"  -> {out_path}")
 
-          print("High-quality AI translation complete")
+          print("High-quality AI translation (gpt-4o) complete")
           PY
 
       - name: Commit translations
@@ -121,6 +121,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No translation changes"
           else
-            git commit -m "Auto-translate content with AI (English + Armenian)"
+            git commit -m "Auto-translate content with gpt-4o (English + Armenian)"
             git push
           fi
