@@ -1,0 +1,114 @@
+name: Translate All Content
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**.md'
+      - '!content/en/**'
+      - '!content/hy/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install deep-translator pyyaml
+
+      - name: Translate all Persian content
+        run: |
+          python << 'PY'
+          import os, re
+          from pathlib import Path
+          from deep_translator import GoogleTranslator
+
+          # Higher quality: translate in larger coherent chunks and preserve structure
+          SRC_ROOT = Path("content")
+          LANGS = {"en": "en", "hy": "hy"}
+
+          def extract_frontmatter(content):
+              if content.startswith("---"):
+                  end = content.find("---", 3)
+                  if end != -1:
+                      return content[:end+3], content[end+3:].lstrip("\n")
+              return "", content
+
+          def translate_chunk(text, target):
+              text = text.strip()
+              if not text or len(text) < 2:
+                  return text
+              try:
+                  # Google Translate is used; for higher quality later we can switch to DeepL/LLM with a secret
+                  return GoogleTranslator(source="fa", target=target).translate(text)
+              except Exception as e:
+                  print(f"  Translation failed: {e}")
+                  return text
+
+          def translate_frontmatter(front, target):
+              if not front:
+                  return front
+              lines = front.splitlines()
+              new_lines = []
+              for line in lines:
+                  if line.startswith("title:") or line.startswith("description:"):
+                      m = re.match(r'(title:|description:)\s*["\']?(.*?)["\']?\s*$', line)
+                      if m:
+                          key, val = m.group(1), m.group(2)
+                          if val and not val.startswith("http"):
+                              translated = translate_chunk(val, target)
+                              new_lines.append(f'{key} "{translated}"')
+                              continue
+                  new_lines.append(line)
+              return "\n".join(new_lines)
+
+          # Collect source markdown files (skip language folders and _index if needed)
+          sources = []
+          for p in SRC_ROOT.rglob("*.md"):
+              rel = p.relative_to(SRC_ROOT)
+              if rel.parts and rel.parts[0] in ("en", "hy"):
+                  continue
+              if p.name == "_index.md":
+                  continue
+              sources.append(p)
+
+          for src in sources:
+              print(f"Processing {src}")
+              content = src.read_text(encoding="utf-8")
+              front, body = extract_frontmatter(content)
+
+              for lang_code, target in LANGS.items():
+                  out_path = Path("content") / lang_code / src.relative_to(SRC_ROOT)
+                  out_path.parent.mkdir(parents=True, exist_ok=True)
+
+                  t_front = translate_frontmatter(front, target)
+                  t_body = translate_chunk(body, target) if body.strip() else body
+
+                  final = t_front + "\n\n" + t_body if t_front else t_body
+                  out_path.write_text(final.strip() + "\n", encoding="utf-8")
+                  print(f"  -> {out_path}")
+
+          print("Translation complete")
+          PY
+
+      - name: Commit translations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/en content/hy
+          if git diff --staged --quiet; then
+            echo "No translation changes"
+          else
+            git commit -m "Auto-translate content to English and Armenian"
+            git push
+          fi
