@@ -1,10 +1,10 @@
 ---
-title: "A Portrait of the Engineer as a Young Man"
+title: "سیمای مرد مهندس در جوانی"
 date: 2026-12-13
 weight: 20
 image: "/a-portrait-of-the-engineer-as-a-young-man.jpg"
-summary: "Oil and charcoal on compressed canvas board — 40 × 30 cm — 2026"
-medium: "Oil and charcoal on compressed canvas board"
-size: "40 × 30 cm"
-year: "2026"
+summary: "رنگ‌ روغن و زغال روی بوم فشرده — ۳۰ × ۴۰ سانتی‌متر — ۱۴۰۵ / 2026"
+medium: "رنگ‌ روغن و زغال روی بوم فشرده"
+size: "30 × 40 cm"
+year: "1405 / 2026"
 ---
