@@ -1,7 +1,7 @@
 ---
 title: "Այս հեռավորությունը կլցվի արյունով"
 date: 2026-12-13
-image: "/images/this-distance-will-be-filled-with-blood.jpg"
+image: "/this-distance-will-be-filled-with-blood.jpg"
 summary: "Ակրիլ և ածուխ ստվարաթուղթի վրա — 40 × 30 cm — 2025"
 medium: "Ակրիլ և ածուխ ստվարաթուղթի վրա"
 size: "40 × 30 cm"
