@@ -5,8 +5,8 @@
   --text: #c0caf5;
   --text-bright: #ffffff;
   --muted: #9aa5ce;
-  --accent: #f7768e;
-  --accent-hover: #ff9e64;
+  --accent: #58a6ff;
+  --accent-hover: #79c0ff;
   --border: #414868;
   --max-width: 1100px;
 }
@@ -17,8 +17,8 @@
   --text: #1a1b26;
   --text-bright: #1a1b26;
   --muted: #6c7086;
-  --accent: #d73a49;
-  --accent-hover: #cb2431;
+  --accent: #0969da;
+  --accent-hover: #0550ae;
   --border: #e1e4e8;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
