@@ -1,4 +1,4 @@
-name: Translate All Content
+name: Translate All Content (High Quality)
 
 on:
   push:
@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  models: read
 
 jobs:
   translate:
@@ -24,18 +25,24 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install deep-translator pyyaml
+        run: pip install openai
 
-      - name: Translate all Persian content
+      - name: Translate with GitHub Models
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python << 'PY'
           import os, re
           from pathlib import Path
-          from deep_translator import GoogleTranslator
+          from openai import OpenAI
 
-          # Higher quality: translate in larger coherent chunks and preserve structure
+          client = OpenAI(
+              base_url="https://models.inference.ai.azure.com",
+              api_key=os.environ["GITHUB_TOKEN"],
+          )
+
           SRC_ROOT = Path("content")
-          LANGS = {"en": "en", "hy": "hy"}
+          LANGS = {"en": "English", "hy": "Armenian"}
 
           def extract_frontmatter(content):
               if content.startswith("---"):
@@ -44,18 +51,24 @@ jobs:
                       return content[:end+3], content[end+3:].lstrip("\n")
               return "", content
 
-          def translate_chunk(text, target):
-              text = text.strip()
-              if not text or len(text) < 2:
+          def ai_translate(text, target_lang):
+              if not text.strip():
                   return text
               try:
-                  # Google Translate is used; for higher quality later we can switch to DeepL/LLM with a secret
-                  return GoogleTranslator(source="fa", target=target).translate(text)
+                  resp = client.chat.completions.create(
+                      model="gpt-4o-mini",
+                      messages=[
+                          {"role": "system", "content": f"You are a professional translator. Translate the following Persian text to {target_lang}. Keep the original meaning, tone, and style as natural as possible. Preserve any markdown formatting, links, and structure. Do not add explanations."},
+                          {"role": "user", "content": text}
+                      ],
+                      temperature=0.3,
+                  )
+                  return resp.choices[0].message.content.strip()
               except Exception as e:
-                  print(f"  Translation failed: {e}")
+                  print(f"AI translation error: {e}")
                   return text
 
-          def translate_frontmatter(front, target):
+          def translate_frontmatter(front, target_lang):
               if not front:
                   return front
               lines = front.splitlines()
@@ -66,13 +79,12 @@ jobs:
                       if m:
                           key, val = m.group(1), m.group(2)
                           if val and not val.startswith("http"):
-                              translated = translate_chunk(val, target)
+                              translated = ai_translate(val, target_lang)
                               new_lines.append(f'{key} "{translated}"')
                               continue
                   new_lines.append(line)
               return "\n".join(new_lines)
 
-          # Collect source markdown files (skip language folders and _index if needed)
           sources = []
           for p in SRC_ROOT.rglob("*.md"):
               rel = p.relative_to(SRC_ROOT)
@@ -87,18 +99,18 @@ jobs:
               content = src.read_text(encoding="utf-8")
               front, body = extract_frontmatter(content)
 
-              for lang_code, target in LANGS.items():
+              for lang_code, target_lang in LANGS.items():
                   out_path = Path("content") / lang_code / src.relative_to(SRC_ROOT)
                   out_path.parent.mkdir(parents=True, exist_ok=True)
 
-                  t_front = translate_frontmatter(front, target)
-                  t_body = translate_chunk(body, target) if body.strip() else body
+                  t_front = translate_frontmatter(front, target_lang)
+                  t_body = ai_translate(body, target_lang) if body.strip() else body
 
                   final = t_front + "\n\n" + t_body if t_front else t_body
                   out_path.write_text(final.strip() + "\n", encoding="utf-8")
                   print(f"  -> {out_path}")
 
-          print("Translation complete")
+          print("High-quality AI translation complete")
           PY
 
       - name: Commit translations
@@ -109,6 +121,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No translation changes"
           else
-            git commit -m "Auto-translate content to English and Armenian"
+            git commit -m "Auto-translate content with AI (English + Armenian)"
             git push
           fi
