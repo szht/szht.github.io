@@ -1,18 +1,18 @@
 ---
-title: "CV"
+title: "رزومه"
 ---
 
-## About
+## درباره من
 
-I'm Ra. I paint.
+«را» هستم. نقاشی می‌کنم.
 
-I studied Biotechnology and Graphic Design at university.
+در دانشگاه بیوتکنولوژی و طراحی گرافیک خواندم.
 
-## Contact
+## تماس
 
-Email: [zahrahasanyt@gmail.com](mailto:zahrahasanyt@gmail.com)
+ایمیل: [zahrahasanyt@gmail.com](mailto:zahrahasanyt@gmail.com)
 
-## Education
+## تحصیلات
 
-- Biotechnology
-- Graphic Design
+- بیوتکنولوژی
+- طراحی گرافیک
