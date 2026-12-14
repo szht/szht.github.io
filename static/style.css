@@ -651,3 +651,31 @@ body:has(.contact-page) footer {
     padding: 1rem;
   }
 }
+
+/* Force contact footer visible */
+body:has(.contact-page) {
+  height: calc(100dvh - 50px);
+  max-height: calc(100dvh - 50px);
+  overflow: hidden;
+}
+body:has(.contact-page) main {
+  flex: 1;
+  overflow: hidden;
+}
+body:has(.contact-page) footer {
+  display: block !important;
+  visibility: visible !important;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 20;
+}
+@media (max-width: 700px) {
+  body:has(.contact-page) {
+    height: calc(100dvh - 70px);
+    max-height: calc(100dvh - 70px);
+  }
+  .contact-page {
+    min-height: auto;
+    padding: 1rem;
+  }
+}
