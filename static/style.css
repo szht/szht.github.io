@@ -596,3 +596,16 @@ body:has(.contact-page) footer {
     transform: translateY(20px);
   }
 }
+
+/* Lower the footer on mobile home page */
+@media (max-width: 700px) {
+  body:has(.hero-overlay) footer {
+    padding: 0.6rem 1rem;
+    padding-bottom: max(env(safe-area-inset-bottom), 8px);
+    margin-bottom: 0;
+  }
+  body:has(.hero-overlay) {
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+}
