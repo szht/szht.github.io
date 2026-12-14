@@ -553,3 +553,36 @@ body:has([href*="mailto"]) footer {
   flex-shrink: 0;
   padding-bottom: env(safe-area-inset-bottom, 16px);
 }
+
+.contact-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100dvh - 160px);
+  text-align: center;
+  padding: 2rem;
+}
+.contact-page h1 {
+  margin-bottom: 1.5rem;
+}
+.contact-page p {
+  display: block;
+  margin: 0.75rem 0;
+}
+body:has(.contact-page) {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+body:has(.contact-page) main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body:has(.contact-page) footer {
+  flex-shrink: 0;
+  padding-bottom: max(env(safe-area-inset-bottom), 20px);
+}
