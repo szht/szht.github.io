@@ -465,3 +465,27 @@ html[dir="rtl"] .hero-overlay h1 {
 .container a:not(.btn):not(.painting-card):not(.card):hover {
   color: var(--accent-hover);
 }
+
+/* Home page fits viewport without scroll */
+body:has(.hero-overlay) {
+  height: 100vh;
+  overflow: hidden;
+}
+body:has(.hero-overlay) main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+body:has(.hero-overlay) .hero-overlay {
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+}
+body:has(.hero-overlay) footer {
+  flex-shrink: 0;
+}
+body:has(.hero-overlay) header {
+  flex-shrink: 0;
+}
