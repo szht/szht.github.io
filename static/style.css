@@ -215,6 +215,7 @@ main { flex: 1; }
 .close-btn:hover { border-color: var(--accent); color: var(--accent); }
 html[dir="rtl"] .close-btn { right: auto; left: 1rem; }
 footer {
+  flex-shrink: 0;
   position: relative;
   z-index: 10;
   text-align: center;
@@ -468,8 +469,9 @@ html[dir="rtl"] .hero-overlay h1 {
 
 /* Home page fits viewport without scroll */
 body:has(.hero-overlay) {
+  min-height: 100vh;
   height: 100vh;
-  overflow: hidden;
+  overflow: auto;
 }
 body:has(.hero-overlay) main {
   flex: 1;
