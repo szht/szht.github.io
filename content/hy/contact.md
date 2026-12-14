@@ -2,6 +2,6 @@
 title: "Կապ"
 ---
 
-Կարող եք կապվել ինձ հետ հետևյալ էլ. փոստով.
+Կարող եք կապվել ինձ հետ:
 
-**Էլ. փոստ:** [zahrahasanyt@gmail.com](mailto:zahrahasanyt@gmail.com)
+**[zahrahasanyt@gmail.com](mailto:zahrahasanyt@gmail.com)**

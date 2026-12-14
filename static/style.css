@@ -514,3 +514,17 @@ body:has(.hero-overlay) footer {
     padding-bottom: 16px;
   }
 }
+
+/* Center contact page content */
+body:has([href*="mailto"]) main,
+article:has([href*="mailto"]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 200px);
+  text-align: center;
+}
+article:has([href*="mailto"]) .container,
+body:has([href*="mailto"]) .container {
+  text-align: center;
+}
