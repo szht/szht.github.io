@@ -430,7 +430,7 @@ html[dir="rtl"] .hero-overlay .actions {
 }
 html[dir="rtl"] .lang-menu { right: auto; left: 0; }
 .lang-dropdown:hover .lang-menu,
-.lang-menu.open,
+.lang-menu[style*="block"],
 .lang-dropdown:focus-within .lang-menu {
   display: block;
 }
@@ -469,9 +469,11 @@ html[dir="rtl"] .hero-overlay h1 {
 
 /* Home page fits viewport without scroll */
 body:has(.hero-overlay) {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   height: 100vh;
-  overflow: auto;
+  overflow: hidden;
 }
 body:has(.hero-overlay) main {
   flex: 1;
