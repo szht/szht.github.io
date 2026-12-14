@@ -352,3 +352,17 @@ html[dir="rtl"] .hero-center h1 {
 .light .profile-img {
   border-color: #0969da;
 }
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-bottom: 0.75rem;
+}
+.social-icons a {
+  color: var(--muted);
+  transition: color 0.15s;
+}
+.social-icons a:hover {
+  color: var(--accent);
+}
