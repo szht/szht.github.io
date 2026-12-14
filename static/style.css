@@ -32,6 +32,7 @@ body {
   flex-direction: column;
 }
 html[dir="rtl"] body { font-family: "Vazirmatn", "Inter", system-ui, sans-serif; }
+html[dir="ltr"] body { font-family: "Inter", system-ui, sans-serif; }
 header {
   background: var(--bg);
   border-bottom: 1px solid var(--border);
@@ -224,6 +225,7 @@ footer {
 }
 html[dir="ltr"] body, html[dir="ltr"] .container, html[dir="ltr"] .painting-meta, html[dir="ltr"] article { text-align: left; direction: ltr; }
 html[dir="rtl"] body, html[dir="rtl"] .container, html[dir="rtl"] .painting-meta, html[dir="rtl"] article { text-align: right; direction: rtl; }
+html[dir="ltr"] body { font-family: "Inter", system-ui, sans-serif; }
 @media (max-width: 700px) {
   nav { flex-wrap: wrap; }
   nav ul { order: 3; width: 100%; justify-content: center; margin-top: 0.5rem; gap: 1rem; }
@@ -308,6 +310,7 @@ html[dir="ltr"] .hero-center .subtitle {
 /* Force right alignment for Persian */
 html[dir="rtl"] *,
 html[dir="rtl"] body,
+html[dir="ltr"] body { font-family: "Inter", system-ui, sans-serif; }
 html[dir="rtl"] .container,
 html[dir="rtl"] .painting-meta,
 html[dir="rtl"] .painting-info,
