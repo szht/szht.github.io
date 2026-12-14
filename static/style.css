@@ -435,7 +435,6 @@ html[dir="rtl"] .lang-menu { right: auto; left: 0; }
   align-items: center;
   gap: 0.5rem;
   direction: ltr;
-  display: block;
   padding: 0.6rem 1rem;
   color: var(--text);
   text-decoration: none;
