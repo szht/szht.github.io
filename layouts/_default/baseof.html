@@ -38,10 +38,22 @@
 <body>
   <header>
     <nav>
-      <a href="{{ "/" | relLangURL }}" class="logo">{{ .Site.Title }}</a>
+      {{ $lang := "fa" }}
+      {{ if in .RelPermalink "/en/" }}{{ $lang = "en" }}{{ else if in .RelPermalink "/hy/" }}{{ $lang = "hy" }}{{ end }}
+      <a href="{{ if eq $lang "fa" }}/{{ else }}/{{ $lang }}/{{ end }}" class="logo">{{ if eq $lang "fa" }}زهرا حسنی (را){{ else if eq $lang "en" }}Zahra Hasany (Ra){{ else }}Զահրա Հասանի (Րա){{ end }}</a>
       <ul>
-        {{ range .Site.Menus.main }}
-          <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
+        {{ if eq $lang "fa" }}
+          <li><a href="/">خانه</a></li>
+          <li><a href="/paintings/">نقاشی‌ها</a></li>
+          <li><a href="/contact/">تماس</a></li>
+        {{ else if eq $lang "en" }}
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/paintings/">Paintings</a></li>
+          <li><a href="/en/contact/">Contact</a></li>
+        {{ else }}
+          <li><a href="/hy/">Տուն</a></li>
+          <li><a href="/hy/paintings/">Նկարներ</a></li>
+          <li><a href="/hy/contact/">Կապ</a></li>
         {{ end }}
       </ul>
       <div class="controls">
