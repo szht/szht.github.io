@@ -393,3 +393,47 @@ html[dir="rtl"] .hero-overlay .actions {
   margin-left: auto;
   margin-right: auto;
 }
+
+.lang-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.lang-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+.lang-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 140px;
+  margin-top: 4px;
+  z-index: 200;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+html[dir="rtl"] .lang-menu { right: auto; left: 0; }
+.lang-dropdown:hover .lang-menu,
+.lang-dropdown:focus-within .lang-menu {
+  display: block;
+}
+.lang-menu a {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.lang-menu a:hover {
+  background: var(--bg-secondary);
+  color: var(--accent);
+}
