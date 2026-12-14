@@ -214,6 +214,8 @@ main { flex: 1; }
 .close-btn:hover { border-color: var(--accent); color: var(--accent); }
 html[dir="rtl"] .close-btn { right: auto; left: 1rem; }
 footer {
+  position: relative;
+  z-index: 10;
   text-align: center;
   padding: 2rem;
   color: var(--muted);
