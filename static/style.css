@@ -609,3 +609,45 @@ body:has(.contact-page) footer {
     min-height: 100dvh;
   }
 }
+
+/* Contact page fixes */
+.contact-page,
+.contact-page h1,
+.contact-page p,
+.contact-page a {
+  font-family: "Vazirmatn", "Inter", system-ui, sans-serif !important;
+  text-align: center !important;
+}
+.contact-page a {
+  color: var(--accent) !important;
+}
+.light .contact-page a {
+  color: #0969da !important;
+}
+body:has(.contact-page) {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+body:has(.contact-page) main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+body:has(.contact-page) footer {
+  flex-shrink: 0;
+  padding: 1rem;
+  padding-bottom: max(env(safe-area-inset-bottom), 12px);
+}
+@media (max-width: 700px) {
+  body:has(.contact-page) footer {
+    padding: 0.6rem 1rem;
+    padding-bottom: max(env(safe-area-inset-bottom), 8px);
+  }
+  .contact-page {
+    padding: 1rem;
+  }
+}
