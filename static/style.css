@@ -586,3 +586,13 @@ body:has(.contact-page) footer {
   flex-shrink: 0;
   padding-bottom: max(env(safe-area-inset-bottom), 20px);
 }
+
+/* Push home content down slightly on mobile */
+@media (max-width: 700px) {
+  body:has(.hero-overlay) .hero-overlay {
+    padding-top: 40px;
+  }
+  body:has(.hero-overlay) .hero-overlay .container {
+    transform: translateY(20px);
+  }
+}
