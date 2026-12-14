@@ -399,6 +399,9 @@ html[dir="rtl"] .hero-overlay .actions {
   display: inline-block;
 }
 .lang-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   border: 1px solid var(--border);
   color: var(--text);
@@ -428,6 +431,10 @@ html[dir="rtl"] .lang-menu { right: auto; left: 0; }
   display: block;
 }
 .lang-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  direction: ltr;
   display: block;
   padding: 0.6rem 1rem;
   color: var(--text);
