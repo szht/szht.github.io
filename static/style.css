@@ -528,3 +528,28 @@ article:has([href*="mailto"]) .container,
 body:has([href*="mailto"]) .container {
   text-align: center;
 }
+
+/* Contact page fits viewport */
+body:has([href*="mailto"]) {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+body:has([href*="mailto"]) main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body:has([href*="mailto"]) article {
+  text-align: center;
+}
+body:has([href*="mailto"]) p {
+  margin: 0.5rem 0;
+  display: block;
+}
+body:has([href*="mailto"]) footer {
+  flex-shrink: 0;
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
