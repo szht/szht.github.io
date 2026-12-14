@@ -493,3 +493,24 @@ body:has(.hero-overlay) footer {
 body:has(.hero-overlay) header {
   flex-shrink: 0;
 }
+
+/* Account for mobile browser chrome */
+@supports (height: 100dvh) {
+  body:has(.hero-overlay) {
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+}
+body:has(.hero-overlay) footer {
+  padding-bottom: env(safe-area-inset-bottom, 20px);
+  margin-bottom: 8px;
+}
+@media (max-width: 700px) {
+  body:has(.hero-overlay) {
+    height: calc(100dvh - 60px);
+    min-height: calc(100dvh - 60px);
+  }
+  body:has(.hero-overlay) footer {
+    padding-bottom: 16px;
+  }
+}
