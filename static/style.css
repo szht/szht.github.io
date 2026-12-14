@@ -444,3 +444,12 @@ html[dir="rtl"] .lang-menu { right: auto; left: 0; }
   background: var(--bg-secondary);
   color: var(--accent);
 }
+
+.hero-overlay h1,
+html[dir="ltr"] .hero-overlay h1,
+html[dir="rtl"] .hero-overlay h1 {
+  font-family: "Vazirmatn", "Inter", system-ui, sans-serif !important;
+  font-weight: 900 !important;
+  font-size: 2.8rem !important;
+  letter-spacing: -0.5px;
+}
