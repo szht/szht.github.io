@@ -368,3 +368,28 @@ html[dir="rtl"] .hero-center h1 {
 .social-icons a:hover {
   color: var(--accent);
 }
+
+/* Force center alignment on home page hero for all languages */
+.hero-overlay,
+.hero-overlay .container,
+.hero-overlay h1,
+.hero-overlay .subtitle,
+.hero-overlay .actions,
+.hero-overlay .profile-img,
+html[dir="ltr"] .hero-overlay,
+html[dir="ltr"] .hero-overlay .container,
+html[dir="ltr"] .hero-overlay h1,
+html[dir="ltr"] .hero-overlay .subtitle,
+html[dir="ltr"] .hero-overlay .actions,
+html[dir="rtl"] .hero-overlay,
+html[dir="rtl"] .hero-overlay .container,
+html[dir="rtl"] .hero-overlay h1,
+html[dir="rtl"] .hero-overlay .subtitle,
+html[dir="rtl"] .hero-overlay .actions {
+  text-align: center !important;
+}
+.hero-overlay .profile-img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
