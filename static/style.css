@@ -167,7 +167,7 @@ main { flex: 1; }
 .painting-card:hover { transform: translateY(-4px); }
 .protected-image {
   aspect-ratio: 1;
-  background: var(--bg-secondary) center/cover no-repeat;
+  background: var(--bg-secondary) center/contain no-repeat;
   user-select: none;
   border-radius: 16px 16px 0 0;
 }
