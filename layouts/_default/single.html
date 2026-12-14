@@ -1,7 +1,15 @@
 {{ define "main" }}
+{{ $isContact := or (eq .File.ContentBaseName "contact") (in .RelPermalink "/contact") }}
 {{ $isPainting := or (eq .Section "paintings") (in .RelPermalink "/paintings/") }}
+{{ if $isContact }}
+<article class="contact-page">
+  <h1>{{ .Title }}</h1>
+  <div class="contact-content">
+    {{ .Content }}
+  </div>
+</article>
+{{ else if $isPainting }}
 <article class="container">
-  {{ if $isPainting }}
   <a href="{{ "paintings/" | relLangURL }}" class="close-btn" aria-label="Close">×</a>
   <h1>{{ .Title }}</h1>
   {{ if .Params.image }}
@@ -25,9 +33,11 @@
       {{ if .Params.year }}<p><strong>سال:</strong> {{ .Params.year }}</p>{{ end }}
     {{ end }}
   </div>
-  {{ else }}
+</article>
+{{ else }}
+<article class="container">
   <h1>{{ .Title }}</h1>
   {{ .Content }}
-  {{ end }}
 </article>
+{{ end }}
 {{ end }}
