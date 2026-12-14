@@ -679,3 +679,17 @@ body:has(.contact-page) footer {
     padding: 1rem;
   }
 }
+
+/* Contact page scrollable so footer is reachable */
+body:has(.contact-page) {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 100vh;
+  overflow: auto !important;
+}
+body:has(.contact-page) main {
+  min-height: 60vh;
+}
+body:has(.contact-page) footer {
+  display: block !important;
+}
