@@ -39,20 +39,13 @@
       </ul>
       <div class="controls">
         <button id="theme-toggle" aria-label="Toggle theme"><span class="icon-moon">☾</span><span class="icon-sun">☀</span></button>
-        <div class="langs">
-          {{ range .Site.Languages }}
-            {{ $langCode := .Lang }}
-            {{ $url := "/" }}
-            {{ if ne $langCode "fa" }}
-              {{ $url = printf "/%s/" $langCode }}
-            {{ end }}
-            {{ range $.Translations }}
-              {{ if eq .Language.Lang $langCode }}
-                {{ $url = .Permalink }}
-              {{ end }}
-            {{ end }}
-            <a href="{{ $url }}" {{ if eq $langCode $.Site.Language.Lang }}class="active"{{ end }}>{{ .LanguageName }}</a>
-          {{ end }}
+        <div class="lang-dropdown">
+          <button class="lang-btn" aria-label="Language">🌐</button>
+          <div class="lang-menu">
+            <a href="/">🇮🇷 فارسی</a>
+            <a href="/en/">🇬🇧 English</a>
+            <a href="/hy/">🇦🇲 Հայերեն</a>
+          </div>
         </div>
       </div>
     </nav>
