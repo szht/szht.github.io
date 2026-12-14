@@ -26,6 +26,13 @@
   <link rel="stylesheet" href="/style.css">
   <script>
     if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+      document.querySelector(".lang-btn")?.addEventListener("click", e => {
+      e.stopPropagation();
+      document.querySelector(".lang-menu").classList.toggle("open");
+    });
+    document.addEventListener("click", () => {
+      document.querySelector(".lang-menu")?.classList.remove("open");
+    });
   </script>
 </head>
 <body>
@@ -76,14 +83,35 @@
     document.addEventListener('dragstart', e => {
       if (e.target.closest('.protected-image')) e.preventDefault();
     });
+      document.querySelector(".lang-btn")?.addEventListener("click", e => {
+      e.stopPropagation();
+      document.querySelector(".lang-menu").classList.toggle("open");
+    });
+    document.addEventListener("click", () => {
+      document.querySelector(".lang-menu")?.classList.remove("open");
+    });
   </script>
   <!-- Default Statcounter code for Ra https://www.hasany.me -->
   <script type="text/javascript">
   var sc_project=13381537;
   var sc_invisible=1;
   var sc_security="a375639f";
+      document.querySelector(".lang-btn")?.addEventListener("click", e => {
+      e.stopPropagation();
+      document.querySelector(".lang-menu").classList.toggle("open");
+    });
+    document.addEventListener("click", () => {
+      document.querySelector(".lang-menu")?.classList.remove("open");
+    });
   </script>
-  <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+  <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async>    document.querySelector(".lang-btn")?.addEventListener("click", e => {
+      e.stopPropagation();
+      document.querySelector(".lang-menu").classList.toggle("open");
+    });
+    document.addEventListener("click", () => {
+      document.querySelector(".lang-menu")?.classList.remove("open");
+    });
+  </script>
   <noscript><div class="statcounter"><a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13381537/0/a375639f/1/" alt="Web Analytics Made Easy - Statcounter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
   <!-- End of Statcounter Code -->
 </body>

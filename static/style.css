@@ -423,6 +423,7 @@ html[dir="rtl"] .hero-overlay .actions {
 }
 html[dir="rtl"] .lang-menu { right: auto; left: 0; }
 .lang-dropdown:hover .lang-menu,
+.lang-menu.open,
 .lang-dropdown:focus-within .lang-menu {
   display: block;
 }
