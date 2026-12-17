@@ -1,13 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /about/
-Disallow: /en/about/
-Disallow: /hy/about/
-Disallow: /photos/
-Disallow: /en/photos/
-Disallow: /hy/photos/
-Disallow: /blog/
-Disallow: /en/blog/
-Disallow: /hy/blog/
 
 Sitemap: https://hasany.me/sitemap.xml
