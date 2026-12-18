@@ -12,7 +12,7 @@ title: "رزومه"
 
 ## تماس
 
-ایمیل: [zahrahasanyt@gmail.com](mailto:zahrahasanyt@gmail.com)
+ایمیل: [zahrahasanit@gmail.com](mailto:zahrahasanit@gmail.com)
 
 ## تحصیلات
 
