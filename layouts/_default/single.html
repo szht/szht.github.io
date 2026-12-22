@@ -33,13 +33,6 @@
   </div>
 </div>
 {{ else }}
-      {{ if .Params.medium }}<p><strong>ماده:</strong> {{ .Params.medium }}</p>{{ end }}
-      {{ if .Params.size }}<p><strong>اندازه:</strong> {{ .Params.size }}</p>{{ end }}
-      {{ if .Params.year }}<p><strong>سال:</strong> {{ .Params.year }}</p>{{ end }}
-    {{ end }}
-  </div>
-</article>
-{{ else }}
 <article class="container">
   <h1>{{ .Title }}</h1>
   {{ .Content }}
