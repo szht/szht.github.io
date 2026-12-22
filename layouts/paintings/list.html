@@ -1,16 +1,14 @@
 {{ define "main" }}
-<div class="container">
+{{ $lang := .Site.Language.Lang }}
+<div class="page2">
+  <span class="page2-eyebrow">{{ if eq $lang "fa" }}گالری آثار{{ else if eq $lang "en" }}Gallery{{ else }}Պատկերասրահ{{ end }}</span>
   <h1>{{ .Title }}</h1>
-  <div class="gallery">
+  <p class="page2-lead">{{ if eq $lang "fa" }}منتخبی از نقاشی‌های من با رنگ روغن و زغال روی بوم؛ میان منظره، چهره و روایت‌های شخصی. برای دیدن جزئیات هر اثر، روی آن کلیک کنید.{{ else if eq $lang "en" }}A selection of my paintings in oil and charcoal on canvas, moving between landscape, portrait, and personal narrative. Click any work to see its details.{{ else }}Իմ նկարների ընտրանին՝ յուղաներկով և ածուխով, բնապատկերի, դիմանկարի և անձնական պատմությունների միջև։ Մանրամասների համար սեղմեք գործի վրա։{{ end }}</p>
+  <div class="gallery2">
     {{ range .Pages.ByWeight }}
-      <a href="{{ .RelPermalink }}" class="painting-card">
-        {{ if .Params.image }}
-        <div class="protected-image" style="background-image: url('{{ .Params.image | absURL }}');"></div>
-        {{ end }}
-        <div class="painting-info">
-          <h3>{{ .Title }}</h3>
-          <p>{{ .Summary }}</p>
-        </div>
+      <a href="{{ .RelPermalink }}" class="work2">
+        {{ if .Params.image }}<div class="imgwrap"><div class="img protected-image" style="background-image:url('{{ .Params.image | absURL }}')"></div></div>{{ end }}
+        <div class="info"><h3>{{ .Title }}</h3><p>{{ .Summary }}</p></div>
       </a>
     {{ end }}
   </div>

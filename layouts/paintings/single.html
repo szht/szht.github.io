@@ -1,27 +1,16 @@
 {{ define "main" }}
-<article class="container">
-  <a href="{{ "paintings/" | relLangURL }}" class="close-btn" aria-label="Close">×</a>
-  <h1>{{ .Title }}</h1>
-  {{ if .Params.image }}
-  <div class="painting-full">
-    <div class="protected-image full" style="background-image: url('{{ .Params.image | absURL }}');"></div>
+{{ $lang := .Site.Language.Lang }}
+<div class="page2">
+  <a href="{{ "paintings/" | relLangURL }}" class="back2">{{ if eq $lang "fa" }}← بازگشت به نقاشی‌ها{{ else if eq $lang "en" }}← Back to Paintings{{ else }}← Վերադառնալ նկարներին{{ end }}</a>
+  <div class="painting2">
+    {{ if .Params.image }}<div class="img protected-image" style="background-image:url('{{ .Params.image | absURL }}')" role="img" aria-label="{{ .Title }}"></div>{{ end }}
+    <div class="meta2">
+      <h1>{{ .Title }}</h1>
+      {{ if .Params.medium }}<div class="row"><strong>{{ if eq $lang "fa" }}ماده{{ else if eq $lang "en" }}Medium{{ else }}Նյութ{{ end }}</strong><span>{{ .Params.medium }}</span></div>{{ end }}
+      {{ if .Params.size }}<div class="row"><strong>{{ if eq $lang "fa" }}اندازه{{ else if eq $lang "en" }}Size{{ else }}Չափս{{ end }}</strong><span>{{ .Params.size }}</span></div>{{ end }}
+      {{ if .Params.year }}<div class="row"><strong>{{ if eq $lang "fa" }}سال{{ else if eq $lang "en" }}Year{{ else }}Տարի{{ end }}</strong><span>{{ .Params.year }}</span></div>{{ end }}
+      {{ with .Content }}<div class="contact2-body">{{ . }}</div>{{ end }}
+    </div>
   </div>
-  {{ end }}
-  <div class="painting-meta">
-    {{ $path := .RelPermalink }}
-    {{ if in $path "/en/" }}
-      {{ if .Params.medium }}<p><strong>Medium:</strong> {{ .Params.medium }}</p>{{ end }}
-      {{ if .Params.size }}<p><strong>Size:</strong> {{ .Params.size }}</p>{{ end }}
-      {{ if .Params.year }}<p><strong>Year:</strong> {{ .Params.year }}</p>{{ end }}
-    {{ else if in $path "/hy/" }}
-      {{ if .Params.medium }}<p><strong>Նյութ:</strong> {{ .Params.medium }}</p>{{ end }}
-      {{ if .Params.size }}<p><strong>Չափս:</strong> {{ .Params.size }}</p>{{ end }}
-      {{ if .Params.year }}<p><strong>Տարի:</strong> {{ .Params.year }}</p>{{ end }}
-    {{ else }}
-      {{ if .Params.medium }}<p><strong>ماده:</strong> {{ .Params.medium }}</p>{{ end }}
-      {{ if .Params.size }}<p><strong>اندازه:</strong> {{ .Params.size }}</p>{{ end }}
-      {{ if .Params.year }}<p><strong>سال:</strong> {{ .Params.year }}</p>{{ end }}
-    {{ end }}
-  </div>
-</article>
+</div>
 {{ end }}

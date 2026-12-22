@@ -2,32 +2,37 @@
 {{ $isContact := or (eq .File.ContentBaseName "contact") (in .RelPermalink "/contact") }}
 {{ $isPainting := or (eq .Section "paintings") (in .RelPermalink "/paintings/") }}
 {{ if $isContact }}
-<article class="contact-page">
+{{ $lang := .Site.Language.Lang }}
+<div class="page2">
+  <span class="page2-eyebrow">{{ if eq $lang "fa" }}در تماس باشیم{{ else if eq $lang "en" }}Get in Touch{{ else }}Կապվենք{{ end }}</span>
   <h1>{{ .Title }}</h1>
-  <div class="contact-content">
-    {{ .Content }}
+  <p class="page2-lead">{{ if eq $lang "fa" }}برای همکاری، سفارش اثر یا هر سؤالی درباره نقاشی‌ها و طراحی‌ها، از طریق ایمیل در تماس باشید.{{ else if eq $lang "en" }}For collaborations, commissions, or any question about the paintings and designs, feel free to email me.{{ else }}Համագործակցության, պատվերի կամ նկարների ու դիզայնի մասին ցանկացած հարցի համար գրեք ինձ էլ․ փոստով։{{ end }}</p>
+  <div class="contact2">
+    <div class="contact2-body">{{ .Content }}</div>
+    <div class="contact2-card">
+      <div class="avatar protected-image" style="background-image:url(/profile.jpg)" role="img" aria-label="{{ .Site.Title }}"></div>
+      <h2>{{ if eq $lang "fa" }}زهرا حسنی (را){{ else if eq $lang "en" }}Zahra Hasany (Ra){{ else }}Զահրա Հասանի (Րա){{ end }}</h2>
+      <p>{{ if eq $lang "fa" }}نقاش و طراح گرافیک{{ else if eq $lang "en" }}Painter and Graphic Designer{{ else }}Նկարիչ և գրաֆիկական դիզայներ{{ end }}</p>
+      <a class="email" href="mailto:zahrahasanit@gmail.com">zahrahasanit@gmail.com</a>
+    </div>
   </div>
-</article>
+</div>
 {{ else if $isPainting }}
-<article class="container">
-  <a href="{{ "paintings/" | relLangURL }}" class="close-btn" aria-label="Close">×</a>
-  <h1>{{ .Title }}</h1>
-  {{ if .Params.image }}
-  <div class="painting-full">
-    <div class="protected-image full" style="background-image: url('{{ .Params.image | absURL }}');"></div>
+{{ $lang := .Site.Language.Lang }}
+<div class="page2">
+  <a href="{{ "paintings/" | relLangURL }}" class="back2">{{ if eq $lang "fa" }}← بازگشت به نقاشی‌ها{{ else if eq $lang "en" }}← Back to Paintings{{ else }}← Վերադառնալ նկարներին{{ end }}</a>
+  <div class="painting2">
+    {{ if .Params.image }}<div class="img protected-image" style="background-image:url('{{ .Params.image | absURL }}')" role="img" aria-label="{{ .Title }}"></div>{{ end }}
+    <div class="meta2">
+      <h1>{{ .Title }}</h1>
+      {{ if .Params.medium }}<div class="row"><strong>{{ if eq $lang "fa" }}ماده{{ else if eq $lang "en" }}Medium{{ else }}Նյութ{{ end }}</strong><span>{{ .Params.medium }}</span></div>{{ end }}
+      {{ if .Params.size }}<div class="row"><strong>{{ if eq $lang "fa" }}اندازه{{ else if eq $lang "en" }}Size{{ else }}Չափս{{ end }}</strong><span>{{ .Params.size }}</span></div>{{ end }}
+      {{ if .Params.year }}<div class="row"><strong>{{ if eq $lang "fa" }}سال{{ else if eq $lang "en" }}Year{{ else }}Տարի{{ end }}</strong><span>{{ .Params.year }}</span></div>{{ end }}
+      {{ with .Content }}<div class="contact2-body">{{ . }}</div>{{ end }}
+    </div>
   </div>
-  {{ end }}
-  <div class="painting-meta">
-    {{ $path := .RelPermalink }}
-    {{ if in $path "/en/" }}
-      {{ if .Params.medium }}<p><strong>Medium:</strong> {{ .Params.medium }}</p>{{ end }}
-      {{ if .Params.size }}<p><strong>Size:</strong> {{ .Params.size }}</p>{{ end }}
-      {{ if .Params.year }}<p><strong>Year:</strong> {{ .Params.year }}</p>{{ end }}
-    {{ else if in $path "/hy/" }}
-      {{ if .Params.medium }}<p><strong>Նյութ:</strong> {{ .Params.medium }}</p>{{ end }}
-      {{ if .Params.size }}<p><strong>Չափս:</strong> {{ .Params.size }}</p>{{ end }}
-      {{ if .Params.year }}<p><strong>Տարի:</strong> {{ .Params.year }}</p>{{ end }}
-    {{ else }}
+</div>
+{{ else }}
       {{ if .Params.medium }}<p><strong>ماده:</strong> {{ .Params.medium }}</p>{{ end }}
       {{ if .Params.size }}<p><strong>اندازه:</strong> {{ .Params.size }}</p>{{ end }}
       {{ if .Params.year }}<p><strong>سال:</strong> {{ .Params.year }}</p>{{ end }}
