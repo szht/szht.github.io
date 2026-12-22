@@ -1,17 +1,9 @@
 {{ define "main" }}
 {{ $lang := .Site.Language.Lang }}
-<div class="page2">
-  <span class="page2-eyebrow">{{ if eq $lang "fa" }}در تماس باشیم{{ else if eq $lang "en" }}Get in Touch{{ else }}Կապվենք{{ end }}</span>
-  <h1>{{ .Title }}</h1>
-  <p class="page2-lead">{{ if eq $lang "fa" }}برای همکاری، سفارش اثر یا هر سؤالی درباره نقاشی‌ها و طراحی‌ها، از طریق ایمیل در تماس باشید.{{ else if eq $lang "en" }}For collaborations, commissions, or any question about the paintings and designs, feel free to email me.{{ else }}Համագործակցության, պատվերի կամ նկարների ու դիզայնի մասին ցանկացած հարցի համար գրեք ինձ էլ․ փոստով։{{ end }}</p>
-  <div class="contact2">
-    <div class="contact2-body">{{ .Content }}</div>
-    <div class="contact2-card">
-      <div class="avatar protected-image" style="background-image:url(/profile.jpg)" role="img" aria-label="{{ .Site.Title }}"></div>
-      <h2>{{ if eq $lang "fa" }}زهرا حسنی (را){{ else if eq $lang "en" }}Zahra Hasany (Ra){{ else }}Զահրա Հասանի (Րա){{ end }}</h2>
-      <p>{{ if eq $lang "fa" }}نقاش و طراح گرافیک{{ else if eq $lang "en" }}Painter and Graphic Designer{{ else }}Նկարիչ և գրաֆիկական դիզայներ{{ end }}</p>
-      <a class="email" href="mailto:zahrahasanit@gmail.com">zahrahasanit@gmail.com</a>
-    </div>
+<div class="contact3">
+  <div class="contact3-card">
+    <p>{{ if eq $lang "fa" }}برای ارتباط با من می‌توانید از ایمیل زیر استفاده کنید:{{ else if eq $lang "en" }}You can reach me at:{{ else }}Կարող եք կապվել ինձ հետ։{{ end }}</p>
+    <a class="email" href="mailto:zahrahasanit@gmail.com">zahrahasanit@gmail.com</a>
   </div>
 </div>
 {{ end }}
