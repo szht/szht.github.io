@@ -61,11 +61,19 @@
       <div class="controls">
         <button id="theme-toggle" aria-label="Toggle theme"><span class="icon-moon">☾</span><span class="icon-sun">☀</span></button>
         <div class="lang-dropdown">
-          <button class="lang-btn" aria-label="Language">🌐</button>
+          <button class="lang-btn" aria-label="Language">
+            {{ if eq $lang "fa" }}
+              <img src="https://flagcdn.com/w40/ir.png" alt="فارسی" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
+            {{ else if eq $lang "en" }}
+              <img src="https://flagcdn.com/w40/gb.png" alt="English" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
+            {{ else }}
+              <img src="https://flagcdn.com/w40/am.png" alt="Հայերեն" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
+            {{ end }}
+          </button>
           <div class="lang-menu">
-            <a href="/"><span>🇮🇷</span> فارسی</a>
-            <a href="/en/"><span>🇬🇧</span> English</a>
-            <a href="/hy/"><span>🇦🇲</span> Հայերեն</a>
+            <a href="/"><img src="https://flagcdn.com/w40/ir.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> فارسی</a>
+            <a href="/en/"><img src="https://flagcdn.com/w40/gb.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> English</a>
+            <a href="/hy/"><img src="https://flagcdn.com/w40/am.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Հայերեն</a>
           </div>
         </div>
       </div>
