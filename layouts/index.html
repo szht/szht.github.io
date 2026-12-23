@@ -25,7 +25,7 @@
 .home2-works{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
 .home2-work{display:block;text-decoration:none;background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .2s,border-color .2s}
 .home2-work:hover{transform:translateY(-5px);border-color:var(--accent)}
-.home2-work .img{aspect-ratio:4/3;background:center/cover no-repeat}
+.home2-work .img{aspect-ratio:4/3;background:center/contain no-repeat;background-color:var(--bg-secondary)}
 .home2-work h3{margin:0;padding:1rem 1.1rem 1.15rem;font-size:1rem;color:var(--text-bright);line-height:1.7}
 .home2-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
 .home2-field{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.6rem}
@@ -41,27 +41,14 @@
 <div class="home2">
   <section class="home2-hero">
     <div>
-      <span class="home2-eyebrow">{{ if eq $lang "fa" }}به وب‌سایت شخصی من خوش آمدید{{ else if eq $lang "en" }}Welcome to my personal website{{ else }}Բարի գալուստ իմ անձնական կայք{{ end }}</span>
       <h1>{{ if eq $lang "fa" }}زهرا حسنی (را){{ else if eq $lang "en" }}Zahra Hasany (Ra){{ else }}Զահրա Հասանի (Րա){{ end }}</h1>
       <p class="home2-role">{{ if eq $lang "fa" }}نقاش و طراح گرافیک{{ else if eq $lang "en" }}Painter and Graphic Designer{{ else }}Նկարիչ և գրաֆիկական դիզայներ{{ end }}</p>
       <p class="home2-intro">{{ if eq $lang "fa" }}در تقاطع هنر، طراحی و علم کار می‌کنم؛ نقاشی می‌کشم، طراحی گرافیک انجام می‌دهم و پیشینه‌ام در بیوتکنولوژی است. اینجا منتخبی از نقاشی‌ها و مسیر کاری من را می‌بینید.{{ else if eq $lang "en" }}I work at the intersection of art, design, and science — I paint, I design, and my background is in biotechnology. Here you will find a selection of my paintings and my path so far.{{ else }}Աշխատում եմ արվեստի, դիզայնի և գիտության խաչմերուկում․ նկարում եմ, զբաղվում եմ գրաֆիկական դիզայնով, իսկ կրթությունս կենսատեխնոլոգիայի ոլորտում է։ Այստեղ կգտնեք իմ նկարների ընտրանին և անցած ուղին։{{ end }}</p>
-      <div class="home2-actions">
-        <a href="{{ "/paintings/" | relLangURL }}" class="btn">{{ if eq $lang "fa" }}مشاهده نقاشی‌ها{{ else if eq $lang "en" }}View Paintings{{ else }}Տեսնել նկարները{{ end }}</a>
-        <a href="{{ "/contact/" | relLangURL }}" class="btn secondary">{{ if eq $lang "fa" }}تماس با من{{ else if eq $lang "en" }}Contact Me{{ else }}Կապվել ինձ հետ{{ end }}</a>
-      </div>
-      <div class="home2-chips">
-        <span class="home2-chip">{{ if eq $lang "fa" }}نقاشی{{ else if eq $lang "en" }}Painting{{ else }}Նկարչություն{{ end }}</span>
-        <span class="home2-chip">{{ if eq $lang "fa" }}طراحی گرافیک{{ else if eq $lang "en" }}Graphic Design{{ else }}Գրաֆիկական դիզայն{{ end }}</span>
-        <span class="home2-chip">{{ if eq $lang "fa" }}بیوتکنولوژی{{ else if eq $lang "en" }}Biotechnology{{ else }}Կենսատեխնոլոգիա{{ end }}</span>
-      </div>
+
     </div>
     <div class="home2-portrait">
       <div class="frame protected-image" style="background-image:url(/profile.jpg)" role="img" aria-label="{{ .Site.Title }}"></div>
-      <div class="home2-strip">
-        <div style="background-image:url(/the-mountains-2.jpg)"></div>
-        <div style="background-image:url(/in-the-mountains-of-rapture.jpg)"></div>
-        <div style="background-image:url(/the-moment-of-a-secret-revealed.jpg)"></div>
-      </div>
+
     </div>
   </section>
 
