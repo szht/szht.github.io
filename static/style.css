@@ -443,16 +443,15 @@ html[dir="rtl"] .hero-overlay .actions {
   border: 1px solid var(--border);
   border-radius: 8px;
   min-width: 140px;
-  margin-top: 4px;
+  padding-top: 6px;
   z-index: 200;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
-html[dir="rtl"] .lang-menu { right: auto; left: 0; }
-.lang-dropdown:hover .lang-menu,
-.lang-menu[style*="block"],
-.lang-dropdown:focus-within .lang-menu {
+.lang-dropdown:hover .lang-menu {
   display: block;
 }
+html[dir="rtl"] .lang-menu { right: auto; left: 0; }
+
 .lang-menu a {
   display: flex;
   align-items: center;
