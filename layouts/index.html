@@ -7,7 +7,17 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 header, footer { flex-shrink: 0; }
 nav { padding-top: 0.85rem; padding-bottom: 0.85rem; }
 main { min-height: 0 !important; overflow: hidden; display: flex; }
-footer { padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px)); }
+footer {
+  justify-self: center;
+  margin: 0 1rem 0.6rem;
+  padding: 0.55rem 1.4rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--card) 86%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.25);
+}
 footer .social-icons { margin-bottom: 0.3rem; }
 footer p { margin: 0; }
 .home-puzzle-bg {
