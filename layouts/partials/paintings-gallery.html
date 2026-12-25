@@ -60,7 +60,7 @@ body.persp-lock footer { flex-shrink: 0; padding: 0.5rem 1rem calc(0.5rem + env(
 body.persp-lock footer .social-icons { margin-bottom: 0.25rem; }
 body.persp-lock footer p { margin: 0; }
 body.persp-lock .page2 {
-  flex: 1; min-height: 0; width: 100%;
+  flex: 1; min-height: 0; width: 100%; max-width: none;
   display: flex; flex-direction: column;
   padding-top: 1.1rem; padding-bottom: 0.75rem;
 }
@@ -107,9 +107,10 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   border: 1px solid var(--border);
 }
 .persp-item .img {
+  display: block;
   width: 100%;
   height: 100%;
-  background: center/contain no-repeat;
+  object-fit: contain;
   background-color: var(--bg-secondary);
 }
 .perspective-hint {
@@ -205,8 +206,8 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   function randomPos(self) {
     let best = null, bestScore = -1;
     for (let attempt = 0; attempt < 14; attempt++) {
-      const x = 4 + Math.random() * 92;
-      const y = 6 + Math.random() * 88;
+      const x = 3 + Math.random() * 94;
+      const y = 5 + Math.random() * 90;
       let score = Infinity;
       for (const other of items) {
         if (other === self || Math.abs(other.z - self.z) > 750) continue;
@@ -227,7 +228,7 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
     item.painting = pool[Math.floor(Math.random() * pool.length)];
     item.link.href = item.painting.url;
     item.link.setAttribute('aria-label', item.painting.title);
-    item.imgEl.style.backgroundImage = "url('" + item.painting.img + "')";
+    item.imgEl.src = item.painting.img;
   }
 
   function recycle(item, direction) {
@@ -244,11 +245,11 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
     world.innerHTML = '';
     items.length = 0;
     const initial = shuffle(paintings).slice(0, COUNT);
-    const zones = shuffle([14, 38, 62, 86].flatMap(x => [18, 50, 82].map(y => ({ x, y }))));
+    const zones = shuffle([8, 34, 66, 92].flatMap(x => [13, 50, 87].map(y => ({ x, y }))));
     for (let i = 0; i < COUNT; i++) {
       const el = document.createElement('div');
       el.className = 'persp-item';
-      el.innerHTML = '<a><div class="img protected-image"></div></a>';
+      el.innerHTML = '<a><img class="img protected-image" alt="" decoding="async"></a>';
       world.appendChild(el);
       const item = {
         el: el,
@@ -264,10 +265,10 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
       item.painting = initial[i];
       item.link.href = item.painting.url;
       item.link.setAttribute('aria-label', item.painting.title);
-      item.imgEl.style.backgroundImage = "url('" + item.painting.img + "')";
+      item.imgEl.src = item.painting.img;
       const zone = zones[i % zones.length];
-      item.x = zone.x + (Math.random() - 0.5) * 12;
-      item.y = zone.y + (Math.random() - 0.5) * 14;
+      item.x = zone.x + (Math.random() - 0.5) * 16;
+      item.y = zone.y + (Math.random() - 0.5) * 18;
       el.style.left = item.x + '%';
       el.style.top = item.y + '%';
     }
@@ -343,7 +344,7 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   function endDrag() {
     if (!dragging) return;
     dragging = false;
-    if (dragDist > 7) {
+    if (dragDist > 16) {
       suppressClick = true;
       setTimeout(() => { suppressClick = false; }, 350);
     }
@@ -365,6 +366,7 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   });
 
   build();
+  paintings.forEach(p => { const im = new Image(); im.src = p.img; });
   setMode('perspective');
 })();
 </script>
