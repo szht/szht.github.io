@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $lang := .Site.Language.Lang }}
+{{ $lang := "fa" }}{{ if hasPrefix .RelPermalink "/en/" }}{{ $lang = "en" }}{{ else if hasPrefix .RelPermalink "/hy/" }}{{ $lang = "hy" }}{{ end }}
 <style>
 /* No-scroll page: header + main + footer together fill exactly one viewport. */
 html, body { height: 100vh; height: 100dvh; margin: 0; overflow: hidden; }

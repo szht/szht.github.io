@@ -41,7 +41,10 @@
   <header>
     <nav>
       {{ $lang := "fa" }}
-      {{ if in .RelPermalink "/en/" }}{{ $lang = "en" }}{{ else if in .RelPermalink "/hy/" }}{{ $lang = "hy" }}{{ end }}
+      {{ if hasPrefix .RelPermalink "/en/" }}{{ $lang = "en" }}{{ else if hasPrefix .RelPermalink "/hy/" }}{{ $lang = "hy" }}{{ end }}
+      {{/* Same page in each language: strip the current language prefix, then re-add the target one. */}}
+      {{ $faPath := .RelPermalink }}
+      {{ if eq $lang "en" }}{{ $faPath = strings.TrimPrefix "/en" .RelPermalink }}{{ else if eq $lang "hy" }}{{ $faPath = strings.TrimPrefix "/hy" .RelPermalink }}{{ end }}
       <a href="{{ if eq $lang "fa" }}/{{ else }}/{{ $lang }}/{{ end }}" class="logo">{{ if eq $lang "fa" }}زهرا حسنی (را){{ else if eq $lang "en" }}Zahra Hasany (Ra){{ else }}Զահրա Հասանի (Րա){{ end }}</a>
       <ul>
         {{ if eq $lang "fa" }}
@@ -71,9 +74,9 @@
             {{ end }}
           </button>
           <div class="lang-menu">
-            <a href="/"><img src="https://flagcdn.com/w40/ir.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> فارسی</a>
-            <a href="/en/"><img src="https://flagcdn.com/w40/gb.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> English</a>
-            <a href="/hy/"><img src="https://flagcdn.com/w40/am.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Հայերեն</a>
+            <a href="{{ $faPath }}"><img src="https://flagcdn.com/w40/ir.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> فارسی</a>
+            <a href="/en{{ $faPath }}"><img src="https://flagcdn.com/w40/gb.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> English</a>
+            <a href="/hy{{ $faPath }}"><img src="https://flagcdn.com/w40/am.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Հայերեն</a>
           </div>
         </div>
       </div>
