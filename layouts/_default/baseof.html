@@ -17,6 +17,14 @@
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="{{ if .Params.description }}{{ .Params.description }}{{ else if .Summary }}{{ .Summary }}{{ else }}{{ .Site.Params.description | default .Site.Title }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  {{ $faPath := .RelPermalink }}{{ if eq $lang "en" }}{{ $faPath = strings.TrimPrefix "/en" .RelPermalink }}{{ else if eq $lang "hy" }}{{ $faPath = strings.TrimPrefix "/hy" .RelPermalink }}{{ end }}
+  <link rel="alternate" hreflang="fa" href="https://hasany.me{{ $faPath }}">
+  <link rel="alternate" hreflang="en" href="https://hasany.me/en{{ $faPath }}">
+  <link rel="alternate" hreflang="hy" href="https://hasany.me/hy{{ $faPath }}">
+  <link rel="alternate" hreflang="x-default" href="https://hasany.me{{ $faPath }}">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"زهرا حسنی","alternateName":["Zahra Hasany","Zahra Hasany (Ra)","زهرا حسنی (را)","Զահրա Հասանի"],"url":"https://hasany.me/","sameAs":["https://x.com/Zahra_Hasany","https://www.instagram.com/zahrahasanyt/","https://www.youtube.com/@ZahraHasany"],"knowsAbout":["AI drug discovery","Biotechnology","Painting"]}
+  </script>
 
   <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
   <meta property="og:description" content="{{ if .Params.description }}{{ .Params.description }}{{ else if .Summary }}{{ .Summary }}{{ else }}{{ .Site.Params.description | default .Site.Title }}{{ end }}">
