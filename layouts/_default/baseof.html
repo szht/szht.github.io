@@ -63,6 +63,10 @@
     .lang-dropdown:focus-within .lang-menu { display: block; }
     .lang-menu { margin-top: 0; }
     .lang-menu::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+    nav ul a.active { color: var(--text-bright) !important; font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    .lang-btn { display: inline-flex; align-items: center; gap: 4px; }
+    .lang-btn .chev { font-size: 10px; line-height: 1; color: var(--muted); transition: transform .2s ease; }
+    .lang-dropdown:hover .lang-btn .chev, .lang-dropdown.open .lang-btn .chev { transform: rotate(180deg); }
     /* Theme toggle: one round button, sun in dark mode / moon in light mode. */
     #theme-toggle {
       width: 38px; height: 38px; padding: 0; flex: none;
@@ -102,14 +106,14 @@
       <a href="{{ if eq $lang "fa" }}/{{ else }}/{{ $lang }}/{{ end }}" class="logo">{{ if eq $lang "fa" }}زهرا حسنی (را){{ else if eq $lang "en" }}Zahra Hasany (Ra){{ else if eq $lang "hy" }}Զահրա Հասանի (Րա){{ else if eq $lang "ar" }}زهراء حسني (را){{ else if eq $lang "es" }}Zahra Hasany (Ra){{ else if eq $lang "fr" }}Zahra Hasany (Ra){{ else if eq $lang "pt" }}Zahra Hasany (Ra){{ else }}Захра Хасани (Ра){{ end }}</a>
       <ul>
         {{ $prefix := "" }}{{ if ne $lang "fa" }}{{ $prefix = printf "/%s" $lang }}{{ end }}
-        <li><a href="{{ $prefix }}/">{{ if eq $lang "fa" }}خانه{{ else if eq $lang "en" }}Home{{ else if eq $lang "hy" }}Տուն{{ else if eq $lang "ar" }}الرئيسية{{ else if eq $lang "es" }}Inicio{{ else if eq $lang "fr" }}Accueil{{ else if eq $lang "pt" }}Início{{ else }}Главная{{ end }}</a></li>
-        <li><a href="{{ $prefix }}/paintings/">{{ if eq $lang "fa" }}نقاشی‌ها{{ else if eq $lang "en" }}Paintings{{ else if eq $lang "hy" }}Նկարներ{{ else if eq $lang "ar" }}اللوحات{{ else if eq $lang "es" }}Pinturas{{ else if eq $lang "fr" }}Peintures{{ else if eq $lang "pt" }}Pinturas{{ else }}Картины{{ end }}</a></li>
-        <li><a href="{{ $prefix }}/contact/">{{ if eq $lang "fa" }}تماس{{ else if eq $lang "en" }}Contact{{ else if eq $lang "hy" }}Կապ{{ else if eq $lang "ar" }}التواصل{{ else if eq $lang "es" }}Contacto{{ else if eq $lang "fr" }}Contact{{ else if eq $lang "pt" }}Contato{{ else }}Контакты{{ end }}</a></li>
+        <li><a href="{{ $prefix }}/"{{ if eq $faPath "/" }} class="active" aria-current="page"{{ end }}>{{ if eq $lang "fa" }}خانه{{ else if eq $lang "en" }}Home{{ else if eq $lang "hy" }}Տուն{{ else if eq $lang "ar" }}الرئيسية{{ else if eq $lang "es" }}Inicio{{ else if eq $lang "fr" }}Accueil{{ else if eq $lang "pt" }}Início{{ else }}Главная{{ end }}</a></li>
+        <li><a href="{{ $prefix }}/paintings/"{{ if hasPrefix $faPath "/paintings/" }} class="active" aria-current="page"{{ end }}>{{ if eq $lang "fa" }}نقاشی‌ها{{ else if eq $lang "en" }}Paintings{{ else if eq $lang "hy" }}Նկարներ{{ else if eq $lang "ar" }}اللوحات{{ else if eq $lang "es" }}Pinturas{{ else if eq $lang "fr" }}Peintures{{ else if eq $lang "pt" }}Pinturas{{ else }}Картины{{ end }}</a></li>
+        <li><a href="{{ $prefix }}/contact/"{{ if hasPrefix $faPath "/contact" }} class="active" aria-current="page"{{ end }}>{{ if eq $lang "fa" }}تماس{{ else if eq $lang "en" }}Contact{{ else if eq $lang "hy" }}Կապ{{ else if eq $lang "ar" }}التواصل{{ else if eq $lang "es" }}Contacto{{ else if eq $lang "fr" }}Contact{{ else if eq $lang "pt" }}Contato{{ else }}Контакты{{ end }}</a></li>
       </ul>
       <div class="controls">
         <button id="theme-toggle" aria-label="{{ if eq $lang "fa" }}تغییر رنگ صفحه{{ else if eq $lang "en" }}Change page colour{{ else if eq $lang "hy" }}Փոխել էջի գույնը{{ else if eq $lang "ar" }}تغيير لون الصفحة{{ else if eq $lang "es" }}Cambiar el color de la página{{ else if eq $lang "fr" }}Changer la couleur de la page{{ else if eq $lang "pt" }}Mudar a cor da página{{ else }}Изменить цвет страницы{{ end }}" title="{{ if eq $lang "fa" }}تغییر رنگ صفحه{{ else if eq $lang "en" }}Change page colour{{ else if eq $lang "hy" }}Փոխել էջի գույնը{{ else if eq $lang "ar" }}تغيير لون الصفحة{{ else if eq $lang "es" }}Cambiar el color de la página{{ else if eq $lang "fr" }}Changer la couleur de la page{{ else if eq $lang "pt" }}Mudar a cor da página{{ else }}Изменить цвет страницы{{ end }}"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg></button>
         <div class="lang-dropdown">
-          <button class="lang-btn" aria-label="Language">
+          <button class="lang-btn" aria-label="{{ if eq $lang "fa" }}زبان{{ else if eq $lang "en" }}Language{{ else if eq $lang "hy" }}Լեզու{{ else if eq $lang "ar" }}اللغة{{ else if eq $lang "es" }}Idioma{{ else if eq $lang "fr" }}Langue{{ else if eq $lang "pt" }}Idioma{{ else }}Язык{{ end }}">
             {{ if eq $lang "fa" }}
               <img src="https://flagcdn.com/w40/ir.png" alt="فارسی" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
             {{ else if eq $lang "en" }}
@@ -126,7 +130,7 @@
               <img src="https://flagcdn.com/w40/pt.png" alt="Português" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
             {{ else }}
               <img src="https://flagcdn.com/w40/ru.png" alt="Русский" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
-            {{ end }}
+            {{ end }}<span class="chev" aria-hidden="true">▾</span>
           </button>
           <div class="lang-menu">
             <a href="{{ $faPath }}"><img src="https://flagcdn.com/w40/ir.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> فارسی</a>
