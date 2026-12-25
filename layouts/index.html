@@ -2,7 +2,7 @@
 {{ $lang := "fa" }}{{ if hasPrefix .RelPermalink "/en/" }}{{ $lang = "en" }}{{ else if hasPrefix .RelPermalink "/hy/" }}{{ $lang = "hy" }}{{ end }}
 <style>
 /* No-scroll page: header + main + footer together fill exactly one viewport. */
-html, body { height: 100vh; height: 100dvh; margin: 0; overflow: hidden; }
+html, body { height: 100vh; height: 100dvh; min-height: 0; max-height: 100dvh; margin: 0; overflow: hidden; }
 body { display: flex; flex-direction: column; }
 header, footer { flex-shrink: 0; }
 nav { padding-top: 0.85rem; padding-bottom: 0.85rem; }
