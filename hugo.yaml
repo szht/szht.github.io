@@ -124,10 +124,30 @@ languages:
           url: "/fr/contact/"
           weight: 3
           identifier: contact
+  pt:
+    languageName: "Português"
+    title: "Zahra Hasany (Ra)"
+    weight: 7
+    params:
+      description: "Pinturas e escritos de Zahra Hasany"
+    menu:
+      main:
+        - name: "Início"
+          url: "/pt/"
+          weight: 1
+          identifier: home
+        - name: "Pinturas"
+          url: "/pt/paintings/"
+          weight: 2
+          identifier: paintings
+        - name: "Contato"
+          url: "/pt/contact/"
+          weight: 3
+          identifier: contact
   ru:
     languageName: "Русский"
     title: "Захра Хасани (Ра)"
-    weight: 7
+    weight: 8
     params:
       description: "Картины и тексты Захры Хасани"
     menu:

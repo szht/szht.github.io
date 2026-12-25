@@ -1,4 +1,4 @@
-{{ $lang := "fa" }}{{ range slice "en" "hy" "ar" "es" "fr" "ru" }}{{ if hasPrefix $.RelPermalink (printf "/%s/" .) }}{{ $lang = . }}{{ end }}{{ end }}
+{{ $lang := "fa" }}{{ range slice "en" "hy" "ar" "es" "fr" "pt" "ru" }}{{ if hasPrefix $.RelPermalink (printf "/%s/" .) }}{{ $lang = . }}{{ end }}{{ end }}
 <style>
 /* No-scroll page: header + main + footer together fill exactly one viewport. */
 html, body { height: 100vh; height: 100dvh; height: 100svh; min-height: 0 !important; max-height: 100svh; margin: 0; overflow: hidden; }
@@ -52,7 +52,7 @@ html[dir] .contact3-card, html[dir] .contact3-card p, html[dir] .contact3-card .
 </style>
 <div class="contact-fit">
   <div class="contact3-card">
-    <p>{{ if eq $lang "fa" }}برای ارتباط با من می‌توانید از ایمیل زیر استفاده کنید:{{ else if eq $lang "en" }}You can reach me at:{{ else if eq $lang "hy" }}Կարող եք կապվել ինձ հետ։{{ else if eq $lang "ar" }}يمكنكم التواصل معي عبر البريد الإلكتروني التالي:{{ else if eq $lang "es" }}Puedes contactarme en:{{ else if eq $lang "fr" }}Vous pouvez me contacter à :{{ else }}Вы можете связаться со мной по электронной почте:{{ end }}</p>
+    <p>{{ if eq $lang "fa" }}برای ارتباط با من می‌توانید از ایمیل زیر استفاده کنید:{{ else if eq $lang "en" }}You can reach me at:{{ else if eq $lang "hy" }}Կարող եք կապվել ինձ հետ։{{ else if eq $lang "ar" }}يمكنكم التواصل معي عبر البريد الإلكتروني التالي:{{ else if eq $lang "es" }}Puedes contactarme en:{{ else if eq $lang "fr" }}Vous pouvez me contacter à :{{ else if eq $lang "pt" }}Você pode entrar em contato comigo em:{{ else }}Вы можете связаться со мной по электронной почте:{{ end }}</p>
     <a class="email" href="mailto:zahrahasanit@gmail.com">zahrahasanit@gmail.com</a>
   </div>
 </div>

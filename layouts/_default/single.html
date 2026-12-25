@@ -4,16 +4,16 @@
 {{ if $isContact }}
 {{ partial "contact-page.html" . }}
 {{ else if $isPainting }}
-{{ $lang := "fa" }}{{ range slice "en" "hy" "ar" "es" "fr" "ru" }}{{ if hasPrefix $.RelPermalink (printf "/%s/" .) }}{{ $lang = . }}{{ end }}{{ end }}
+{{ $lang := "fa" }}{{ range slice "en" "hy" "ar" "es" "fr" "pt" "ru" }}{{ if hasPrefix $.RelPermalink (printf "/%s/" .) }}{{ $lang = . }}{{ end }}{{ end }}
 <div class="page2">
-  <a href="{{ if eq $lang "fa" }}/paintings/{{ else }}/{{ $lang }}/paintings/{{ end }}" class="back2">{{ if eq $lang "fa" }}← بازگشت به نقاشی‌ها{{ else if eq $lang "en" }}← Back to Paintings{{ else if eq $lang "hy" }}← Վերադառնալ նկարներին{{ else if eq $lang "ar" }}العودة إلى اللوحات ←{{ else if eq $lang "es" }}← Volver a las pinturas{{ else if eq $lang "fr" }}← Retour aux peintures{{ else }}← Назад к картинам{{ end }}</a>
+  <a href="{{ if eq $lang "fa" }}/paintings/{{ else }}/{{ $lang }}/paintings/{{ end }}" class="back2">{{ if eq $lang "fa" }}← بازگشت به نقاشی‌ها{{ else if eq $lang "en" }}← Back to Paintings{{ else if eq $lang "hy" }}← Վերադառնալ նկարներին{{ else if eq $lang "ar" }}العودة إلى اللوحات ←{{ else if eq $lang "es" }}← Volver a las pinturas{{ else if eq $lang "fr" }}← Retour aux peintures{{ else if eq $lang "pt" }}← Voltar às pinturas{{ else }}← Назад к картинам{{ end }}</a>
   <div class="painting2">
     {{ if .Params.image }}<div class="img protected-image" style="background-image:url('{{ .Params.image | absURL }}')" role="img" aria-label="{{ .Title }}"></div>{{ end }}
     <div class="meta2">
       <h1>{{ .Title }}</h1>
-      {{ if .Params.medium }}<div class="row"><strong>{{ if eq $lang "fa" }}ماده{{ else if eq $lang "en" }}Medium{{ else if eq $lang "hy" }}Նյութ{{ else if eq $lang "ar" }}الخامة{{ else if eq $lang "es" }}Técnica{{ else if eq $lang "fr" }}Technique{{ else }}Техника{{ end }}</strong><span>{{ .Params.medium }}</span></div>{{ end }}
-      {{ if .Params.size }}<div class="row"><strong>{{ if eq $lang "fa" }}اندازه{{ else if eq $lang "en" }}Size{{ else if eq $lang "hy" }}Չափս{{ else if eq $lang "ar" }}المقاس{{ else if eq $lang "es" }}Tamaño{{ else if eq $lang "fr" }}Dimensions{{ else }}Размер{{ end }}</strong><span class="size-value">{{ .Params.size }}</span></div>{{ end }}
-      {{ if .Params.year }}<div class="row"><strong>{{ if eq $lang "fa" }}سال{{ else if eq $lang "en" }}Year{{ else if eq $lang "hy" }}Տարի{{ else if eq $lang "ar" }}السنة{{ else if eq $lang "es" }}Año{{ else if eq $lang "fr" }}Année{{ else }}Год{{ end }}</strong><span>{{ .Params.year }}</span></div>{{ end }}
+      {{ if .Params.medium }}<div class="row"><strong>{{ if eq $lang "fa" }}ماده{{ else if eq $lang "en" }}Medium{{ else if eq $lang "hy" }}Նյութ{{ else if eq $lang "ar" }}الخامة{{ else if eq $lang "es" }}Técnica{{ else if eq $lang "fr" }}Technique{{ else if eq $lang "pt" }}Técnica{{ else }}Техника{{ end }}</strong><span>{{ .Params.medium }}</span></div>{{ end }}
+      {{ if .Params.size }}<div class="row"><strong>{{ if eq $lang "fa" }}اندازه{{ else if eq $lang "en" }}Size{{ else if eq $lang "hy" }}Չափս{{ else if eq $lang "ar" }}المقاس{{ else if eq $lang "es" }}Tamaño{{ else if eq $lang "fr" }}Dimensions{{ else if eq $lang "pt" }}Tamanho{{ else }}Размер{{ end }}</strong><span class="size-value">{{ .Params.size }}</span></div>{{ end }}
+      {{ if .Params.year }}<div class="row"><strong>{{ if eq $lang "fa" }}سال{{ else if eq $lang "en" }}Year{{ else if eq $lang "hy" }}Տարի{{ else if eq $lang "ar" }}السنة{{ else if eq $lang "es" }}Año{{ else if eq $lang "fr" }}Année{{ else if eq $lang "pt" }}Ano{{ else }}Год{{ end }}</strong><span>{{ .Params.year }}</span></div>{{ end }}
       {{ with .Content }}<div class="contact2-body">{{ . }}</div>{{ end }}
     </div>
   </div>
