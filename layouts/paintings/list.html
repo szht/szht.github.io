@@ -57,7 +57,9 @@
    wheel / touch / drag move the camera into depth instead of scrolling. */
 body.persp-lock { height: 100vh; height: 100dvh; overflow: hidden; }
 body.persp-lock main { flex: 1; min-height: 0; display: flex; }
-body.persp-lock footer { display: none; }
+body.persp-lock footer { flex-shrink: 0; padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom, 0px)); }
+body.persp-lock footer .social-icons { margin-bottom: 0.25rem; }
+body.persp-lock footer p { margin: 0; }
 body.persp-lock .page2 {
   flex: 1; min-height: 0; width: 100%;
   display: flex; flex-direction: column;
