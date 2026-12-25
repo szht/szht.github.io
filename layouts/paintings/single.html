@@ -7,7 +7,7 @@
     <div class="meta2">
       <h1>{{ .Title }}</h1>
       {{ if .Params.medium }}<div class="row"><strong>{{ if eq $lang "fa" }}ماده{{ else if eq $lang "en" }}Medium{{ else }}Նյութ{{ end }}</strong><span>{{ .Params.medium }}</span></div>{{ end }}
-      {{ if .Params.size }}<div class="row"><strong>{{ if eq $lang "fa" }}اندازه{{ else if eq $lang "en" }}Size{{ else }}Չափս{{ end }}</strong><span>{{ .Params.size }}</span></div>{{ end }}
+      {{ if .Params.size }}<div class="row"><strong>{{ if eq $lang "fa" }}اندازه{{ else if eq $lang "en" }}Size{{ else }}Չափս{{ end }}</strong><span class="size-value">{{ .Params.size }}</span></div>{{ end }}
       {{ if .Params.year }}<div class="row"><strong>{{ if eq $lang "fa" }}سال{{ else if eq $lang "en" }}Year{{ else }}Տարի{{ end }}</strong><span>{{ .Params.year }}</span></div>{{ end }}
       {{ with .Content }}<div class="contact2-body">{{ . }}</div>{{ end }}
     </div>

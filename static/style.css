@@ -420,8 +420,6 @@ html[dir="rtl"] .hero-overlay .actions {
   display: inline-block;
 }
 .lang-btn {
-  padding: 0;
-  line-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -443,15 +441,16 @@ html[dir="rtl"] .hero-overlay .actions {
   border: 1px solid var(--border);
   border-radius: 8px;
   min-width: 140px;
-  padding-top: 6px;
+  margin-top: 4px;
   z-index: 200;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
-.lang-dropdown:hover .lang-menu {
+html[dir="rtl"] .lang-menu { right: auto; left: 0; }
+.lang-dropdown:hover .lang-menu,
+.lang-menu[style*="block"],
+.lang-dropdown:focus-within .lang-menu {
   display: block;
 }
-html[dir="rtl"] .lang-menu { right: auto; left: 0; }
-
 .lang-menu a {
   display: flex;
   align-items: center;
@@ -769,3 +768,5 @@ html[lang="fa"] .muted, html[lang="fa"] small { font-weight: 350; }
 .contact3-card .email{display:inline-block;background:var(--bg-secondary);border:1px solid var(--border);border-radius:999px;padding:.85rem 1.8rem;color:var(--accent);font-weight:700;font-size:1.05rem;text-decoration:none;direction:ltr;word-break:break-all;transition:border-color .2s,color .2s}
 .contact3-card .email:hover{border-color:var(--accent);color:var(--accent-hover)}
 
+
+.meta2 .size-value{direction:ltr;unicode-bidi:isolate}

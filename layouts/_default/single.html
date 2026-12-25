@@ -2,17 +2,23 @@
 {{ $isContact := or (eq .File.ContentBaseName "contact") (in .RelPermalink "/contact") }}
 {{ $isPainting := or (eq .Section "paintings") (in .RelPermalink "/paintings/") }}
 {{ if $isContact }}
-{{ partial "contact-page.html" . }}
+{{ $lang := .Site.Language.Lang }}
+<div class="contact3">
+  <div class="contact3-card">
+    <p>{{ if eq $lang "fa" }}برای ارتباط با من می‌توانید از ایمیل زیر استفاده کنید:{{ else if eq $lang "en" }}You can reach me at:{{ else }}Կարող եք կապվել ինձ հետ։{{ end }}</p>
+    <a class="email" href="mailto:zahrahasanit@gmail.com">zahrahasanit@gmail.com</a>
+  </div>
+</div>
 {{ else if $isPainting }}
-{{ $lang := "fa" }}{{ if in .RelPermalink "/en/" }}{{ $lang = "en" }}{{ else if in .RelPermalink "/hy/" }}{{ $lang = "hy" }}{{ end }}
+{{ $lang := .Site.Language.Lang }}
 <div class="page2">
-  <a href="{{ if eq $lang "fa" }}/paintings/{{ else }}/{{ $lang }}/paintings/{{ end }}" class="back2">{{ if eq $lang "fa" }}← بازگشت به نقاشی‌ها{{ else if eq $lang "en" }}← Back to Paintings{{ else }}← Վերադառնալ նկարներին{{ end }}</a>
+  <a href="{{ "paintings/" | relLangURL }}" class="back2">{{ if eq $lang "fa" }}← بازگشت به نقاشی‌ها{{ else if eq $lang "en" }}← Back to Paintings{{ else }}← Վերադառնալ նկարներին{{ end }}</a>
   <div class="painting2">
     {{ if .Params.image }}<div class="img protected-image" style="background-image:url('{{ .Params.image | absURL }}')" role="img" aria-label="{{ .Title }}"></div>{{ end }}
     <div class="meta2">
       <h1>{{ .Title }}</h1>
       {{ if .Params.medium }}<div class="row"><strong>{{ if eq $lang "fa" }}ماده{{ else if eq $lang "en" }}Medium{{ else }}Նյութ{{ end }}</strong><span>{{ .Params.medium }}</span></div>{{ end }}
-      {{ if .Params.size }}<div class="row"><strong>{{ if eq $lang "fa" }}اندازه{{ else if eq $lang "en" }}Size{{ else }}Չափս{{ end }}</strong><span>{{ .Params.size }}</span></div>{{ end }}
+      {{ if .Params.size }}<div class="row"><strong>{{ if eq $lang "fa" }}اندازه{{ else if eq $lang "en" }}Size{{ else }}Չափս{{ end }}</strong><span class="size-value">{{ .Params.size }}</span></div>{{ end }}
       {{ if .Params.year }}<div class="row"><strong>{{ if eq $lang "fa" }}سال{{ else if eq $lang "en" }}Year{{ else }}Տարի{{ end }}</strong><span>{{ .Params.year }}</span></div>{{ end }}
       {{ with .Content }}<div class="contact2-body">{{ . }}</div>{{ end }}
     </div>
