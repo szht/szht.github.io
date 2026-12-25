@@ -14,8 +14,11 @@
   <link rel="icon" type="image/jpeg" href="/favicon.jpg">
   <link rel="apple-touch-icon" href="/favicon.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ if .Params.description }}{{ .Params.description }}{{ else if .Summary }}{{ .Summary }}{{ else }}{{ .Site.Params.description | default .Site.Title }}{{ end }}">
+  <title>{{ if and .IsHome (eq $lang "en") }}Zahra Hasany (Ra) — AI Drug Discovery, Biotechnology &amp; Paintings{{ else if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ if .Params.description }}{{ .Params.description }}{{ else if and .IsHome (eq $lang "en") }}Zahra Hasany (Ra) analyses new AI drug discovery research and companies, with a background in biotechnology — plus her paintings.{{ else if and .IsHome (eq $lang "hy") }}Զահրա Հասանին (Րա) վերլուծում է դեղերի հայտնաբերման մեջ արհեստական բանականության նոր հետազոտություններն ու ընկերությունները, ինչպես նաև ներկայացնում է իր նկարները։{{ else if .Summary }}{{ .Summary }}{{ else }}{{ .Site.Params.description | default .Site.Title }}{{ end }}">
+  <meta name="author" content="Zahra Hasany">
+  {{ if eq $lang "en" }}<meta name="keywords" content="Zahra Hasany, AI drug discovery, biotechnology, drug discovery podcast, paintings">{{ end }}
+  <meta property="og:locale" content="{{ if eq $lang "fa" }}fa_IR{{ else if eq $lang "en" }}en_US{{ else }}hy_AM{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
   {{ $faPath := .RelPermalink }}{{ if eq $lang "en" }}{{ $faPath = strings.TrimPrefix "/en" .RelPermalink }}{{ else if eq $lang "hy" }}{{ $faPath = strings.TrimPrefix "/hy" .RelPermalink }}{{ end }}
   <link rel="alternate" hreflang="fa" href="https://hasany.me{{ $faPath }}">
