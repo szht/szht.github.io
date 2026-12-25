@@ -1,8 +1,15 @@
 {{ define "main" }}
 {{ $lang := .Site.Language.Lang }}
 <style>
-html, body { height: 100%; margin: 0; overflow: hidden; }
-body { height: 100dvh; overflow: hidden; }
+/* No-scroll page: header + main + footer together fill exactly one viewport. */
+html, body { height: 100vh; height: 100dvh; margin: 0; overflow: hidden; }
+body { display: flex; flex-direction: column; }
+header, footer { flex-shrink: 0; }
+nav { padding-top: 0.85rem; padding-bottom: 0.85rem; }
+main { flex: 1; min-height: 0; display: flex; }
+footer { padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px)); }
+footer .social-icons { margin-bottom: 0.3rem; }
+footer p { margin: 0; }
 .home-puzzle-bg {
   position: fixed;
   inset: 0;
@@ -19,11 +26,12 @@ body { height: 100dvh; overflow: hidden; }
   filter: grayscale(0.4);
 }
 .home2 {
-  height: 100dvh;
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 1.25rem;
+  padding: 0.75rem 1.25rem;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -37,7 +45,7 @@ body { height: 100dvh; overflow: hidden; }
   max-height: 100%;
 }
 .home2 h1 {
-  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  font-size: clamp(2rem, min(5.5vw, 7dvh), 3.8rem);
   line-height: 1.1;
   margin: 0 0 0.6rem;
   color: var(--text-bright);
@@ -62,7 +70,9 @@ body { height: 100dvh; overflow: hidden; }
   border-radius: 24px;
   padding: 0.8rem;
   box-shadow: 0 16px 40px rgba(0,0,0,.15);
-  max-width: 380px;
+  width: min(380px, 44dvh, 100%);
+  box-sizing: border-box;
+  justify-self: center;
   margin: 0 auto;
 }
 .home2-portrait .frame {
@@ -72,15 +82,26 @@ body { height: 100dvh; overflow: hidden; }
   background: center 18%/cover no-repeat;
 }
 @media (max-width: 800px) {
-  .home2-hero { grid-template-columns: 1fr; gap: 1.5rem; }
-  .home2-portrait { max-width: 280px; }
-  .home2 h1 { font-size: 2.1rem; }
+  .home2-hero { grid-template-columns: 1fr; gap: 1rem; }
+  .home2-portrait { width: min(250px, 29dvh, 72vw); padding: 0.6rem; }
+  .home2 h1 { font-size: clamp(1.7rem, 8vw, 2.1rem); margin-bottom: 0.35rem; }
+  .home2-role { margin-bottom: 0.55rem; }
+  .home2-intro { line-height: 1.7; }
   .home-puzzle-bg { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 480px) {
-  .home2 { padding: 0 1rem; }
-  .home2-portrait { max-width: 220px; }
+  .home2 { padding: 0.5rem 1rem; }
   .home2-intro { font-size: 0.92rem; }
+}
+/* Short screens (e.g. landscape phones): keep the two columns, shrink to fit. */
+@media (max-height: 520px) {
+  .home2-hero { grid-template-columns: 1.15fr 0.85fr; gap: 1.5rem; }
+  .home2-portrait { width: min(220px, 52dvh); padding: 0.5rem; }
+  .home2 h1 { font-size: clamp(1.5rem, 6dvh, 2.2rem); }
+  .home2-role { font-size: 1rem; margin-bottom: 0.5rem; }
+  .home2-intro { font-size: 0.9rem; line-height: 1.6; }
+  nav { padding-top: 0.55rem; padding-bottom: 0.55rem; }
+  footer { padding-top: 0.45rem; padding-bottom: 0.45rem; }
 }
 </style>
 

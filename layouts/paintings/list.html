@@ -53,31 +53,47 @@
 .gallery-grid .info h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--text-bright); }
 .gallery-grid .info p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
 
-/* Perspective */
+/* Perspective (default): the page itself is locked to one viewport so that
+   wheel / touch / drag move the camera into depth instead of scrolling. */
+body.persp-lock { height: 100vh; height: 100dvh; overflow: hidden; }
+body.persp-lock main { flex: 1; min-height: 0; display: flex; }
+body.persp-lock footer { display: none; }
+body.persp-lock .page2 {
+  flex: 1; min-height: 0; width: 100%;
+  display: flex; flex-direction: column;
+  padding-top: 1.1rem; padding-bottom: 0.75rem;
+}
+body.persp-lock .page2-eyebrow { margin-bottom: 0.35rem; }
+body.persp-lock .page2 h1 { font-size: clamp(1.55rem, 3.4vw, 2.3rem); margin-bottom: 0.25rem; }
+body.persp-lock .page2-lead { line-height: 1.65; }
+body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem auto 0.35rem; }
+#perspective-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .perspective-viewport {
   position: relative;
-  height: calc(100dvh - 180px);
-  min-height: 420px;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
   background: transparent;
   cursor: grab;
+  perspective: 900px;
+  perspective-origin: 50% 50%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .perspective-viewport:active { cursor: grabbing; }
 .perspective-world {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   transform-style: preserve-3d;
   will-change: transform;
 }
 .persp-item {
   position: absolute;
-  width: 160px;
-  height: 120px;
-  margin-left: -80px;
-  margin-top: -60px;
+  width: clamp(128px, 20vw, 238px);
+  aspect-ratio: 4 / 3;
   transform-style: preserve-3d;
-  transition: opacity 0.3s, filter 0.3s;
+  will-change: transform, opacity, filter;
 }
 .persp-item a {
   display: block;
@@ -85,7 +101,7 @@
   height: 100%;
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+  box-shadow: 0 10px 32px rgba(0,0,0,0.30);
   background: var(--card);
   border: 1px solid var(--border);
 }
@@ -99,12 +115,13 @@
   text-align: center;
   color: var(--muted);
   font-size: 0.85rem;
-  margin: 0.4rem 0 1rem;
+  margin: 0.25rem 0 0.5rem;
   opacity: 0.75;
 }
 @media (max-width: 700px) {
-  .persp-item { width: 120px; height: 90px; margin-left: -60px; margin-top: -45px; }
-  .perspective-viewport { height: calc(100dvh - 160px); }
+  .persp-item { width: clamp(96px, 34vw, 140px); }
+  body.persp-lock .page2 { padding-top: 0.8rem; }
+  body.persp-lock .page2-lead { display: none; }
 }
 </style>
 
@@ -141,7 +158,7 @@
 (function(){
   const paintings = [
     {{ range .Pages.ByWeight }}
-      { url: "{{ .RelPermalink }}", img: "{{ .Params.image | absURL }}", title: {{ .Title | jsonify }} },
+      { url: {{ .RelPermalink | jsonify }}, img: {{ .Params.image | absURL | jsonify }}, title: {{ .Title | jsonify }} },
     {{ end }}
   ].filter(p => p.img);
 
@@ -151,21 +168,26 @@
   const viewport = document.getElementById('perspective-viewport');
   const world = document.getElementById('perspective-world');
   let currentMode = 'perspective';
-  let depth = 0;
-  let isDragging = false, lastX = 0, lastY = 0, panX = 0, panY = 0;
 
-  function setMode(mode) {
-    currentMode = mode;
-    toggleBtns.forEach(b => {
-      const on = b.dataset.mode === mode;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on);
-    });
-    perspView.style.display = mode === 'perspective' ? 'block' : 'none';
-    gridView.style.display = mode === 'grid' ? 'grid' : 'none';
-    if (mode === 'perspective') buildLayers();
-  }
-  toggleBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  /* Depth model ---------------------------------------------------------
+     A fixed set of thumbnails lives at different depths (translateZ under a
+     real CSS perspective, so nearer ones are genuinely larger and sharper).
+     Scrolling moves the camera forward; a thumbnail that passes the camera
+     is recycled to the far end with a new random position and a painting
+     that is not currently on screen. Because fewer thumbnails are shown
+     than there are paintings, and a recycled thumbnail never reuses a
+     painting another visible thumbnail is showing (nor the one it just
+     showed), no two paintings visible at the same time are ever identical.
+     Repeats only appear in deeper layers, after the earlier copy has
+     passed the camera. The depth is endless in both directions. */
+  const COUNT = Math.max(1, Math.min(paintings.length - 1, 11));
+  const SPACING = 250;              // depth between neighbouring layers
+  const RANGE = COUNT * SPACING;    // total depth of the visible field
+  const NEAR = 260;                 // recycle once a thumbnail passes this
+  const items = [];
+  let cam = 0, target = 0;          // camera depth (smoothed / requested)
+  let panX = 0, panY = 0, panTX = 0, panTY = 0;
+  let rafId = null;
 
   function shuffle(arr) {
     const a = arr.slice();
@@ -175,91 +197,171 @@
     }
     return a;
   }
+  const clamp01 = v => Math.max(0, Math.min(1, v));
 
-  function buildLayers() {
-    world.innerHTML = '';
-    const layers = 12;
-    const perLayer = Math.min(5, paintings.length);
-    for (let layer = 0; layer < layers; layer++) {
-      const shuffled = shuffle(paintings);
-      const used = new Set();
-      for (let i = 0; i < perLayer; i++) {
-        let p = shuffled[i % shuffled.length];
-        // Ensure uniqueness in this layer
-        let attempts = 0;
-        while (used.has(p.img) && attempts < paintings.length) {
-          p = shuffled[(i + attempts) % shuffled.length];
-          attempts++;
-        }
-        used.add(p.img);
-        const item = document.createElement('div');
-        item.className = 'persp-item';
-        const z = -layer * 280 + (Math.random() - 0.5) * 40;
-        const x = (Math.random() - 0.5) * 70;
-        const y = (Math.random() - 0.5) * 50;
-        const scale = Math.max(0.45, 1 - layer * 0.07);
-        item.style.transform = `translate3d(${x}vw, ${y}vh, ${z}px) scale(${scale})`;
-        item.style.opacity = Math.max(0.35, 1 - layer * 0.08);
-        item.style.filter = `blur(${layer * 0.4}px)`;
-        item.innerHTML = `<a href="${p.url}"><div class="img protected-image" style="background-image:url('${p.img}')"></div></a>`;
-        world.appendChild(item);
+  // A scattered position, kept away from thumbnails at a similar depth so
+  // near layers do not pile up on top of each other.
+  function randomPos(self) {
+    let best = null, bestScore = -1;
+    for (let attempt = 0; attempt < 14; attempt++) {
+      const x = 4 + Math.random() * 92;
+      const y = 6 + Math.random() * 88;
+      let score = Infinity;
+      for (const other of items) {
+        if (other === self || Math.abs(other.z - self.z) > 750) continue;
+        const d = Math.hypot(other.x - x, (other.y - y) * 1.4);
+        if (d < score) score = d;
       }
+      if (score > bestScore) { bestScore = score; best = { x, y }; }
+      if (bestScore > 24) break;
     }
-    applyView();
+    return best;
   }
 
-  function applyView() {
-    world.style.transform = `translate3d(${panX}px, ${panY}px, ${depth}px)`;
+  function assignPainting(item) {
+    const inUse = new Set(items.filter(o => o !== item).map(o => o.painting.img));
+    let pool = paintings.filter(p => !inUse.has(p.img) && (!item.painting || p.img !== item.painting.img));
+    if (!pool.length) pool = paintings.filter(p => !inUse.has(p.img));
+    if (!pool.length) pool = paintings;
+    item.painting = pool[Math.floor(Math.random() * pool.length)];
+    item.link.href = item.painting.url;
+    item.link.setAttribute('aria-label', item.painting.title);
+    item.imgEl.style.backgroundImage = "url('" + item.painting.img + "')";
   }
 
-  // Wheel / scroll to go deeper
-  viewport.addEventListener('wheel', e => {
+  function recycle(item, direction) {
+    item.z += direction * RANGE;
+    assignPainting(item);
+    const pos = randomPos(item);
+    item.x = pos.x; item.y = pos.y;
+    item.rot = (Math.random() - 0.5) * 4;
+    item.el.style.left = item.x + '%';
+    item.el.style.top = item.y + '%';
+  }
+
+  function build() {
+    world.innerHTML = '';
+    items.length = 0;
+    const initial = shuffle(paintings).slice(0, COUNT);
+    for (let i = 0; i < COUNT; i++) {
+      const el = document.createElement('div');
+      el.className = 'persp-item';
+      el.innerHTML = '<a><div class="img protected-image"></div></a>';
+      world.appendChild(el);
+      const item = {
+        el: el,
+        link: el.querySelector('a'),
+        imgEl: el.querySelector('.img'),
+        painting: null,
+        z: 160 - i * SPACING,
+        x: 50, y: 50,
+        rot: (Math.random() - 0.5) * 4
+      };
+      items.push(item);
+      // First paint: the shuffled, duplicate-free starting set.
+      item.painting = initial[i];
+      item.link.href = item.painting.url;
+      item.link.setAttribute('aria-label', item.painting.title);
+      item.imgEl.style.backgroundImage = "url('" + item.painting.img + "')";
+      const pos = randomPos(item);
+      item.x = pos.x; item.y = pos.y;
+      el.style.left = item.x + '%';
+      el.style.top = item.y + '%';
+    }
+  }
+
+  function render() {
+    cam += (target - cam) * 0.085;
+    if (Math.abs(target - cam) < 0.05) cam = target;
+    panX += (panTX - panX) * 0.08;
+    panY += (panTY - panY) * 0.08;
+    world.style.transform = 'translate3d(' + panX + 'px,' + panY + 'px,0)';
+    for (const item of items) {
+      let rel = item.z + cam;
+      if (rel > NEAR) { recycle(item, -1); rel = item.z + cam; }
+      else if (rel < NEAR - RANGE) { recycle(item, 1); rel = item.z + cam; }
+      const depth01 = clamp01((rel - (NEAR - RANGE)) / RANGE); // 0 far, 1 near
+      let opacity = 0.28 + 0.72 * Math.pow(depth01, 1.4);
+      if (rel > 60) opacity *= clamp01(1 - (rel - 60) / 200); // fade as it passes
+      item.el.style.transform =
+        'translate(-50%,-50%) translateZ(' + rel.toFixed(1) + 'px) rotate(' + item.rot.toFixed(2) + 'deg)';
+      item.el.style.opacity = opacity.toFixed(3);
+      item.el.style.filter = 'blur(' + ((1 - depth01) * 3.2).toFixed(2) + 'px)';
+      item.el.style.zIndex = String(Math.round(rel) + 3000);
+      item.el.style.pointerEvents = rel > 175 ? 'none' : 'auto';
+      item.el.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible';
+    }
+    if (currentMode === 'perspective') rafId = requestAnimationFrame(render);
+    else rafId = null;
+  }
+  function startRender() { if (rafId === null) rafId = requestAnimationFrame(render); }
+
+  function setMode(mode) {
+    currentMode = mode;
+    toggleBtns.forEach(b => {
+      const on = b.dataset.mode === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    document.body.classList.toggle('persp-lock', mode === 'perspective');
+    perspView.style.display = mode === 'perspective' ? 'flex' : 'none';
+    gridView.style.display = mode === 'grid' ? 'grid' : 'none';
+    if (mode === 'perspective') { window.scrollTo(0, 0); startRender(); }
+  }
+  toggleBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+  // Mouse wheel / trackpad: camera into (or out of) the depth.
+  document.querySelector('main').addEventListener('wheel', e => {
     if (currentMode !== 'perspective') return;
     e.preventDefault();
-    depth += e.deltaY * 0.8;
-    depth = Math.max(-200, Math.min(depth, 3200));
-    applyView();
+    const unit = e.deltaMode === 1 ? 33 : (e.deltaMode === 2 ? viewport.clientHeight : 1);
+    target += e.deltaY * unit * 1.55;
+    startRender();
   }, { passive: false });
 
-  // Drag to pan
-  viewport.addEventListener('mousedown', e => {
+  // Drag (mouse or touch): swipe up / drag up goes deeper, sideways pans a
+  // little. A real drag must not turn into a click on a painting.
+  let dragging = false, dragDist = 0, lastX = 0, lastY = 0, suppressClick = false;
+  viewport.addEventListener('pointerdown', e => {
     if (currentMode !== 'perspective') return;
-    isDragging = true;
+    dragging = true; dragDist = 0;
     lastX = e.clientX; lastY = e.clientY;
-    viewport.style.cursor = 'grabbing';
   });
-  window.addEventListener('mousemove', e => {
-    if (!isDragging) return;
-    panX += e.clientX - lastX;
-    panY += e.clientY - lastY;
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
-    applyView();
+    dragDist += Math.abs(dx) + Math.abs(dy);
+    target += -dy * 2.6;
+    panTX = Math.max(-46, Math.min(46, panTX + dx * 0.35));
+    panTY = Math.max(-30, Math.min(30, panTY + dy * 0.18));
+    startRender();
   });
-  window.addEventListener('mouseup', () => { isDragging = false; viewport.style.cursor = 'grab'; });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    if (dragDist > 7) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 350);
+    }
+    panTX = 0; panTY = 0;
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  viewport.addEventListener('click', e => {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+  }, true);
+  viewport.addEventListener('dragstart', e => e.preventDefault());
 
-  // Touch
-  viewport.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1 || currentMode !== 'perspective') return;
-    isDragging = true;
-    lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
-  }, { passive: true });
-  window.addEventListener('touchmove', e => {
-    if (!isDragging || e.touches.length !== 1) return;
-    panX += e.touches[0].clientX - lastX;
-    panY += e.touches[0].clientY - lastY;
-    lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
-    applyView();
-  }, { passive: true });
-  window.addEventListener('touchend', () => { isDragging = false; });
-
-  // Arrow keys
+  // Arrow keys / page keys.
   window.addEventListener('keydown', e => {
     if (currentMode !== 'perspective') return;
-    const step = 120;
-    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { depth -= step; applyView(); }
-    else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { depth += step; applyView(); }
+    const step = 260;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') { target += step; startRender(); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') { target -= step; startRender(); }
   });
 
+  build();
   setMode('perspective');
 })();
 </script>
