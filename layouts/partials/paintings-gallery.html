@@ -119,7 +119,8 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   background: transparent;
 }
 html[dir] body .perspective-hint, html[dir] body .page2 .page2-lead, html[dir] body .page2 h1, html[dir] body .page2 .page2-eyebrow { text-align: center !important; }
-.page2-eyebrow { display: block; }
+.page2 .page2-lead { margin-inline: auto !important; }
+.page2 .page2-eyebrow { display: flex; width: fit-content; margin-inline: auto; justify-content: center; }
 .perspective-hint {
   text-align: center;
   color: var(--muted);
