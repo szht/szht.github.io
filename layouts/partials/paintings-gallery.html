@@ -334,16 +334,30 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   // press time is the one that opens.
   let dragging = false, dragDist = 0;
   let startX = 0, startY = 0, lastX = 0, lastY = 0, downLink = null, suppressClick = false;
-  viewport.addEventListener('pointerover', e => {
-    hoverFreeze = !!(e.target.closest && e.target.closest('.persp-item a'));
+  function pickPainting(x, y) {
+    let best = null, bestRel = -Infinity;
+    for (const item of items) {
+      const r = item.el.getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+        const rel = item.z + cam;
+        if (rel > bestRel) { bestRel = rel; best = item; }
+      }
+    }
+    return best;
+  }
+  viewport.addEventListener('pointermove', e => {
+    if (dragging) return;
+    const hit = pickPainting(e.clientX, e.clientY);
+    hoverFreeze = !!hit;
+    viewport.style.cursor = hit ? 'pointer' : '';
   });
   viewport.addEventListener('pointerleave', () => { hoverFreeze = false; });
   viewport.addEventListener('pointerdown', e => {
     if (currentMode !== 'perspective') return;
     dragging = true; dragActive = false; dragDist = 0;
     startX = lastX = e.clientX; startY = lastY = e.clientY;
-    const el = document.elementFromPoint(e.clientX, e.clientY);
-    downLink = el && el.closest ? el.closest('.persp-item a') : null;
+    const hit = pickPainting(e.clientX, e.clientY);
+    downLink = hit ? hit.link : null;
     target = cam; // freeze the camera so the painting stays under the finger
   });
   window.addEventListener('pointermove', e => {
@@ -365,7 +379,8 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   function endDrag(e) {
     if (!dragging) return;
     dragging = false;
-    if (!dragActive && e && e.type === 'pointerup' && e.button === 0 && !e.ctrlKey && !e.metaKey && downLink) {
+    const moved = e ? Math.hypot(e.clientX - startX, e.clientY - startY) : 999;
+    if (moved <= 18 && e && e.type === 'pointerup' && e.button === 0 && !e.ctrlKey && !e.metaKey && downLink) {
       suppressClick = true;
       setTimeout(() => { suppressClick = false; }, 350);
       window.location.href = downLink.href;
