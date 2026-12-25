@@ -1,16 +1,275 @@
 {{ define "main" }}
 {{ $lang := .Site.Language.Lang }}
+<style>
+.view-toggle {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 1.5rem 0 2rem;
+  position: sticky;
+  top: 70px;
+  z-index: 10;
+  background: var(--bg);
+  padding: 0.5rem;
+  border-radius: 12px;
+  width: fit-content;
+  margin-inline: auto;
+  border: 1px solid var(--border);
+}
+.view-toggle button {
+  padding: 0.55rem 1.2rem;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+.view-toggle button.active {
+  background: var(--accent);
+  color: white;
+}
+.view-toggle button:hover:not(.active) {
+  background: var(--bg-secondary);
+}
+
+/* Grid mode (existing style) */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  padding: 0 1rem 3rem;
+}
+.gallery-grid .work {
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.gallery-grid .work:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+.gallery-grid .imgwrap {
+  aspect-ratio: 4/3;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+.gallery-grid .img {
+  width: 100%;
+  height: 100%;
+  background: center/contain no-repeat;
+}
+.gallery-grid .info {
+  padding: 1rem 1.1rem;
+}
+.gallery-grid .info h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  color: var(--text-bright);
+}
+.gallery-grid .info p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Perspective mode */
+.perspective-stage {
+  position: relative;
+  height: 70vh;
+  min-height: 480px;
+  perspective: 1200px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  margin: 0 -1rem;
+}
+.perspective-stage:active { cursor: grabbing; }
+.perspective-world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.perspective-item {
+  position: absolute;
+  width: 280px;
+  height: 200px;
+  left: 50%;
+  top: 50%;
+  margin-left: -140px;
+  margin-top: -100px;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+}
+.perspective-item a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.perspective-item .img {
+  width: 100%;
+  height: 100%;
+  background: center/contain no-repeat;
+  background-color: var(--bg-secondary);
+}
+.perspective-hint {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  opacity: 0.8;
+}
+@media (max-width: 700px) {
+  .perspective-item { width: 200px; height: 150px; margin-left: -100px; margin-top: -75px; }
+  .perspective-stage { height: 60vh; }
+}
+</style>
+
 <div class="page2">
   <span class="page2-eyebrow">{{ if eq $lang "fa" }}گالری آثار{{ else if eq $lang "en" }}Gallery{{ else }}Պատկերասրահ{{ end }}</span>
   <h1>{{ .Title }}</h1>
-  <p class="page2-lead">{{ if eq $lang "fa" }}منتخبی از نقاشی‌های من با رنگ روغن و زغال روی بوم؛ میان منظره، چهره و روایت‌های شخصی. برای دیدن جزئیات هر اثر، روی آن کلیک کنید.{{ else if eq $lang "en" }}A selection of my paintings in oil and charcoal on canvas, moving between landscape, portrait, and personal narrative. Click any work to see its details.{{ else }}Իմ նկարների ընտրանին՝ յուղաներկով և ածուխով, բնապատկերի, դիմանկարի և անձնական պատմությունների միջև։ Մանրամասների համար սեղմեք գործի վրա։{{ end }}</p>
-  <div class="gallery2">
+  <p class="page2-lead">{{ if eq $lang "fa" }}منتخبی از نقاشی‌های من. برای جزئیات روی هر اثر کلیک کنید.{{ else if eq $lang "en" }}A selection of my paintings. Click any work for details.{{ else }}Իմ նկարների ընտրանին։ Մանրամասների համար սեղմեք։{{ end }}</p>
+
+  <div class="view-toggle" role="group" aria-label="View mode">
+    <button type="button" data-mode="perspective" class="active" aria-pressed="true">Perspective</button>
+    <button type="button" data-mode="grid" aria-pressed="false">Grid</button>
+  </div>
+
+  <!-- Perspective (default) -->
+  <div id="perspective-view" class="perspective-stage">
+    <div class="perspective-world" id="perspective-world">
+      {{ range $i, $p := .Pages.ByWeight }}
+        <div class="perspective-item" data-index="{{ $i }}" style="transform: translate3d({{ mul (mod $i 5) 40 }}px, {{ mul (div $i 5) 30 }}px, {{ mul (sub 6 (mod $i 7)) 80 }}px) rotateY({{ mul (sub (mod $i 5) 2) 8 }}deg);">
+          <a href="{{ $p.RelPermalink }}">
+            <div class="img protected-image" style="background-image:url('{{ $p.Params.image | absURL }}')"></div>
+          </a>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+  <p class="perspective-hint" id="perspective-hint">{{ if eq $lang "fa" }}اسکرول، درگ یا کلیدهای جهت‌نما برای حرکت{{ else if eq $lang "en" }}Scroll, drag, or use arrow keys to navigate{{ else }}Պտտեք, քաշեք կամ օգտագործեք սլաքները{{ end }}</p>
+
+  <!-- Grid -->
+  <div id="grid-view" class="gallery-grid" style="display:none;">
     {{ range .Pages.ByWeight }}
-      <a href="{{ .RelPermalink }}" class="work2">
-        {{ if .Params.image }}<div class="imgwrap"><div class="img protected-image" style="background-image:url('{{ .Params.image | absURL }}')"></div></div>{{ end }}
-        <div class="info"><h3>{{ .Title }}</h3><p>{{ .Summary }}</p></div>
+      <a href="{{ .RelPermalink }}" class="work">
+        {{ if .Params.image }}
+          <div class="imgwrap"><div class="img protected-image" style="background-image:url('{{ .Params.image | absURL }}')"></div></div>
+        {{ end }}
+        <div class="info">
+          <h3>{{ .Title }}</h3>
+          <p>{{ .Summary }}</p>
+        </div>
       </a>
     {{ end }}
   </div>
 </div>
+
+<script>
+(function(){
+  const toggleBtns = document.querySelectorAll('.view-toggle button');
+  const perspectiveView = document.getElementById('perspective-view');
+  const gridView = document.getElementById('grid-view');
+  const hint = document.getElementById('perspective-hint');
+  const world = document.getElementById('perspective-world');
+  let currentMode = 'perspective';
+  let offsetX = 0, offsetY = 0, isDragging = false, startX, startY, startOffsetX, startOffsetY;
+
+  function setMode(mode) {
+    currentMode = mode;
+    toggleBtns.forEach(b => {
+      const active = b.dataset.mode === mode;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active);
+    });
+    if (mode === 'perspective') {
+      perspectiveView.style.display = 'block';
+      hint.style.display = 'block';
+      gridView.style.display = 'none';
+    } else {
+      perspectiveView.style.display = 'none';
+      hint.style.display = 'none';
+      gridView.style.display = 'grid';
+    }
+  }
+
+  toggleBtns.forEach(btn => {
+    btn.addEventListener('click', () => setMode(btn.dataset.mode));
+  });
+
+  // Drag
+  perspectiveView.addEventListener('mousedown', e => {
+    isDragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    startOffsetX = offsetX;
+    startOffsetY = offsetY;
+    perspectiveView.style.cursor = 'grabbing';
+  });
+  window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    offsetX = startOffsetX + (e.clientX - startX);
+    offsetY = startOffsetY + (e.clientY - startY);
+    applyTransform();
+  });
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+    perspectiveView.style.cursor = 'grab';
+  });
+
+  // Touch
+  perspectiveView.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    isDragging = true;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    startOffsetX = offsetX;
+    startOffsetY = offsetY;
+  }, {passive: true});
+  window.addEventListener('touchmove', e => {
+    if (!isDragging || e.touches.length !== 1) return;
+    offsetX = startOffsetX + (e.touches[0].clientX - startX);
+    offsetY = startOffsetY + (e.touches[0].clientY - startY);
+    applyTransform();
+  }, {passive: true});
+  window.addEventListener('touchend', () => { isDragging = false; });
+
+  // Wheel
+  perspectiveView.addEventListener('wheel', e => {
+    e.preventDefault();
+    offsetX -= e.deltaX * 0.6;
+    offsetY -= e.deltaY * 0.6;
+    applyTransform();
+  }, {passive: false});
+
+  // Arrow keys
+  window.addEventListener('keydown', e => {
+    if (currentMode !== 'perspective') return;
+    const step = 80;
+    if (e.key === 'ArrowLeft') { offsetX += step; applyTransform(); }
+    else if (e.key === 'ArrowRight') { offsetX -= step; applyTransform(); }
+    else if (e.key === 'ArrowUp') { offsetY += step; applyTransform(); }
+    else if (e.key === 'ArrowDown') { offsetY -= step; applyTransform(); }
+  });
+
+  function applyTransform() {
+    world.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+  }
+
+  // Init
+  setMode('perspective');
+})();
+</script>
 {{ end }}

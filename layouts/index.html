@@ -1,83 +1,120 @@
 {{ define "main" }}
 {{ $lang := .Site.Language.Lang }}
 <style>
-.home2{max-width:1180px;margin:0 auto;padding:0 1.25rem 4.5rem}
-.home2 *{box-sizing:border-box}
-.home2-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:4.5rem 0 3.5rem}
-.home2-eyebrow{display:inline-flex;align-items:center;gap:.55rem;color:var(--accent);font-weight:700;font-size:.92rem;letter-spacing:.02em;margin-bottom:1.1rem}
-.home2-eyebrow::before{content:"";width:2.2rem;height:2px;background:var(--accent);border-radius:2px}
-.home2 h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.12;margin:0 0 .8rem;color:var(--text-bright);font-weight:800}
-.home2-role{font-size:clamp(1.15rem,2.4vw,1.5rem);color:var(--accent);font-weight:700;margin:0 0 1.2rem}
-.home2-intro{font-size:1.08rem;line-height:2;color:var(--muted);max-width:36rem;margin:0 0 1.8rem}
-.home2-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.8rem}
-.home2-actions .btn{padding:.8rem 1.7rem;border-radius:999px;font-weight:700}
-.home2-chips{display:flex;flex-wrap:wrap;gap:.55rem}
-.home2-chip{border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:999px;padding:.35rem .95rem;font-size:.88rem}
-.home2-portrait{position:relative;background:var(--card);border:1px solid var(--border);border-radius:30px;padding:1rem;box-shadow:0 24px 60px rgba(0,0,0,.22)}
-.home2-portrait .frame{border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:center 20%/cover no-repeat}
-.home2-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:.85rem}
-.home2-strip div{height:78px;border-radius:14px;background:center/cover no-repeat}
-.home2-section{padding:2.6rem 0 0}
-.home2-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
-.home2-head h2{font-size:clamp(1.6rem,3.4vw,2.2rem);color:var(--text-bright);margin:0;font-weight:800}
-.home2-head a{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
-.home2-head a:hover{color:var(--accent-hover)}
-.home2-works{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
-.home2-work{display:block;text-decoration:none;background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .2s,border-color .2s}
-.home2-work:hover{transform:translateY(-5px);border-color:var(--accent)}
-.home2-work .img{aspect-ratio:4/3;background:center/contain no-repeat;background-color:var(--bg-secondary)}
-.home2-work h3{margin:0;padding:1rem 1.1rem 1.15rem;font-size:1rem;color:var(--text-bright);line-height:1.7}
-.home2-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
-.home2-field{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.6rem}
-.home2-field .num{color:var(--accent);font-weight:800;font-size:.9rem;letter-spacing:.08em}
-.home2-field h3{color:var(--text-bright);margin:.7rem 0 .6rem;font-size:1.2rem}
-.home2-field p{color:var(--muted);line-height:1.95;margin:0;font-size:.98rem}
-.home2-cta{margin-top:3.2rem;background:linear-gradient(135deg,var(--bg-secondary),var(--card));border:1px solid var(--border);border-radius:26px;padding:2.6rem;text-align:center}
-.home2-cta h2{color:var(--text-bright);margin:0 0 .8rem;font-size:clamp(1.5rem,3vw,2rem)}
-.home2-cta p{color:var(--muted);line-height:1.95;margin:0 auto 1.6rem;max-width:34rem}
-@media(max-width:900px){.home2-hero{grid-template-columns:1fr;gap:2.2rem;padding-top:3rem}.home2-portrait{max-width:440px}.home2-works{grid-template-columns:repeat(2,1fr)}.home2-fields{grid-template-columns:1fr}}
-@media(max-width:520px){.home2-works{grid-template-columns:1fr}.home2-cta{padding:1.8rem 1.2rem}.home2-actions .btn{flex:1;text-align:center}}
+.home-puzzle-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  opacity: 0.12;
+  pointer-events: none;
+  gap: 2px;
+}
+.home-puzzle-bg .tile {
+  background: center/cover no-repeat;
+  filter: grayscale(0.3);
+}
+.home2 {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem 4.5rem;
+  position: relative;
+  z-index: 1;
+}
+.home2 * { box-sizing: border-box; }
+.home2-hero {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 5rem 0 3rem;
+  min-height: 70vh;
+}
+.home2 h1 {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 1.12;
+  margin: 0 0 .8rem;
+  color: var(--text-bright);
+  font-weight: 800;
+}
+.home2-role {
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 1.2rem;
+}
+.home2-intro {
+  font-size: 1.08rem;
+  line-height: 2;
+  color: var(--muted);
+  max-width: 36rem;
+  margin: 0;
+}
+.home2-portrait {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 1rem;
+  box-shadow: 0 24px 60px rgba(0,0,0,.18);
+}
+.home2-portrait .frame {
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background: center 20%/cover no-repeat;
+}
+@media (max-width: 900px) {
+  .home2-hero {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    padding-top: 3rem;
+    min-height: auto;
+  }
+  .home2-portrait { max-width: 440px; margin: 0 auto; }
+  .home-puzzle-bg { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(5, 1fr); }
+}
+@media (max-width: 520px) {
+  .home-puzzle-bg { grid-template-columns: repeat(2, 1fr); }
+}
 </style>
+
+<div class="home-puzzle-bg" aria-hidden="true">
+  {{ $paintings := slice
+    "/the-mountains-2.jpg"
+    "/the-mountains-1.jpg"
+    "/a-portrait-of-the-engineer-as-a-young-man.jpg"
+    "/in-the-mountains-of-rapture.jpg"
+    "/invitation-to-a-hair-combing-ceremony.jpg"
+    "/vault.jpg"
+    "/at-noon-on-the-fifth-of-bahman.jpg"
+    "/cut.jpg"
+    "/the-moment-of-a-secret-revealed.jpg"
+    "/lonely.jpg"
+    "/jungle-stricken.jpg"
+    "/i-had-run-through-the-indigo-turquoise-scent.jpg"
+    "/this-distance-will-be-filled-with-blood.jpg"
+  }}
+  {{ range $paintings }}
+  <div class="tile" style="background-image: url('{{ . }}');"></div>
+  {{ end }}
+  {{ range $paintings }}
+  <div class="tile" style="background-image: url('{{ . }}');"></div>
+  {{ end }}
+</div>
+
 <div class="home2">
   <section class="home2-hero">
     <div>
       <h1>{{ if eq $lang "fa" }}زهرا حسنی (را){{ else if eq $lang "en" }}Zahra Hasany (Ra){{ else }}Զահրա Հասանի (Րա){{ end }}</h1>
       <p class="home2-role">{{ if eq $lang "fa" }}نقاش و طراح گرافیک{{ else if eq $lang "en" }}Painter and Graphic Designer{{ else }}Նկարիչ և գրաֆիկական դիզայներ{{ end }}</p>
-      <p class="home2-intro">{{ if eq $lang "fa" }}در تقاطع هنر، طراحی و علم کار می‌کنم؛ نقاشی می‌کشم، طراحی گرافیک انجام می‌دهم و پیشینه‌ام در بیوتکنولوژی است. اینجا منتخبی از نقاشی‌ها و مسیر کاری من را می‌بینید.{{ else if eq $lang "en" }}I work at the intersection of art, design, and science — I paint, I design, and my background is in biotechnology. Here you will find a selection of my paintings and my path so far.{{ else }}Աշխատում եմ արվեստի, դիզայնի և գիտության խաչմերուկում․ նկարում եմ, զբաղվում եմ գրաֆիկական դիզայնով, իսկ կրթությունս կենսատեխնոլոգիայի ոլորտում է։ Այստեղ կգտնեք իմ նկարների ընտրանին և անցած ուղին։{{ end }}</p>
-
+      <p class="home2-intro">{{ if eq $lang "fa" }}در تقاطع هنر، طراحی و علم کار می‌کنم؛ نقاشی می‌کشم، طراحی گرافیک انجام می‌دهم و پیشینه‌ام در بیوتکنولوژی است.{{ else if eq $lang "en" }}I work at the intersection of art, design, and science — I paint, I design, and my background is in biotechnology.{{ else }}Աշխատում եմ արվեստի, դիզայնի և գիտության խաչմերուկում․ նկարում եմ, զբաղվում եմ գրաֆիկական դիզայնով, իսկ կրթությունս կենսատեխնոլոգիայի ոլորտում է։{{ end }}</p>
     </div>
     <div class="home2-portrait">
       <div class="frame protected-image" style="background-image:url(/profile.jpg)" role="img" aria-label="{{ .Site.Title }}"></div>
-
     </div>
-  </section>
-
-  <section class="home2-section">
-    <div class="home2-head">
-      <h2>{{ if eq $lang "fa" }}منتخب نقاشی‌ها{{ else if eq $lang "en" }}Selected Paintings{{ else }}Ընտրված նկարներ{{ end }}</h2>
-      <a href="{{ "/paintings/" | relLangURL }}">{{ if eq $lang "fa" }}همه آثار ←{{ else if eq $lang "en" }}All works →{{ else }}Բոլոր գործերը →{{ end }}</a>
-    </div>
-    <div class="home2-works">
-      <a class="home2-work" href="{{ "/paintings/" | relLangURL }}"><div class="img" style="background-image:url(/the-mountains-2.jpg)"></div><h3>{{ if eq $lang "fa" }}کوهسار ۲{{ else if eq $lang "en" }}The Mountains 2{{ else }}Լեռներ 2{{ end }}</h3></a>
-      <a class="home2-work" href="{{ "/paintings/" | relLangURL }}"><div class="img" style="background-image:url(/a-portrait-of-the-engineer-as-a-young-man.jpg)"></div><h3>{{ if eq $lang "fa" }}سیمای مرد مهندس در جوانی{{ else if eq $lang "en" }}A Portrait of the Engineer as a Young Man{{ else }}Ինժեների դիմանկարը երիտասարդ տարիքում{{ end }}</h3></a>
-      <a class="home2-work" href="{{ "/paintings/" | relLangURL }}"><div class="img" style="background-image:url(/in-the-mountains-of-rapture.jpg)"></div><h3>{{ if eq $lang "fa" }}در کوهسار طرب{{ else if eq $lang "en" }}In the Mountains of Rapture{{ else }}Հրճվանքի լեռներում{{ end }}</h3></a>
-      <a class="home2-work" href="{{ "/paintings/" | relLangURL }}"><div class="img" style="background-image:url(/the-moment-of-a-secret-revealed.jpg)"></div><h3>{{ if eq $lang "fa" }}لحظۀ کشف یک راز{{ else if eq $lang "en" }}The Moment of a Secret Revealed{{ else }}Գաղտնիքի բացահայտման պահը{{ end }}</h3></a>
-    </div>
-  </section>
-
-  <section class="home2-section">
-    <div class="home2-head">
-      <h2>{{ if eq $lang "fa" }}حوزه‌های کاری{{ else if eq $lang "en" }}Areas of Work{{ else }}Աշխատանքի ուղղություններ{{ end }}</h2>
-    </div>
-    <div class="home2-fields">
-      <div class="home2-field"><span class="num">01</span><h3>{{ if eq $lang "fa" }}نقاشی{{ else if eq $lang "en" }}Painting{{ else }}Նկարչություն{{ end }}</h3><p>{{ if eq $lang "fa" }}آثاری با رنگ روغن و زغال روی بوم؛ جایی میان منظره، چهره و روایت‌های شخصی.{{ else if eq $lang "en" }}Works in oil and charcoal on canvas, moving between landscape, portrait, and personal narrative.{{ else }}Յուղաներկով և ածուխով ստեղծված գործեր՝ բնապատկերի, դիմանկարի և անձնական պատմությունների միջև։{{ end }}</p></div>
-      <div class="home2-field"><span class="num">02</span><h3>{{ if eq $lang "fa" }}طراحی گرافیک{{ else if eq $lang "en" }}Graphic Design{{ else }}Գրաֆիկական դիզայն{{ end }}</h3><p>{{ if eq $lang "fa" }}طراحی هویت بصری و محتوای دیجیتال، با تمرکز بر سادگی، خوانایی و زیبایی.{{ else if eq $lang "en" }}Visual identity and digital content design, with a focus on simplicity, clarity, and beauty.{{ else }}Տեսողական ինքնության և թվային բովանդակության դիզայն՝ պարզության, հստակության և գեղեցկության վրա կենտրոնացմամբ։{{ end }}</p></div>
-      <div class="home2-field"><span class="num">03</span><h3>{{ if eq $lang "fa" }}بیوتکنولوژی{{ else if eq $lang "en" }}Biotechnology{{ else }}Կենսատեխնոլոգիա{{ end }}</h3><p>{{ if eq $lang "fa" }}پیشینه دانشگاهی در بیوتکنولوژی و علاقه به پیوند علم با هنر و فناوری‌های نو.{{ else if eq $lang "en" }}An academic background in biotechnology, and a lasting interest in where science meets art and new technology.{{ else }}Կրթություն կենսատեխնոլոգիայի ոլորտում և հետաքրքրություն գիտության, արվեստի ու նոր տեխնոլոգիաների հատման կետի նկատմամբ։{{ end }}</p></div>
-    </div>
-  </section>
-
-  <section class="home2-cta">
-    <a href="{{ "/contact/" | relLangURL }}" class="btn">{{ if eq $lang "fa" }}تماس با من{{ else if eq $lang "en" }}Contact Me{{ else }}Կապվել ինձ հետ{{ end }}</a>
   </section>
 </div>
 {{ end }}
