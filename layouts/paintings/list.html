@@ -5,41 +5,37 @@
   display: flex;
   gap: 0.5rem;
   justify-content: center;
-  margin: 1.5rem 0 2rem;
+  margin: 1rem 0 1.5rem;
   position: sticky;
-  top: 70px;
-  z-index: 10;
+  top: 60px;
+  z-index: 20;
   background: var(--bg);
-  padding: 0.5rem;
+  padding: 0.4rem;
   border-radius: 12px;
   width: fit-content;
   margin-inline: auto;
   border: 1px solid var(--border);
 }
 .view-toggle button {
-  padding: 0.55rem 1.2rem;
+  padding: 0.5rem 1.1rem;
   border: none;
   background: transparent;
   color: var(--text);
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.95rem;
-  transition: all 0.2s;
+  font-size: 0.92rem;
 }
 .view-toggle button.active {
   background: var(--accent);
-  color: white;
-}
-.view-toggle button:hover:not(.active) {
-  background: var(--bg-secondary);
+  color: #fff;
 }
 
-/* Grid mode (existing style) */
+/* Grid (unchanged style) */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.4rem;
   padding: 0 1rem 3rem;
 }
 .gallery-grid .work {
@@ -50,75 +46,50 @@
   overflow: hidden;
   transition: transform 0.2s, border-color 0.2s;
 }
-.gallery-grid .work:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-}
-.gallery-grid .imgwrap {
-  aspect-ratio: 4/3;
-  background: var(--bg-secondary);
-  overflow: hidden;
-}
-.gallery-grid .img {
-  width: 100%;
-  height: 100%;
-  background: center/contain no-repeat;
-}
-.gallery-grid .info {
-  padding: 1rem 1.1rem;
-}
-.gallery-grid .info h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.05rem;
-  color: var(--text-bright);
-}
-.gallery-grid .info p {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--muted);
-  line-height: 1.6;
-}
+.gallery-grid .work:hover { transform: translateY(-4px); border-color: var(--accent); }
+.gallery-grid .imgwrap { aspect-ratio: 4/3; background: var(--bg-secondary); }
+.gallery-grid .img { width: 100%; height: 100%; background: center/contain no-repeat; }
+.gallery-grid .info { padding: 0.9rem 1rem; }
+.gallery-grid .info h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--text-bright); }
+.gallery-grid .info p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
 
-/* Perspective mode */
-.perspective-stage {
+/* Perspective */
+.perspective-viewport {
   position: relative;
-  height: 70vh;
-  min-height: 480px;
-  perspective: 1200px;
+  height: calc(100dvh - 180px);
+  min-height: 420px;
   overflow: hidden;
+  background: transparent;
   cursor: grab;
-  user-select: none;
-  margin: 0 -1rem;
 }
-.perspective-stage:active { cursor: grabbing; }
+.perspective-viewport:active { cursor: grabbing; }
 .perspective-world {
   position: absolute;
-  inset: 0;
+  width: 100%;
+  height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
 }
-.perspective-item {
+.persp-item {
   position: absolute;
-  width: 280px;
-  height: 200px;
-  left: 50%;
-  top: 50%;
-  margin-left: -140px;
-  margin-top: -100px;
+  width: 160px;
+  height: 120px;
+  margin-left: -80px;
+  margin-top: -60px;
   transform-style: preserve-3d;
-  transition: transform 0.35s ease;
+  transition: opacity 0.3s, filter 0.3s;
 }
-.perspective-item a {
+.persp-item a {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.28);
   background: var(--card);
   border: 1px solid var(--border);
 }
-.perspective-item .img {
+.persp-item .img {
   width: 100%;
   height: 100%;
   background: center/contain no-repeat;
@@ -127,51 +98,40 @@
 .perspective-hint {
   text-align: center;
   color: var(--muted);
-  font-size: 0.9rem;
-  margin-top: 0.5rem;
-  opacity: 0.8;
+  font-size: 0.85rem;
+  margin: 0.4rem 0 1rem;
+  opacity: 0.75;
 }
 @media (max-width: 700px) {
-  .perspective-item { width: 200px; height: 150px; margin-left: -100px; margin-top: -75px; }
-  .perspective-stage { height: 60vh; }
+  .persp-item { width: 120px; height: 90px; margin-left: -60px; margin-top: -45px; }
+  .perspective-viewport { height: calc(100dvh - 160px); }
 }
 </style>
 
 <div class="page2">
   <span class="page2-eyebrow">{{ if eq $lang "fa" }}گالری آثار{{ else if eq $lang "en" }}Gallery{{ else }}Պատկերասրահ{{ end }}</span>
   <h1>{{ .Title }}</h1>
-  <p class="page2-lead">{{ if eq $lang "fa" }}منتخبی از نقاشی‌های من. برای جزئیات روی هر اثر کلیک کنید.{{ else if eq $lang "en" }}A selection of my paintings. Click any work for details.{{ else }}Իմ նկարների ընտրանին։ Մանրամասների համար սեղմեք։{{ end }}</p>
+  <p class="page2-lead" style="margin-bottom:0.5rem;">{{ if eq $lang "fa" }}برای جزئیات روی هر نقاشی کلیک کنید.{{ else if eq $lang "en" }}Click any painting for details.{{ else }}Մանրամասների համար սեղմեք։{{ end }}</p>
 
-  <div class="view-toggle" role="group" aria-label="View mode">
+  <div class="view-toggle" role="group">
     <button type="button" data-mode="perspective" class="active" aria-pressed="true">Perspective</button>
     <button type="button" data-mode="grid" aria-pressed="false">Grid</button>
   </div>
 
-  <!-- Perspective (default) -->
-  <div id="perspective-view" class="perspective-stage">
-    <div class="perspective-world" id="perspective-world">
-      {{ range $i, $p := .Pages.ByWeight }}
-        <div class="perspective-item" data-index="{{ $i }}" style="transform: translate3d({{ mul (mod $i 5) 40 }}px, {{ mul (div $i 5) 30 }}px, {{ mul (sub 6 (mod $i 7)) 80 }}px) rotateY({{ mul (sub (mod $i 5) 2) 8 }}deg);">
-          <a href="{{ $p.RelPermalink }}">
-            <div class="img protected-image" style="background-image:url('{{ $p.Params.image | absURL }}')"></div>
-          </a>
-        </div>
-      {{ end }}
+  <div id="perspective-view">
+    <p class="perspective-hint" id="perspective-hint">{{ if eq $lang "fa" }}اسکرول یا درگ برای رفتن به عمق — کلیدهای جهت‌نما هم کار می‌کنند{{ else if eq $lang "en" }}Scroll or drag to go deeper — arrow keys also work{{ else }}Պտտեք կամ քաշեք ավելի խորք գնալու համար{{ end }}</p>
+    <div class="perspective-viewport" id="perspective-viewport">
+      <div class="perspective-world" id="perspective-world"></div>
     </div>
   </div>
-  <p class="perspective-hint" id="perspective-hint">{{ if eq $lang "fa" }}اسکرول، درگ یا کلیدهای جهت‌نما برای حرکت{{ else if eq $lang "en" }}Scroll, drag, or use arrow keys to navigate{{ else }}Պտտեք, քաշեք կամ օգտագործեք սլաքները{{ end }}</p>
 
-  <!-- Grid -->
   <div id="grid-view" class="gallery-grid" style="display:none;">
     {{ range .Pages.ByWeight }}
       <a href="{{ .RelPermalink }}" class="work">
         {{ if .Params.image }}
           <div class="imgwrap"><div class="img protected-image" style="background-image:url('{{ .Params.image | absURL }}')"></div></div>
         {{ end }}
-        <div class="info">
-          <h3>{{ .Title }}</h3>
-          <p>{{ .Summary }}</p>
-        </div>
+        <div class="info"><h3>{{ .Title }}</h3><p>{{ .Summary }}</p></div>
       </a>
     {{ end }}
   </div>
@@ -179,96 +139,127 @@
 
 <script>
 (function(){
+  const paintings = [
+    {{ range .Pages.ByWeight }}
+      { url: "{{ .RelPermalink }}", img: "{{ .Params.image | absURL }}", title: {{ .Title | jsonify }} },
+    {{ end }}
+  ].filter(p => p.img);
+
   const toggleBtns = document.querySelectorAll('.view-toggle button');
-  const perspectiveView = document.getElementById('perspective-view');
+  const perspView = document.getElementById('perspective-view');
   const gridView = document.getElementById('grid-view');
-  const hint = document.getElementById('perspective-hint');
+  const viewport = document.getElementById('perspective-viewport');
   const world = document.getElementById('perspective-world');
   let currentMode = 'perspective';
-  let offsetX = 0, offsetY = 0, isDragging = false, startX, startY, startOffsetX, startOffsetY;
+  let depth = 0;
+  let isDragging = false, lastX = 0, lastY = 0, panX = 0, panY = 0;
 
   function setMode(mode) {
     currentMode = mode;
     toggleBtns.forEach(b => {
-      const active = b.dataset.mode === mode;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-pressed', active);
+      const on = b.dataset.mode === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on);
     });
-    if (mode === 'perspective') {
-      perspectiveView.style.display = 'block';
-      hint.style.display = 'block';
-      gridView.style.display = 'none';
-    } else {
-      perspectiveView.style.display = 'none';
-      hint.style.display = 'none';
-      gridView.style.display = 'grid';
+    perspView.style.display = mode === 'perspective' ? 'block' : 'none';
+    gridView.style.display = mode === 'grid' ? 'grid' : 'none';
+    if (mode === 'perspective') buildLayers();
+  }
+  toggleBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
     }
+    return a;
   }
 
-  toggleBtns.forEach(btn => {
-    btn.addEventListener('click', () => setMode(btn.dataset.mode));
-  });
+  function buildLayers() {
+    world.innerHTML = '';
+    const layers = 12;
+    const perLayer = Math.min(5, paintings.length);
+    for (let layer = 0; layer < layers; layer++) {
+      const shuffled = shuffle(paintings);
+      const used = new Set();
+      for (let i = 0; i < perLayer; i++) {
+        let p = shuffled[i % shuffled.length];
+        // Ensure uniqueness in this layer
+        let attempts = 0;
+        while (used.has(p.img) && attempts < paintings.length) {
+          p = shuffled[(i + attempts) % shuffled.length];
+          attempts++;
+        }
+        used.add(p.img);
+        const item = document.createElement('div');
+        item.className = 'persp-item';
+        const z = -layer * 280 + (Math.random() - 0.5) * 40;
+        const x = (Math.random() - 0.5) * 70;
+        const y = (Math.random() - 0.5) * 50;
+        const scale = Math.max(0.45, 1 - layer * 0.07);
+        item.style.transform = `translate3d(${x}vw, ${y}vh, ${z}px) scale(${scale})`;
+        item.style.opacity = Math.max(0.35, 1 - layer * 0.08);
+        item.style.filter = `blur(${layer * 0.4}px)`;
+        item.innerHTML = `<a href="${p.url}"><div class="img protected-image" style="background-image:url('${p.img}')"></div></a>`;
+        world.appendChild(item);
+      }
+    }
+    applyView();
+  }
 
-  // Drag
-  perspectiveView.addEventListener('mousedown', e => {
+  function applyView() {
+    world.style.transform = `translate3d(${panX}px, ${panY}px, ${depth}px)`;
+  }
+
+  // Wheel / scroll to go deeper
+  viewport.addEventListener('wheel', e => {
+    if (currentMode !== 'perspective') return;
+    e.preventDefault();
+    depth += e.deltaY * 0.8;
+    depth = Math.max(-200, Math.min(depth, 3200));
+    applyView();
+  }, { passive: false });
+
+  // Drag to pan
+  viewport.addEventListener('mousedown', e => {
+    if (currentMode !== 'perspective') return;
     isDragging = true;
-    startX = e.clientX;
-    startY = e.clientY;
-    startOffsetX = offsetX;
-    startOffsetY = offsetY;
-    perspectiveView.style.cursor = 'grabbing';
+    lastX = e.clientX; lastY = e.clientY;
+    viewport.style.cursor = 'grabbing';
   });
   window.addEventListener('mousemove', e => {
     if (!isDragging) return;
-    offsetX = startOffsetX + (e.clientX - startX);
-    offsetY = startOffsetY + (e.clientY - startY);
-    applyTransform();
+    panX += e.clientX - lastX;
+    panY += e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    applyView();
   });
-  window.addEventListener('mouseup', () => {
-    isDragging = false;
-    perspectiveView.style.cursor = 'grab';
-  });
+  window.addEventListener('mouseup', () => { isDragging = false; viewport.style.cursor = 'grab'; });
 
   // Touch
-  perspectiveView.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1) return;
+  viewport.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1 || currentMode !== 'perspective') return;
     isDragging = true;
-    startX = e.touches[0].clientX;
-    startY = e.touches[0].clientY;
-    startOffsetX = offsetX;
-    startOffsetY = offsetY;
-  }, {passive: true});
+    lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+  }, { passive: true });
   window.addEventListener('touchmove', e => {
     if (!isDragging || e.touches.length !== 1) return;
-    offsetX = startOffsetX + (e.touches[0].clientX - startX);
-    offsetY = startOffsetY + (e.touches[0].clientY - startY);
-    applyTransform();
-  }, {passive: true});
+    panX += e.touches[0].clientX - lastX;
+    panY += e.touches[0].clientY - lastY;
+    lastX = e.touches[0].clientX; lastY = e.touches[0].clientY;
+    applyView();
+  }, { passive: true });
   window.addEventListener('touchend', () => { isDragging = false; });
-
-  // Wheel
-  perspectiveView.addEventListener('wheel', e => {
-    e.preventDefault();
-    offsetX -= e.deltaX * 0.6;
-    offsetY -= e.deltaY * 0.6;
-    applyTransform();
-  }, {passive: false});
 
   // Arrow keys
   window.addEventListener('keydown', e => {
     if (currentMode !== 'perspective') return;
-    const step = 80;
-    if (e.key === 'ArrowLeft') { offsetX += step; applyTransform(); }
-    else if (e.key === 'ArrowRight') { offsetX -= step; applyTransform(); }
-    else if (e.key === 'ArrowUp') { offsetY += step; applyTransform(); }
-    else if (e.key === 'ArrowDown') { offsetY -= step; applyTransform(); }
+    const step = 120;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { depth -= step; applyView(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { depth += step; applyView(); }
   });
 
-  function applyTransform() {
-    world.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
-  }
-
-  // Init
   setMode('perspective');
 })();
 </script>

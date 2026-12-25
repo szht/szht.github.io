@@ -1,6 +1,49 @@
 {{ define "main" }}
 {{ $lang := .Site.Language.Lang }}
-<div class="contact3">
+<style>
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { height: 100dvh; overflow: hidden; }
+.contact-fit {
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.contact3-card {
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.2rem 1.8rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 12px 36px rgba(0,0,0,.12);
+}
+.contact3-card p {
+  margin: 0 0 1.2rem;
+  font-size: 1.05rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.contact3-card .email {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  word-break: break-all;
+}
+.contact3-card .email:hover { color: var(--accent-hover); }
+@media (max-width: 480px) {
+  .contact3-card { padding: 1.6rem 1.2rem; }
+  .contact3-card p { font-size: 0.98rem; }
+  .contact3-card .email { font-size: 1.05rem; }
+}
+</style>
+<div class="contact-fit">
   <div class="contact3-card">
     <p>{{ if eq $lang "fa" }}برای ارتباط با من می‌توانید از ایمیل زیر استفاده کنید:{{ else if eq $lang "en" }}You can reach me at:{{ else }}Կարող եք կապվել ինձ հետ։{{ end }}</p>
     <a class="email" href="mailto:zahrahasanit@gmail.com">zahrahasanit@gmail.com</a>

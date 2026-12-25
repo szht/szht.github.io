@@ -1,6 +1,8 @@
 {{ define "main" }}
 {{ $lang := .Site.Language.Lang }}
 <style>
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { height: 100dvh; overflow: hidden; }
 .home-puzzle-bg {
   position: fixed;
   inset: 0;
@@ -8,101 +10,90 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(4, 1fr);
-  opacity: 0.12;
+  opacity: 0.1;
   pointer-events: none;
   gap: 2px;
 }
 .home-puzzle-bg .tile {
   background: center/cover no-repeat;
-  filter: grayscale(0.3);
+  filter: grayscale(0.4);
 }
 .home2 {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 1.25rem 4.5rem;
-  position: relative;
-  z-index: 1;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.25rem;
+  box-sizing: border-box;
+  overflow: hidden;
 }
-.home2 * { box-sizing: border-box; }
 .home2-hero {
   display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  gap: 3rem;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
   align-items: center;
-  padding: 5rem 0 3rem;
-  min-height: 70vh;
+  width: 100%;
+  max-width: 1100px;
+  max-height: 100%;
 }
 .home2 h1 {
-  font-size: clamp(2.6rem, 6vw, 4.4rem);
-  line-height: 1.12;
-  margin: 0 0 .8rem;
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  line-height: 1.1;
+  margin: 0 0 0.6rem;
   color: var(--text-bright);
   font-weight: 800;
 }
 .home2-role {
-  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
   color: var(--accent);
   font-weight: 700;
-  margin: 0 0 1.2rem;
+  margin: 0 0 1rem;
 }
 .home2-intro {
-  font-size: 1.08rem;
-  line-height: 2;
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  line-height: 1.85;
   color: var(--muted);
-  max-width: 36rem;
+  max-width: 34rem;
   margin: 0;
 }
 .home2-portrait {
-  position: relative;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 30px;
-  padding: 1rem;
-  box-shadow: 0 24px 60px rgba(0,0,0,.18);
+  border-radius: 24px;
+  padding: 0.8rem;
+  box-shadow: 0 16px 40px rgba(0,0,0,.15);
+  max-width: 380px;
+  margin: 0 auto;
 }
 .home2-portrait .frame {
-  border-radius: 22px;
+  border-radius: 18px;
   overflow: hidden;
   aspect-ratio: 4/5;
-  background: center 20%/cover no-repeat;
+  background: center 18%/cover no-repeat;
 }
-@media (max-width: 900px) {
-  .home2-hero {
-    grid-template-columns: 1fr;
-    gap: 2.2rem;
-    padding-top: 3rem;
-    min-height: auto;
-  }
-  .home2-portrait { max-width: 440px; margin: 0 auto; }
-  .home-puzzle-bg { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(5, 1fr); }
+@media (max-width: 800px) {
+  .home2-hero { grid-template-columns: 1fr; gap: 1.5rem; }
+  .home2-portrait { max-width: 280px; }
+  .home2 h1 { font-size: 2.1rem; }
+  .home-puzzle-bg { grid-template-columns: repeat(3, 1fr); }
 }
-@media (max-width: 520px) {
-  .home-puzzle-bg { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 480px) {
+  .home2 { padding: 0 1rem; }
+  .home2-portrait { max-width: 220px; }
+  .home2-intro { font-size: 0.92rem; }
 }
 </style>
 
 <div class="home-puzzle-bg" aria-hidden="true">
   {{ $paintings := slice
-    "/the-mountains-2.jpg"
-    "/the-mountains-1.jpg"
-    "/a-portrait-of-the-engineer-as-a-young-man.jpg"
-    "/in-the-mountains-of-rapture.jpg"
-    "/invitation-to-a-hair-combing-ceremony.jpg"
-    "/vault.jpg"
-    "/at-noon-on-the-fifth-of-bahman.jpg"
-    "/cut.jpg"
-    "/the-moment-of-a-secret-revealed.jpg"
-    "/lonely.jpg"
-    "/jungle-stricken.jpg"
-    "/i-had-run-through-the-indigo-turquoise-scent.jpg"
+    "/the-mountains-2.jpg" "/the-mountains-1.jpg" "/a-portrait-of-the-engineer-as-a-young-man.jpg"
+    "/in-the-mountains-of-rapture.jpg" "/invitation-to-a-hair-combing-ceremony.jpg" "/vault.jpg"
+    "/at-noon-on-the-fifth-of-bahman.jpg" "/cut.jpg" "/the-moment-of-a-secret-revealed.jpg"
+    "/lonely.jpg" "/jungle-stricken.jpg" "/i-had-run-through-the-indigo-turquoise-scent.jpg"
     "/this-distance-will-be-filled-with-blood.jpg"
   }}
-  {{ range $paintings }}
-  <div class="tile" style="background-image: url('{{ . }}');"></div>
-  {{ end }}
-  {{ range $paintings }}
-  <div class="tile" style="background-image: url('{{ . }}');"></div>
-  {{ end }}
+  {{ range $paintings }}<div class="tile" style="background-image:url('{{ . }}')"></div>{{ end }}
+  {{ range $paintings }}<div class="tile" style="background-image:url('{{ . }}')"></div>{{ end }}
 </div>
 
 <div class="home2">
