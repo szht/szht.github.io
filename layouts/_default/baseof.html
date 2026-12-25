@@ -34,7 +34,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <style>
+    .lang-dropdown { padding-bottom: 14px; margin-bottom: -14px; }
     .lang-dropdown:hover .lang-menu,
+    .lang-dropdown.open .lang-menu,
     .lang-dropdown:focus-within .lang-menu { display: block; }
     .lang-menu { margin-top: 0; }
     .lang-menu::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
@@ -132,6 +134,24 @@
       document.documentElement.classList.toggle('light');
       localStorage.setItem('theme', document.documentElement.classList.contains('light') ? 'light' : 'dark');
     });
+    // Language menu: opens on hover and stays open briefly after the pointer
+    // leaves, so it never snaps shut while moving into it (all pages/languages).
+    (function () {
+      var dd = document.querySelector('.lang-dropdown');
+      if (!dd) return;
+      var timer = null;
+      function open() { clearTimeout(timer); dd.classList.add('open'); }
+      function closeSoon() { clearTimeout(timer); timer = setTimeout(function () { dd.classList.remove('open'); }, 350); }
+      dd.addEventListener('mouseenter', open);
+      dd.addEventListener('mouseleave', closeSoon);
+      dd.querySelector('.lang-btn').addEventListener('click', function (e) {
+        e.stopPropagation();
+        dd.classList.toggle('open');
+      });
+      document.addEventListener('click', function (e) {
+        if (!dd.contains(e.target)) dd.classList.remove('open');
+      });
+    })();
     document.addEventListener('contextmenu', e => {
       if (e.target.closest('.protected-image, .profile-img')) e.preventDefault();
     });
