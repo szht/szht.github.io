@@ -54,8 +54,8 @@
 
 /* Perspective (default): the page itself is locked to one viewport so that
    wheel / touch / drag move the camera into depth instead of scrolling. */
-body.persp-lock { height: 100vh; height: 100dvh; height: 100svh; min-height: 0; max-height: 100svh; overflow: hidden; }
-body.persp-lock main { flex: 1; min-height: 0; display: flex; }
+body.persp-lock { height: 100vh; height: 100dvh; height: 100svh; min-height: 0 !important; max-height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+body.persp-lock main { min-height: 0 !important; overflow: hidden; display: flex; }
 body.persp-lock footer { flex-shrink: 0; padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom, 0px)); }
 body.persp-lock footer .social-icons { margin-bottom: 0.25rem; }
 body.persp-lock footer p { margin: 0; }
@@ -204,8 +204,8 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   function randomPos(self) {
     let best = null, bestScore = -1;
     for (let attempt = 0; attempt < 14; attempt++) {
-      const x = 14 + Math.random() * 72;
-      const y = 24 + Math.random() * 52;
+      const x = 16 + Math.random() * 68;
+      const y = 26 + Math.random() * 48;
       let score = Infinity;
       for (const other of items) {
         if (other === self || Math.abs(other.z - self.z) > 750) continue;
@@ -265,8 +265,8 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
       item.link.setAttribute('aria-label', item.painting.title);
       item.imgEl.src = item.painting.img;
       const zone = zones[i % zones.length];
-      item.x = zone.x + (Math.random() - 0.5) * 8;
-      item.y = zone.y + (Math.random() - 0.5) * 10;
+      item.x = Math.max(16, Math.min(84, zone.x + (Math.random() - 0.5) * 8));
+      item.y = Math.max(26, Math.min(74, zone.y + (Math.random() - 0.5) * 10));
       el.style.left = item.x + '%';
       el.style.top = item.y + '%';
     }
@@ -290,7 +290,7 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
       item.el.style.opacity = opacity.toFixed(3);
       item.el.style.filter = 'blur(' + ((1 - depth01) * 3.2).toFixed(2) + 'px)';
       item.el.style.zIndex = String(Math.round(rel) + 3000);
-      item.el.style.pointerEvents = rel > 175 ? 'none' : 'auto';
+      item.el.style.pointerEvents = 'auto';
       item.el.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible';
     }
     if (currentMode === 'perspective') rafId = requestAnimationFrame(render);
@@ -342,7 +342,7 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   function endDrag(e) {
     if (!dragging) return;
     dragging = false;
-    if (dragDist <= 16 && e && e.type === 'pointerup' && e.button === 0 && !e.ctrlKey && !e.metaKey) {
+    if (dragDist <= 24 && e && e.type === 'pointerup' && e.button === 0 && !e.ctrlKey && !e.metaKey) {
       const el = document.elementFromPoint(e.clientX, e.clientY);
       const link = el && el.closest ? el.closest('.persp-item a') : null;
       if (link) {
@@ -352,7 +352,7 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
         return;
       }
     }
-    if (dragDist > 16) {
+    if (dragDist > 24) {
       suppressClick = true;
       setTimeout(() => { suppressClick = false; }, 350);
     }

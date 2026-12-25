@@ -1,11 +1,11 @@
 {{ $lang := "fa" }}{{ if in .RelPermalink "/en/" }}{{ $lang = "en" }}{{ else if in .RelPermalink "/hy/" }}{{ $lang = "hy" }}{{ end }}
 <style>
 /* No-scroll page: header + main + footer together fill exactly one viewport. */
-html, body { height: 100vh; height: 100dvh; height: 100svh; min-height: 0; max-height: 100svh; margin: 0; overflow: hidden; }
-body { display: flex; flex-direction: column; }
+html, body { height: 100vh; height: 100dvh; height: 100svh; min-height: 0 !important; max-height: 100svh; margin: 0; overflow: hidden; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 header, footer { flex-shrink: 0; }
 nav { padding-top: 0.85rem; padding-bottom: 0.85rem; }
-main { flex: 1; min-height: 0; display: flex; }
+main { min-height: 0 !important; overflow: hidden; display: flex; }
 footer { padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px)); }
 footer .social-icons { margin-bottom: 0.3rem; }
 footer p { margin: 0; }
