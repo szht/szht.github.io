@@ -64,8 +64,8 @@
     .lang-menu { margin-top: 0; }
     .lang-menu::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
     nav ul a.active { color: var(--text-bright) !important; font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-    .lang-btn { display: inline-flex; align-items: center; gap: 4px; }
-    .lang-btn .chev { font-size: 10px; line-height: 1; color: var(--muted); transition: transform .2s ease; }
+    .lang-btn { display: inline-flex; align-items: center; justify-content: center; position: relative; min-width: 68px; padding-inline: 22px; box-sizing: border-box; }
+    .lang-btn .chev { position: absolute; inset-inline-end: 8px; top: 50%; translate: 0 -50%; font-size: 10px; line-height: 1; color: var(--muted); transition: transform .2s ease; }
     .lang-dropdown:hover .lang-btn .chev, .lang-dropdown.open .lang-btn .chev { transform: rotate(180deg); }
     /* Theme toggle: one round button, sun in dark mode / moon in light mode. */
     #theme-toggle {
