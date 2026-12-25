@@ -78,8 +78,11 @@ footer p { margin: 0; }
 .home2-portrait .frame {
   border-radius: 18px;
   overflow: hidden;
+  display: block;
+  width: 100%;
   aspect-ratio: 4/5;
-  background: center 18%/cover no-repeat;
+  object-fit: cover;
+  object-position: center 18%;
 }
 @media (max-width: 800px) {
   .home2-hero { grid-template-columns: 1fr; gap: 1rem; }
@@ -125,7 +128,7 @@ footer p { margin: 0; }
       <p class="home2-intro">{{ if eq $lang "fa" }}در تقاطع هنر، طراحی و علم کار می‌کنم؛ نقاشی می‌کشم، طراحی گرافیک انجام می‌دهم و پیشینه‌ام در بیوتکنولوژی است.{{ else if eq $lang "en" }}I work at the intersection of art, design, and science — I paint, I design, and my background is in biotechnology.{{ else }}Աշխատում եմ արվեստի, դիզայնի և գիտության խաչմերուկում․ նկարում եմ, զբաղվում եմ գրաֆիկական դիզայնով, իսկ կրթությունս կենսատեխնոլոգիայի ոլորտում է։{{ end }}</p>
     </div>
     <div class="home2-portrait">
-      <div class="frame protected-image" style="background-image:url(/profile.jpg)" role="img" aria-label="{{ .Site.Title }}"></div>
+      <img class="frame protected-image" src="/profile.jpg" alt="{{ .Site.Title }}">
     </div>
   </section>
 </div>
