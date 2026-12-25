@@ -9,6 +9,21 @@ main { min-height: 0 !important; overflow: hidden; display: flex; }
 footer { padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px)); }
 footer .social-icons { margin-bottom: 0.3rem; }
 footer p { margin: 0; }
+.contact-puzzle-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  opacity: 0.88;
+  pointer-events: none;
+  gap: 2px;
+}
+.contact-puzzle-bg .tile { background: center/cover no-repeat; }
+@media (max-width: 700px) {
+  .contact-puzzle-bg { grid-template-columns: repeat(3, 1fr); }
+}
 .contact-fit {
   flex: 1;
   min-height: 0;
@@ -50,6 +65,17 @@ html[dir] .contact3-card, html[dir] .contact3-card p, html[dir] .contact3-card .
   .contact3-card .email { font-size: 1.05rem; }
 }
 </style>
+<div class="contact-puzzle-bg" aria-hidden="true">
+  {{ $paintings := slice
+    "/the-mountains-2.jpg" "/the-mountains-1.jpg" "/a-portrait-of-the-engineer-as-a-young-man.jpg"
+    "/in-the-mountains-of-rapture.jpg" "/invitation-to-a-hair-combing-ceremony.jpg" "/vault.jpg"
+    "/at-noon-on-the-fifth-of-bahman.jpg" "/cut.jpg" "/the-moment-of-a-secret-revealed.jpg"
+    "/lonely.jpg" "/jungle-stricken.jpg" "/i-had-run-through-the-indigo-turquoise-scent.jpg"
+    "/this-distance-will-be-filled-with-blood.jpg"
+  }}
+  {{ range $paintings }}<div class="tile" style="background-image:url('{{ . }}')"></div>{{ end }}
+  {{ range $paintings }}<div class="tile" style="background-image:url('{{ . }}')"></div>{{ end }}
+</div>
 <div class="contact-fit">
   <div class="contact3-card">
     <p>{{ if eq $lang "fa" }}برای ارتباط با من می‌توانید از ایمیل زیر استفاده کنید:{{ else if eq $lang "en" }}You can reach me at:{{ else if eq $lang "hy" }}Կարող եք կապվել ինձ հետ։{{ else if eq $lang "ar" }}يمكنكم التواصل معي عبر البريد الإلكتروني التالي:{{ else if eq $lang "es" }}Puedes contactarme en:{{ else if eq $lang "fr" }}Vous pouvez me contacter à :{{ else if eq $lang "pt" }}Você pode entrar em contato comigo em:{{ else }}Вы можете связаться со мной по электронной почте:{{ end }}</p>
