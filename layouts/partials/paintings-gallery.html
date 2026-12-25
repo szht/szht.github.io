@@ -98,10 +98,14 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
 .persp-item a {
   display: block;
   width: 100%;
+  padding: 8px;
+  margin: -8px;
+  cursor: pointer;
   background: transparent;
   border: none;
   box-shadow: none;
 }
+.persp-item .img { cursor: pointer; }
 .persp-item .img {
   display: block;
   width: 100%;
@@ -188,6 +192,7 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   let cam = 0, target = 0;          // camera depth (smoothed / requested)
   let panX = 0, panY = 0, panTX = 0, panTY = 0;
   let rafId = null;
+  let hoverFreeze = false, dragActive = false;
 
   function shuffle(arr) {
     const a = arr.slice();
@@ -273,6 +278,7 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   }
 
   function render() {
+    if (hoverFreeze && !dragActive) target = cam;
     cam += (target - cam) * 0.085;
     if (Math.abs(target - cam) < 0.05) cam = target;
     panX += (panTX - panX) * 0.08;
@@ -322,15 +328,32 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   }, { passive: false });
 
   // Drag (mouse or touch): swipe up / drag up goes deeper, sideways pans a
-  // little. A real drag must not turn into a click on a painting.
-  let dragging = false, dragDist = 0, lastX = 0, lastY = 0, suppressClick = false;
+  // little. A tap/click on a painting opens it: the camera does not move at
+  // all until the drag passes a dead zone, motion freezes while the pointer
+  // is down or hovering a painting, and the painting under the pointer at
+  // press time is the one that opens.
+  let dragging = false, dragDist = 0;
+  let startX = 0, startY = 0, lastX = 0, lastY = 0, downLink = null, suppressClick = false;
+  viewport.addEventListener('pointerover', e => {
+    hoverFreeze = !!(e.target.closest && e.target.closest('.persp-item a'));
+  });
+  viewport.addEventListener('pointerleave', () => { hoverFreeze = false; });
   viewport.addEventListener('pointerdown', e => {
     if (currentMode !== 'perspective') return;
-    dragging = true; dragDist = 0;
-    lastX = e.clientX; lastY = e.clientY;
+    dragging = true; dragActive = false; dragDist = 0;
+    startX = lastX = e.clientX; startY = lastY = e.clientY;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    downLink = el && el.closest ? el.closest('.persp-item a') : null;
+    target = cam; // freeze the camera so the painting stays under the finger
   });
   window.addEventListener('pointermove', e => {
     if (!dragging) return;
+    if (!dragActive) {
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) <= 10) return;
+      dragActive = true;
+      lastX = e.clientX; lastY = e.clientY;
+      return;
+    }
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     lastX = e.clientX; lastY = e.clientY;
     dragDist += Math.abs(dx) + Math.abs(dy);
@@ -342,17 +365,15 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   function endDrag(e) {
     if (!dragging) return;
     dragging = false;
-    if (dragDist <= 24 && e && e.type === 'pointerup' && e.button === 0 && !e.ctrlKey && !e.metaKey) {
-      const el = document.elementFromPoint(e.clientX, e.clientY);
-      const link = el && el.closest ? el.closest('.persp-item a') : null;
-      if (link) {
-        suppressClick = true;
-        setTimeout(() => { suppressClick = false; }, 350);
-        window.location.href = link.href;
-        return;
-      }
+    if (!dragActive && e && e.type === 'pointerup' && e.button === 0 && !e.ctrlKey && !e.metaKey && downLink) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 350);
+      window.location.href = downLink.href;
+      downLink = null;
+      return;
     }
-    if (dragDist > 24) {
+    downLink = null;
+    if (dragActive) {
       suppressClick = true;
       setTimeout(() => { suppressClick = false; }, 350);
     }
