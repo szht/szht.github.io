@@ -106,6 +106,9 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
   background: transparent;
 }
 .perspective-hint {
@@ -201,8 +204,8 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   function randomPos(self) {
     let best = null, bestScore = -1;
     for (let attempt = 0; attempt < 14; attempt++) {
-      const x = 3 + Math.random() * 94;
-      const y = 5 + Math.random() * 90;
+      const x = 11 + Math.random() * 78;
+      const y = 15 + Math.random() * 70;
       let score = Infinity;
       for (const other of items) {
         if (other === self || Math.abs(other.z - self.z) > 750) continue;
@@ -240,7 +243,7 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
     world.innerHTML = '';
     items.length = 0;
     const initial = shuffle(paintings).slice(0, COUNT);
-    const zones = shuffle([8, 34, 66, 92].flatMap(x => [13, 50, 87].map(y => ({ x, y }))));
+    const zones = shuffle([13, 38, 62, 87].flatMap(x => [17, 50, 83].map(y => ({ x, y }))));
     for (let i = 0; i < COUNT; i++) {
       const el = document.createElement('div');
       el.className = 'persp-item';
@@ -262,8 +265,8 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
       item.link.setAttribute('aria-label', item.painting.title);
       item.imgEl.src = item.painting.img;
       const zone = zones[i % zones.length];
-      item.x = zone.x + (Math.random() - 0.5) * 16;
-      item.y = zone.y + (Math.random() - 0.5) * 18;
+      item.x = zone.x + (Math.random() - 0.5) * 10;
+      item.y = zone.y + (Math.random() - 0.5) * 12;
       el.style.left = item.x + '%';
       el.style.top = item.y + '%';
     }
