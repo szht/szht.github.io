@@ -1,16 +1,10 @@
 {{ define "main" }}
-{{ $isPaintings := or (eq .Section "paintings") (in .RelPermalink "/paintings/") }}<div class="{{ if $isPaintings }}page2{{ else }}container{{ end }}">
+{{ $isPaintings := or (eq .Section "paintings") (in .RelPermalink "/paintings/") }}
+{{ if $isPaintings }}
+{{ partial "paintings-gallery.html" . }}
+{{ else }}
+<div class="container">
   <h1>{{ .Title }}</h1>
-  {{ if $isPaintings }}
-  <div class="gallery2">
-    {{ range .Pages.ByWeight }}
-      <a href="{{ .RelPermalink }}" class="work2">
-        {{ if .Params.image }}<div class="imgwrap"><div class="img protected-image" style="background-image:url('{{ .Params.image | absURL }}')"></div></div>{{ end }}
-        <div class="info"><h3>{{ .Title }}</h3><p>{{ .Summary }}</p></div>
-      </a>
-    {{ end }}
-  </div>
-  {{ else }}
   {{ .Content }}
   <div class="list">
     {{ range .Pages.ByDate.Reverse }}
@@ -21,6 +15,6 @@
       </a>
     {{ end }}
   </div>
-  {{ end }}
 </div>
+{{ end }}
 {{ end }}

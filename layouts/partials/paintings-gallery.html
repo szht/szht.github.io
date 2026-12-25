@@ -1,0 +1,370 @@
+{{ $lang := "fa" }}{{ if in .RelPermalink "/en/" }}{{ $lang = "en" }}{{ else if in .RelPermalink "/hy/" }}{{ $lang = "hy" }}{{ end }}
+<style>
+.view-toggle {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 1rem 0 1.5rem;
+  position: sticky;
+  top: 60px;
+  z-index: 20;
+  background: var(--bg);
+  padding: 0.4rem;
+  border-radius: 12px;
+  width: fit-content;
+  margin-inline: auto;
+  border: 1px solid var(--border);
+}
+.view-toggle button {
+  padding: 0.5rem 1.1rem;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.view-toggle button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Grid (unchanged style) */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.4rem;
+  padding: 0 1rem 3rem;
+}
+.gallery-grid .work {
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.gallery-grid .work:hover { transform: translateY(-4px); border-color: var(--accent); }
+.gallery-grid .imgwrap { aspect-ratio: 4/3; background: var(--bg-secondary); }
+.gallery-grid .img { width: 100%; height: 100%; background: center/contain no-repeat; }
+.gallery-grid .info { padding: 0.9rem 1rem; }
+.gallery-grid .info h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--text-bright); }
+.gallery-grid .info p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+
+/* Perspective (default): the page itself is locked to one viewport so that
+   wheel / touch / drag move the camera into depth instead of scrolling. */
+body.persp-lock { height: 100vh; height: 100dvh; overflow: hidden; }
+body.persp-lock main { flex: 1; min-height: 0; display: flex; }
+body.persp-lock footer { flex-shrink: 0; padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom, 0px)); }
+body.persp-lock footer .social-icons { margin-bottom: 0.25rem; }
+body.persp-lock footer p { margin: 0; }
+body.persp-lock .page2 {
+  flex: 1; min-height: 0; width: 100%;
+  display: flex; flex-direction: column;
+  padding-top: 1.1rem; padding-bottom: 0.75rem;
+}
+body.persp-lock .page2-eyebrow { margin-bottom: 0.35rem; }
+body.persp-lock .page2 h1 { font-size: clamp(1.55rem, 3.4vw, 2.3rem); margin-bottom: 0.25rem; }
+body.persp-lock .page2-lead { line-height: 1.65; }
+body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem auto 0.35rem; }
+#perspective-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.perspective-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: transparent;
+  cursor: grab;
+  perspective: 900px;
+  perspective-origin: 50% 50%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.perspective-viewport:active { cursor: grabbing; }
+.perspective-world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.persp-item {
+  position: absolute;
+  width: clamp(128px, 20vw, 238px);
+  aspect-ratio: 4 / 3;
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+}
+.persp-item a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 32px rgba(0,0,0,0.30);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.persp-item .img {
+  width: 100%;
+  height: 100%;
+  background: center/contain no-repeat;
+  background-color: var(--bg-secondary);
+}
+.perspective-hint {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0.5rem;
+  opacity: 0.75;
+}
+@media (max-width: 700px) {
+  .persp-item { width: clamp(96px, 34vw, 140px); }
+  body.persp-lock .page2 { padding-top: 0.8rem; }
+  body.persp-lock .page2-lead { display: none; }
+}
+</style>
+
+<div class="page2">
+  <span class="page2-eyebrow">{{ if eq $lang "fa" }}گالری آثار{{ else if eq $lang "en" }}Gallery{{ else }}Պատկերասրահ{{ end }}</span>
+  <h1>{{ .Title }}</h1>
+  <p class="page2-lead" style="margin-bottom:0.5rem;">{{ if eq $lang "fa" }}برای جزئیات روی هر نقاشی کلیک کنید.{{ else if eq $lang "en" }}Click any painting for details.{{ else }}Մանրամասների համար սեղմեք։{{ end }}</p>
+
+  <div class="view-toggle" role="group">
+    <button type="button" data-mode="perspective" class="active" aria-pressed="true">{{ if eq $lang "fa" }}پرسپکتیو{{ else if eq $lang "en" }}Perspective{{ else }}Հեռանկար{{ end }}</button>
+    <button type="button" data-mode="grid" aria-pressed="false">{{ if eq $lang "fa" }}جدول{{ else if eq $lang "en" }}Grid{{ else }}Ցանց{{ end }}</button>
+  </div>
+
+  <div id="perspective-view">
+    <p class="perspective-hint" id="perspective-hint">{{ if eq $lang "fa" }}اسکرول یا درگ برای رفتن به عمق — کلیدهای جهت‌نما هم کار می‌کنند{{ else if eq $lang "en" }}Scroll or drag to go deeper — arrow keys also work{{ else }}Պտտեք կամ քաշեք ավելի խորք գնալու համար{{ end }}</p>
+    <div class="perspective-viewport" id="perspective-viewport">
+      <div class="perspective-world" id="perspective-world"></div>
+    </div>
+  </div>
+
+  <div id="grid-view" class="gallery-grid" style="display:none;">
+    {{ range .Pages.ByWeight }}
+      <a href="{{ .RelPermalink }}" class="work">
+        {{ if .Params.image }}
+          <div class="imgwrap"><div class="img protected-image" style="background-image:url('{{ .Params.image | absURL }}')"></div></div>
+        {{ end }}
+        <div class="info"><h3>{{ .Title }}</h3><p>{{ .Summary }}</p></div>
+      </a>
+    {{ end }}
+  </div>
+</div>
+
+<script>
+(function(){
+  const paintings = [
+    {{ range .Pages.ByWeight }}
+      { url: {{ .RelPermalink | jsonify | safeJS }}, img: {{ .Params.image | absURL | jsonify | safeJS }}, title: {{ .Title | jsonify | safeJS }} },
+    {{ end }}
+  ].filter(p => p.img);
+
+  const toggleBtns = document.querySelectorAll('.view-toggle button');
+  const perspView = document.getElementById('perspective-view');
+  const gridView = document.getElementById('grid-view');
+  const viewport = document.getElementById('perspective-viewport');
+  const world = document.getElementById('perspective-world');
+  let currentMode = 'perspective';
+
+  /* Depth model ---------------------------------------------------------
+     A fixed set of thumbnails lives at different depths (translateZ under a
+     real CSS perspective, so nearer ones are genuinely larger and sharper).
+     Scrolling moves the camera forward; a thumbnail that passes the camera
+     is recycled to the far end with a new random position and a painting
+     that is not currently on screen. Because fewer thumbnails are shown
+     than there are paintings, and a recycled thumbnail never reuses a
+     painting another visible thumbnail is showing (nor the one it just
+     showed), no two paintings visible at the same time are ever identical.
+     Repeats only appear in deeper layers, after the earlier copy has
+     passed the camera. The depth is endless in both directions. */
+  const COUNT = Math.max(1, Math.min(paintings.length - 1, 11));
+  const SPACING = 250;              // depth between neighbouring layers
+  const RANGE = COUNT * SPACING;    // total depth of the visible field
+  const NEAR = 260;                 // recycle once a thumbnail passes this
+  const items = [];
+  let cam = 0, target = 0;          // camera depth (smoothed / requested)
+  let panX = 0, panY = 0, panTX = 0, panTY = 0;
+  let rafId = null;
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+
+  // A scattered position, kept away from thumbnails at a similar depth so
+  // near layers do not pile up on top of each other.
+  function randomPos(self) {
+    let best = null, bestScore = -1;
+    for (let attempt = 0; attempt < 14; attempt++) {
+      const x = 4 + Math.random() * 92;
+      const y = 6 + Math.random() * 88;
+      let score = Infinity;
+      for (const other of items) {
+        if (other === self || Math.abs(other.z - self.z) > 750) continue;
+        const d = Math.hypot(other.x - x, (other.y - y) * 1.4);
+        if (d < score) score = d;
+      }
+      if (score > bestScore) { bestScore = score; best = { x, y }; }
+      if (bestScore > 24) break;
+    }
+    return best;
+  }
+
+  function assignPainting(item) {
+    const inUse = new Set(items.filter(o => o !== item).map(o => o.painting.img));
+    let pool = paintings.filter(p => !inUse.has(p.img) && (!item.painting || p.img !== item.painting.img));
+    if (!pool.length) pool = paintings.filter(p => !inUse.has(p.img));
+    if (!pool.length) pool = paintings;
+    item.painting = pool[Math.floor(Math.random() * pool.length)];
+    item.link.href = item.painting.url;
+    item.link.setAttribute('aria-label', item.painting.title);
+    item.imgEl.style.backgroundImage = "url('" + item.painting.img + "')";
+  }
+
+  function recycle(item, direction) {
+    item.z += direction * RANGE;
+    assignPainting(item);
+    const pos = randomPos(item);
+    item.x = pos.x; item.y = pos.y;
+    item.rot = (Math.random() - 0.5) * 4;
+    item.el.style.left = item.x + '%';
+    item.el.style.top = item.y + '%';
+  }
+
+  function build() {
+    world.innerHTML = '';
+    items.length = 0;
+    const initial = shuffle(paintings).slice(0, COUNT);
+    const zones = shuffle([14, 38, 62, 86].flatMap(x => [18, 50, 82].map(y => ({ x, y }))));
+    for (let i = 0; i < COUNT; i++) {
+      const el = document.createElement('div');
+      el.className = 'persp-item';
+      el.innerHTML = '<a><div class="img protected-image"></div></a>';
+      world.appendChild(el);
+      const item = {
+        el: el,
+        link: el.querySelector('a'),
+        imgEl: el.querySelector('.img'),
+        painting: null,
+        z: 160 - i * SPACING,
+        x: 50, y: 50,
+        rot: (Math.random() - 0.5) * 4
+      };
+      items.push(item);
+      // First paint: the shuffled, duplicate-free starting set.
+      item.painting = initial[i];
+      item.link.href = item.painting.url;
+      item.link.setAttribute('aria-label', item.painting.title);
+      item.imgEl.style.backgroundImage = "url('" + item.painting.img + "')";
+      const zone = zones[i % zones.length];
+      item.x = zone.x + (Math.random() - 0.5) * 12;
+      item.y = zone.y + (Math.random() - 0.5) * 14;
+      el.style.left = item.x + '%';
+      el.style.top = item.y + '%';
+    }
+  }
+
+  function render() {
+    cam += (target - cam) * 0.085;
+    if (Math.abs(target - cam) < 0.05) cam = target;
+    panX += (panTX - panX) * 0.08;
+    panY += (panTY - panY) * 0.08;
+    world.style.transform = 'translate3d(' + panX + 'px,' + panY + 'px,0)';
+    for (const item of items) {
+      let rel = item.z + cam;
+      if (rel > NEAR) { recycle(item, -1); rel = item.z + cam; }
+      else if (rel < NEAR - RANGE) { recycle(item, 1); rel = item.z + cam; }
+      const depth01 = clamp01((rel - (NEAR - RANGE)) / RANGE); // 0 far, 1 near
+      let opacity = 0.28 + 0.72 * Math.pow(depth01, 1.4);
+      if (rel > 60) opacity *= clamp01(1 - (rel - 60) / 200); // fade as it passes
+      item.el.style.transform =
+        'translate(-50%,-50%) translateZ(' + rel.toFixed(1) + 'px) rotate(' + item.rot.toFixed(2) + 'deg)';
+      item.el.style.opacity = opacity.toFixed(3);
+      item.el.style.filter = 'blur(' + ((1 - depth01) * 3.2).toFixed(2) + 'px)';
+      item.el.style.zIndex = String(Math.round(rel) + 3000);
+      item.el.style.pointerEvents = rel > 175 ? 'none' : 'auto';
+      item.el.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible';
+    }
+    if (currentMode === 'perspective') rafId = requestAnimationFrame(render);
+    else rafId = null;
+  }
+  function startRender() { if (rafId === null) rafId = requestAnimationFrame(render); }
+
+  function setMode(mode) {
+    currentMode = mode;
+    toggleBtns.forEach(b => {
+      const on = b.dataset.mode === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    document.body.classList.toggle('persp-lock', mode === 'perspective');
+    perspView.style.display = mode === 'perspective' ? 'flex' : 'none';
+    gridView.style.display = mode === 'grid' ? 'grid' : 'none';
+    if (mode === 'perspective') { window.scrollTo(0, 0); startRender(); }
+  }
+  toggleBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+  // Mouse wheel / trackpad: camera into (or out of) the depth.
+  document.querySelector('main').addEventListener('wheel', e => {
+    if (currentMode !== 'perspective') return;
+    e.preventDefault();
+    const unit = e.deltaMode === 1 ? 33 : (e.deltaMode === 2 ? viewport.clientHeight : 1);
+    target += e.deltaY * unit * 1.55;
+    startRender();
+  }, { passive: false });
+
+  // Drag (mouse or touch): swipe up / drag up goes deeper, sideways pans a
+  // little. A real drag must not turn into a click on a painting.
+  let dragging = false, dragDist = 0, lastX = 0, lastY = 0, suppressClick = false;
+  viewport.addEventListener('pointerdown', e => {
+    if (currentMode !== 'perspective') return;
+    dragging = true; dragDist = 0;
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    dragDist += Math.abs(dx) + Math.abs(dy);
+    target += -dy * 2.6;
+    panTX = Math.max(-46, Math.min(46, panTX + dx * 0.35));
+    panTY = Math.max(-30, Math.min(30, panTY + dy * 0.18));
+    startRender();
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    if (dragDist > 7) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 350);
+    }
+    panTX = 0; panTY = 0;
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  viewport.addEventListener('click', e => {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+  }, true);
+  viewport.addEventListener('dragstart', e => e.preventDefault());
+
+  // Arrow keys / page keys.
+  window.addEventListener('keydown', e => {
+    if (currentMode !== 'perspective') return;
+    const step = 260;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') { target += step; startRender(); }
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') { target -= step; startRender(); }
+  });
+
+  build();
+  setMode('perspective');
+})();
+</script>

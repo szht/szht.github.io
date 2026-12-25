@@ -2,15 +2,9 @@
 {{ $isContact := or (eq .File.ContentBaseName "contact") (in .RelPermalink "/contact") }}
 {{ $isPainting := or (eq .Section "paintings") (in .RelPermalink "/paintings/") }}
 {{ if $isContact }}
-{{ $lang := .Site.Language.Lang }}
-<div class="contact3">
-  <div class="contact3-card">
-    <p>{{ if eq $lang "fa" }}برای ارتباط با من می‌توانید از ایمیل زیر استفاده کنید:{{ else if eq $lang "en" }}You can reach me at:{{ else }}Կարող եք կապվել ինձ հետ։{{ end }}</p>
-    <a class="email" href="mailto:zahrahasanit@gmail.com">zahrahasanit@gmail.com</a>
-  </div>
-</div>
+{{ partial "contact-page.html" . }}
 {{ else if $isPainting }}
-{{ $lang := .Site.Language.Lang }}
+{{ $lang := "fa" }}{{ if in .RelPermalink "/en/" }}{{ $lang = "en" }}{{ else if in .RelPermalink "/hy/" }}{{ $lang = "hy" }}{{ end }}
 <div class="page2">
   <a href="{{ "paintings/" | relLangURL }}" class="back2">{{ if eq $lang "fa" }}← بازگشت به نقاشی‌ها{{ else if eq $lang "en" }}← Back to Paintings{{ else }}← Վերադառնալ նկարներին{{ end }}</a>
   <div class="painting2">
