@@ -1,20 +1,20 @@
 ---
-title: "رزومه"
+title: "CV"
 ---
 
-<img src="/profile.jpg" alt="زهرا حسنی" style="width:200px;border-radius:12px;margin-bottom:1.5rem;">
+<img src="/profile.jpg" alt="Zahra Hasany" style="width:200px;border-radius:12px;margin-bottom:1.5rem;">
 
-## درباره من
+## About me
 
-«را» هستم. نقاشی می‌کنم.
+I am "Ra". I paint.
 
-در دانشگاه بیوتکنولوژی و طراحی گرافیک خواندم.
+I studied Biotechnology and Graphic Design at university.
 
-## تماس
+## Contact
 
-ایمیل: [zahrahasanit@gmail.com](mailto:zahrahasanit@gmail.com)
+Email: [zahrahasanit@gmail.com](mailto:zahrahasanit@gmail.com)
 
-## تحصیلات
+## Education
 
-- بیوتکنولوژی
-- طراحی گرافیک
+- Biotechnology
+- Graphic Design

@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $lang := "fa" }}{{ if hasPrefix .RelPermalink "/en/" }}{{ $lang = "en" }}{{ else if hasPrefix .RelPermalink "/hy/" }}{{ $lang = "hy" }}{{ end }}
+{{ $lang := "fa" }}{{ range slice "en" "hy" "ar" "es" "fr" "ru" }}{{ if hasPrefix $.RelPermalink (printf "/%s/" .) }}{{ $lang = . }}{{ end }}{{ end }}
 <style>
 /* No-scroll page: header + main + footer together fill exactly one viewport. */
 html, body { height: 100vh; height: 100dvh; height: 100svh; min-height: 0 !important; max-height: 100svh; margin: 0; overflow: hidden; }
@@ -123,9 +123,9 @@ footer p { margin: 0; }
 <div class="home2">
   <section class="home2-hero">
     <div>
-      <h1>{{ if eq $lang "fa" }}زهرا حسنی (را){{ else if eq $lang "en" }}Zahra Hasany (Ra){{ else }}Զահրա Հասանի (Րա){{ end }}</h1>
-      <p class="home2-role">{{ if eq $lang "fa" }}نقاش و طراح گرافیک{{ else if eq $lang "en" }}Painter and Graphic Designer{{ else }}Նկարիչ և գրաֆիկական դիզայներ{{ end }}</p>
-      <p class="home2-intro">{{ if eq $lang "fa" }}در تقاطع هنر، طراحی و علم کار می‌کنم؛ نقاشی می‌کشم، طراحی گرافیک انجام می‌دهم و پیشینه‌ام در بیوتکنولوژی است.{{ else if eq $lang "en" }}I work at the intersection of art, design, and science — I paint, I design, and my background is in biotechnology.{{ else }}Աշխատում եմ արվեստի, դիզայնի և գիտության խաչմերուկում․ նկարում եմ, զբաղվում եմ գրաֆիկական դիզայնով, իսկ կրթությունս կենսատեխնոլոգիայի ոլորտում է։{{ end }}</p>
+      <h1>{{ if eq $lang "fa" }}زهرا حسنی (را){{ else if eq $lang "en" }}Zahra Hasany (Ra){{ else if eq $lang "hy" }}Զահրա Հասանի (Րա){{ else if eq $lang "ar" }}زهراء حسني (را){{ else if eq $lang "es" }}Zahra Hasany (Ra){{ else if eq $lang "fr" }}Zahra Hasany (Ra){{ else }}Захра Хасани (Ра){{ end }}</h1>
+      <p class="home2-role">{{ if eq $lang "fa" }}نقاش و طراح گرافیک{{ else if eq $lang "en" }}Painter and Graphic Designer{{ else if eq $lang "hy" }}Նկարիչ և գրաֆիկական դիզայներ{{ else if eq $lang "ar" }}رسّامة ومصممة جرافيك{{ else if eq $lang "es" }}Pintora y diseñadora gráfica{{ else if eq $lang "fr" }}Peintre et designer graphique{{ else }}Художница и графический дизайнер{{ end }}</p>
+      <p class="home2-intro">{{ if eq $lang "fa" }}در تقاطع هنر، طراحی و علم کار می‌کنم؛ نقاشی می‌کشم، طراحی گرافیک انجام می‌دهم و پیشینه‌ام در بیوتکنولوژی است.{{ else if eq $lang "en" }}I work at the intersection of art, design, and science — I paint, I design, and my background is in biotechnology.{{ else if eq $lang "hy" }}Աշխատում եմ արվեստի, դիզայնի և գիտության խաչմերուկում․ նկարում եմ, զբաղվում եմ գրաֆիկական դիզայնով, իսկ կրթությունս կենսատեխնոլոգիայի ոլորտում է։{{ else if eq $lang "ar" }}أعمل عند تقاطع الفن والتصميم والعلم؛ أرسم اللوحات، وأمارس التصميم الجرافيكي، وخلفيتي الأكاديمية في التكنولوجيا الحيوية.{{ else if eq $lang "es" }}Trabajo en la intersección del arte, el diseño y la ciencia: pinto, diseño y mi formación es en biotecnología.{{ else if eq $lang "fr" }}Je travaille à l'intersection de l'art, du design et de la science : je peins, je conçois, et ma formation est en biotechnologie.{{ else }}Я работаю на стыке искусства, дизайна и науки: пишу картины, занимаюсь графическим дизайном, а моё образование — в области биотехнологии.{{ end }}</p>
     </div>
     <div class="home2-portrait">
       <img class="frame protected-image" src="/profile.jpg" alt="{{ .Site.Title }}">

@@ -1,20 +1,20 @@
 ---
-title: "رزومه"
+title: "Ինքնակենսագրություն"
 ---
 
-<img src="/profile.jpg" alt="زهرا حسنی" style="width:200px;border-radius:12px;margin-bottom:1.5rem;">
+<img src="/profile.jpg" alt="Զահրա Հասանի" style="width:200px;border-radius:12px;margin-bottom:1.5rem;">
 
-## درباره من
+## Իմ մասին
 
-«را» هستم. نقاشی می‌کنم.
+Ես «Րա»-ն եմ։ Նկարում եմ։
 
-در دانشگاه بیوتکنولوژی و طراحی گرافیک خواندم.
+Համալսարանում ուսանել եմ կենսատեխնոլոգիա և գրաֆիկական դիզայն։
 
-## تماس
+## Կապ
 
-ایمیل: [zahrahasanit@gmail.com](mailto:zahrahasanit@gmail.com)
+Էլ․ փոստ՝ [zahrahasanit@gmail.com](mailto:zahrahasanit@gmail.com)
 
-## تحصیلات
+## Կրթություն
 
-- بیوتکنولوژی
-- طراحی گرافیک
+- Կենսատեխնոլոգիա
+- Գրաֆիկական դիզայն

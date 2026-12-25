@@ -1,4 +1,4 @@
-{{ $lang := "fa" }}{{ if in .RelPermalink "/en/" }}{{ $lang = "en" }}{{ else if in .RelPermalink "/hy/" }}{{ $lang = "hy" }}{{ end }}
+{{ $lang := "fa" }}{{ range slice "en" "hy" "ar" "es" "fr" "ru" }}{{ if hasPrefix $.RelPermalink (printf "/%s/" .) }}{{ $lang = . }}{{ end }}{{ end }}
 <style>
 .view-toggle {
   display: flex;
@@ -130,17 +130,17 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
 </style>
 
 <div class="page2">
-  <span class="page2-eyebrow">{{ if eq $lang "fa" }}گالری آثار{{ else if eq $lang "en" }}Gallery{{ else }}Պատկերասրահ{{ end }}</span>
+  <span class="page2-eyebrow">{{ if eq $lang "fa" }}گالری آثار{{ else if eq $lang "en" }}Gallery{{ else if eq $lang "hy" }}Պատկերասրահ{{ else if eq $lang "ar" }}معرض الأعمال{{ else if eq $lang "es" }}Galería{{ else if eq $lang "fr" }}Galerie{{ else }}Галерея{{ end }}</span>
   <h1>{{ .Title }}</h1>
-  <p class="page2-lead" style="margin-bottom:0.5rem;">{{ if eq $lang "fa" }}برای جزئیات روی هر نقاشی کلیک کنید.{{ else if eq $lang "en" }}Click any painting for details.{{ else }}Մանրամասների համար սեղմեք։{{ end }}</p>
+  <p class="page2-lead" style="margin-bottom:0.5rem;">{{ if eq $lang "fa" }}برای جزئیات روی هر نقاشی کلیک کنید.{{ else if eq $lang "en" }}Click any painting for details.{{ else if eq $lang "hy" }}Մանրամասների համար սեղմեք։{{ else if eq $lang "ar" }}انقر على أي لوحة لعرض التفاصيل.{{ else if eq $lang "es" }}Haz clic en cualquier pintura para ver los detalles.{{ else if eq $lang "fr" }}Cliquez sur une peinture pour voir les détails.{{ else }}Нажмите на любую картину, чтобы увидеть подробности.{{ end }}</p>
 
   <div class="view-toggle" role="group">
-    <button type="button" data-mode="perspective" class="active" aria-pressed="true">{{ if eq $lang "fa" }}پرسپکتیو{{ else if eq $lang "en" }}Perspective{{ else }}Հեռանկար{{ end }}</button>
-    <button type="button" data-mode="grid" aria-pressed="false">{{ if eq $lang "fa" }}جدول{{ else if eq $lang "en" }}Grid{{ else }}Ցանց{{ end }}</button>
+    <button type="button" data-mode="perspective" class="active" aria-pressed="true">{{ if eq $lang "fa" }}پرسپکتیو{{ else if eq $lang "en" }}Perspective{{ else if eq $lang "hy" }}Հեռանկար{{ else if eq $lang "ar" }}المنظور{{ else if eq $lang "es" }}Perspectiva{{ else if eq $lang "fr" }}Perspective{{ else }}Перспектива{{ end }}</button>
+    <button type="button" data-mode="grid" aria-pressed="false">{{ if eq $lang "fa" }}جدول{{ else if eq $lang "en" }}Grid{{ else if eq $lang "hy" }}Ցանց{{ else if eq $lang "ar" }}الشبكة{{ else if eq $lang "es" }}Cuadrícula{{ else if eq $lang "fr" }}Grille{{ else }}Сетка{{ end }}</button>
   </div>
 
   <div id="perspective-view">
-    <p class="perspective-hint" id="perspective-hint">{{ if eq $lang "fa" }}اسکرول یا درگ در فضای خالی برای رفتن به عمق — کلیدهای جهت‌نما هم کار می‌کنند{{ else if eq $lang "en" }}Scroll or drag in the empty space to go deeper — arrow keys also work{{ else }}Պտտեք կամ քաշեք դատարկ տարածքում ավելի խորք գնալու համար{{ end }}</p>
+    <p class="perspective-hint" id="perspective-hint">{{ if eq $lang "fa" }}اسکرول یا درگ در فضای خالی برای رفتن به عمق — کلیدهای جهت‌نما هم کار می‌کنند{{ else if eq $lang "en" }}Scroll or drag in the empty space to go deeper — arrow keys also work{{ else if eq $lang "hy" }}Պտտեք կամ քաշեք դատարկ տարածքում ավելի խորք գնալու համար{{ else if eq $lang "ar" }}مرّر أو اسحب في المساحة الخالية للتعمّق أكثر — تعمل مفاتيح الأسهم أيضًا{{ else if eq $lang "es" }}Desplázate o arrastra en el espacio vacío para adentrarte — también funcionan las teclas de flecha{{ else if eq $lang "fr" }}Faites défiler ou glissez dans l'espace vide pour aller plus loin — les flèches du clavier fonctionnent aussi{{ else }}Прокручивайте или перетаскивайте в пустом пространстве, чтобы уйти в глубину, — клавиши со стрелками тоже работают{{ end }}</p>
     <div class="perspective-viewport" id="perspective-viewport">
       <div class="perspective-world" id="perspective-world"></div>
     </div>

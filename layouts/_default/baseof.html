@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{{ $lang := .Language.Lang }}{{ if or (in .RelPermalink "/en/") (eq $lang "en") }}{{ $lang = "en" }}{{ else if or (in .RelPermalink "/hy/") (eq $lang "hy") }}{{ $lang = "hy" }}{{ else }}{{ $lang = "fa" }}{{ end }}<html lang="{{ $lang }}" dir="{{ if eq $lang "fa" }}rtl{{ else }}ltr{{ end }}">
+{{ $lang := "fa" }}{{ range slice "en" "hy" "ar" "es" "fr" "ru" }}{{ if hasPrefix $.RelPermalink (printf "/%s/" .) }}{{ $lang = . }}{{ end }}{{ end }}<html lang="{{ $lang }}" dir="{{ if or (eq $lang "fa") (eq $lang "ar") }}rtl{{ else }}ltr{{ end }}">
 <head>
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FYQXEP2EYY"></script>
@@ -18,12 +18,16 @@
   <meta name="description" content="{{ if .Params.description }}{{ .Params.description }}{{ else if and .IsHome (eq $lang "en") }}Zahra Hasany (Ra) analyses new AI drug discovery research and companies, with a background in biotechnology — plus her paintings.{{ else if and .IsHome (eq $lang "hy") }}Զահրա Հասանին (Րա) վերլուծում է դեղերի հայտնաբերման մեջ արհեստական բանականության նոր հետազոտություններն ու ընկերությունները, ինչպես նաև ներկայացնում է իր նկարները։{{ else if .Summary }}{{ .Summary }}{{ else }}{{ .Site.Params.description | default .Site.Title }}{{ end }}">
   <meta name="author" content="Zahra Hasany">
   {{ if eq $lang "en" }}<meta name="keywords" content="Zahra Hasany, AI drug discovery, biotechnology, drug discovery podcast, paintings">{{ end }}
-  <meta property="og:locale" content="{{ if eq $lang "fa" }}fa_IR{{ else if eq $lang "en" }}en_US{{ else }}hy_AM{{ end }}">
+  <meta property="og:locale" content="{{ if eq $lang "fa" }}fa_IR{{ else if eq $lang "en" }}en_US{{ else if eq $lang "hy" }}hy_AM{{ else if eq $lang "ar" }}ar_AR{{ else if eq $lang "es" }}es_ES{{ else if eq $lang "fr" }}fr_FR{{ else }}ru_RU{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
-  {{ $faPath := .RelPermalink }}{{ if eq $lang "en" }}{{ $faPath = strings.TrimPrefix "/en" .RelPermalink }}{{ else if eq $lang "hy" }}{{ $faPath = strings.TrimPrefix "/hy" .RelPermalink }}{{ end }}
+  {{ $faPath := .RelPermalink }}{{ if ne $lang "fa" }}{{ $faPath = strings.TrimPrefix (printf "/%s" $lang) .RelPermalink }}{{ end }}
   <link rel="alternate" hreflang="fa" href="https://hasany.me{{ $faPath }}">
   <link rel="alternate" hreflang="en" href="https://hasany.me/en{{ $faPath }}">
   <link rel="alternate" hreflang="hy" href="https://hasany.me/hy{{ $faPath }}">
+  <link rel="alternate" hreflang="ar" href="https://hasany.me/ar{{ $faPath }}">
+  <link rel="alternate" hreflang="es" href="https://hasany.me/es{{ $faPath }}">
+  <link rel="alternate" hreflang="ru" href="https://hasany.me/ru{{ $faPath }}">
+  <link rel="alternate" hreflang="fr" href="https://hasany.me/fr{{ $faPath }}">
   <link rel="alternate" hreflang="x-default" href="https://hasany.me{{ $faPath }}">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"زهرا حسنی","alternateName":["Zahra Hasany","Zahra Hasany (Ra)","زهرا حسنی (را)","Զահրա Հասանի"],"url":"https://hasany.me/","sameAs":["https://x.com/Zahra_Hasany","https://www.instagram.com/zahrahasanyt/","https://www.youtube.com/@ZahraHasany"],"knowsAbout":["AI drug discovery","Biotechnology","Painting"]}
@@ -42,9 +46,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <style>
+    html[lang="ar"] body { font-family: "Noto Naskh Arabic", "Vazirmatn", serif; }
     html[dir] footer, html[dir] footer p { text-align: center !important; }
     footer { display: flex; flex-direction: column; align-items: center; justify-content: center; }
     footer .social-icons { display: flex; justify-content: center !important; }
@@ -86,43 +91,45 @@
 <body>
   <header>
     <nav>
-      {{ $lang := "fa" }}
-      {{ if hasPrefix .RelPermalink "/en/" }}{{ $lang = "en" }}{{ else if hasPrefix .RelPermalink "/hy/" }}{{ $lang = "hy" }}{{ end }}
+      {{ $lang := "fa" }}{{ range slice "en" "hy" "ar" "es" "fr" "ru" }}{{ if hasPrefix $.RelPermalink (printf "/%s/" .) }}{{ $lang = . }}{{ end }}{{ end }}
       {{/* Same page in each language: strip the current language prefix, then re-add the target one. */}}
       {{ $faPath := .RelPermalink }}
-      {{ if eq $lang "en" }}{{ $faPath = strings.TrimPrefix "/en" .RelPermalink }}{{ else if eq $lang "hy" }}{{ $faPath = strings.TrimPrefix "/hy" .RelPermalink }}{{ end }}
-      <a href="{{ if eq $lang "fa" }}/{{ else }}/{{ $lang }}/{{ end }}" class="logo">{{ if eq $lang "fa" }}زهرا حسنی (را){{ else if eq $lang "en" }}Zahra Hasany (Ra){{ else }}Զահրա Հասանի (Րա){{ end }}</a>
+      {{ if ne $lang "fa" }}{{ $faPath = strings.TrimPrefix (printf "/%s" $lang) .RelPermalink }}{{ end }}
+      <a href="{{ if eq $lang "fa" }}/{{ else }}/{{ $lang }}/{{ end }}" class="logo">{{ if eq $lang "fa" }}زهرا حسنی (را){{ else if eq $lang "en" }}Zahra Hasany (Ra){{ else if eq $lang "hy" }}Զահրա Հասանի (Րա){{ else if eq $lang "ar" }}زهراء حسني (را){{ else if eq $lang "es" }}Zahra Hasany (Ra){{ else if eq $lang "fr" }}Zahra Hasany (Ra){{ else }}Захра Хасани (Ра){{ end }}</a>
       <ul>
-        {{ if eq $lang "fa" }}
-          <li><a href="/">خانه</a></li>
-          <li><a href="/paintings/">نقاشی‌ها</a></li>
-          <li><a href="/contact/">تماس</a></li>
-        {{ else if eq $lang "en" }}
-          <li><a href="/en/">Home</a></li>
-          <li><a href="/en/paintings/">Paintings</a></li>
-          <li><a href="/en/contact/">Contact</a></li>
-        {{ else }}
-          <li><a href="/hy/">Տուն</a></li>
-          <li><a href="/hy/paintings/">Նկարներ</a></li>
-          <li><a href="/hy/contact/">Կապ</a></li>
-        {{ end }}
+        {{ $prefix := "" }}{{ if ne $lang "fa" }}{{ $prefix = printf "/%s" $lang }}{{ end }}
+        <li><a href="{{ $prefix }}/">{{ if eq $lang "fa" }}خانه{{ else if eq $lang "en" }}Home{{ else if eq $lang "hy" }}Տուն{{ else if eq $lang "ar" }}الرئيسية{{ else if eq $lang "es" }}Inicio{{ else if eq $lang "fr" }}Accueil{{ else }}Главная{{ end }}</a></li>
+        <li><a href="{{ $prefix }}/paintings/">{{ if eq $lang "fa" }}نقاشی‌ها{{ else if eq $lang "en" }}Paintings{{ else if eq $lang "hy" }}Նկարներ{{ else if eq $lang "ar" }}اللوحات{{ else if eq $lang "es" }}Pinturas{{ else if eq $lang "fr" }}Peintures{{ else }}Картины{{ end }}</a></li>
+        <li><a href="{{ $prefix }}/contact/">{{ if eq $lang "fa" }}تماس{{ else if eq $lang "en" }}Contact{{ else if eq $lang "hy" }}Կապ{{ else if eq $lang "ar" }}التواصل{{ else if eq $lang "es" }}Contacto{{ else if eq $lang "fr" }}Contact{{ else }}Контакты{{ end }}</a></li>
       </ul>
       <div class="controls">
-        <button id="theme-toggle" aria-label="{{ if eq $lang "fa" }}تغییر رنگ صفحه{{ else if eq $lang "en" }}Change page colour{{ else }}Փոխել էջի գույնը{{ end }}" title="{{ if eq $lang "fa" }}تغییر رنگ صفحه{{ else if eq $lang "en" }}Change page colour{{ else }}Փոխել էջի գույնը{{ end }}"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg></button>
+        <button id="theme-toggle" aria-label="{{ if eq $lang "fa" }}تغییر رنگ صفحه{{ else if eq $lang "en" }}Change page colour{{ else if eq $lang "hy" }}Փոխել էջի գույնը{{ else if eq $lang "ar" }}تغيير لون الصفحة{{ else if eq $lang "es" }}Cambiar el color de la página{{ else if eq $lang "fr" }}Changer la couleur de la page{{ else }}Изменить цвет страницы{{ end }}" title="{{ if eq $lang "fa" }}تغییر رنگ صفحه{{ else if eq $lang "en" }}Change page colour{{ else if eq $lang "hy" }}Փոխել էջի գույնը{{ else if eq $lang "ar" }}تغيير لون الصفحة{{ else if eq $lang "es" }}Cambiar el color de la página{{ else if eq $lang "fr" }}Changer la couleur de la page{{ else }}Изменить цвет страницы{{ end }}"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/></svg></button>
         <div class="lang-dropdown">
           <button class="lang-btn" aria-label="Language">
             {{ if eq $lang "fa" }}
               <img src="https://flagcdn.com/w40/ir.png" alt="فارسی" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
             {{ else if eq $lang "en" }}
               <img src="https://flagcdn.com/w40/gb.png" alt="English" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
-            {{ else }}
+            {{ else if eq $lang "hy" }}
               <img src="https://flagcdn.com/w40/am.png" alt="Հայերեն" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
+            {{ else if eq $lang "ar" }}
+              <img src="https://flagcdn.com/w40/sa.png" alt="العربية" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
+            {{ else if eq $lang "es" }}
+              <img src="https://flagcdn.com/w40/es.png" alt="Español" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
+            {{ else if eq $lang "fr" }}
+              <img src="https://flagcdn.com/w40/fr.png" alt="Français" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
+            {{ else }}
+              <img src="https://flagcdn.com/w40/ru.png" alt="Русский" width="22" height="16" style="border-radius:2px;display:block;margin:0 auto">
             {{ end }}
           </button>
           <div class="lang-menu">
             <a href="{{ $faPath }}"><img src="https://flagcdn.com/w40/ir.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> فارسی</a>
             <a href="/en{{ $faPath }}"><img src="https://flagcdn.com/w40/gb.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> English</a>
             <a href="/hy{{ $faPath }}"><img src="https://flagcdn.com/w40/am.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Հայերեն</a>
+            <a href="/ar{{ $faPath }}"><img src="https://flagcdn.com/w40/sa.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> العربية</a>
+            <a href="/es{{ $faPath }}"><img src="https://flagcdn.com/w40/es.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Español</a>
+            <a href="/fr{{ $faPath }}"><img src="https://flagcdn.com/w40/fr.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Français</a>
+            <a href="/ru{{ $faPath }}"><img src="https://flagcdn.com/w40/ru.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Русский</a>
           </div>
         </div>
       </div>
