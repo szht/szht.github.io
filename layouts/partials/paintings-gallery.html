@@ -204,8 +204,8 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
   function randomPos(self) {
     let best = null, bestScore = -1;
     for (let attempt = 0; attempt < 14; attempt++) {
-      const x = 11 + Math.random() * 78;
-      const y = 15 + Math.random() * 70;
+      const x = 14 + Math.random() * 72;
+      const y = 24 + Math.random() * 52;
       let score = Infinity;
       for (const other of items) {
         if (other === self || Math.abs(other.z - self.z) > 750) continue;
@@ -243,7 +243,7 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
     world.innerHTML = '';
     items.length = 0;
     const initial = shuffle(paintings).slice(0, COUNT);
-    const zones = shuffle([13, 38, 62, 87].flatMap(x => [17, 50, 83].map(y => ({ x, y }))));
+    const zones = shuffle([15, 38, 62, 85].flatMap(x => [25, 50, 75].map(y => ({ x, y }))));
     for (let i = 0; i < COUNT; i++) {
       const el = document.createElement('div');
       el.className = 'persp-item';
@@ -265,8 +265,8 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
       item.link.setAttribute('aria-label', item.painting.title);
       item.imgEl.src = item.painting.img;
       const zone = zones[i % zones.length];
-      item.x = zone.x + (Math.random() - 0.5) * 10;
-      item.y = zone.y + (Math.random() - 0.5) * 12;
+      item.x = zone.x + (Math.random() - 0.5) * 8;
+      item.y = zone.y + (Math.random() - 0.5) * 10;
       el.style.left = item.x + '%';
       el.style.top = item.y + '%';
     }
@@ -339,9 +339,19 @@ body.persp-lock .view-toggle { position: relative; top: auto; margin: 0.55rem au
     panTY = Math.max(-30, Math.min(30, panTY + dy * 0.18));
     startRender();
   });
-  function endDrag() {
+  function endDrag(e) {
     if (!dragging) return;
     dragging = false;
+    if (dragDist <= 16 && e && e.type === 'pointerup' && e.button === 0 && !e.ctrlKey && !e.metaKey) {
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const link = el && el.closest ? el.closest('.persp-item a') : null;
+      if (link) {
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 350);
+        window.location.href = link.href;
+        return;
+      }
+    }
     if (dragDist > 16) {
       suppressClick = true;
       setTimeout(() => { suppressClick = false; }, 350);
