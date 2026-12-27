@@ -154,18 +154,18 @@ html[dir] body .perspective-hint, html[dir] body .page2 .page2-lead, html[dir] b
   <p class="page2-lead" style="margin-bottom:0.5rem;">{{ if eq $lang "fa" }}برای جزئیات روی هر نقاشی کلیک کنید.{{ else if eq $lang "en" }}Click any painting for details.{{ else if eq $lang "hy" }}Մանրամասների համար սեղմեք։{{ else if eq $lang "ar" }}انقر على أي لوحة لعرض التفاصيل.{{ else if eq $lang "es" }}Haz clic en cualquier pintura para ver los detalles.{{ else if eq $lang "fr" }}Cliquez sur une peinture pour voir les détails.{{ else if eq $lang "pt" }}Clique em qualquer pintura para ver os detalhes.{{ else }}Нажмите на любую картину, чтобы увидеть подробности.{{ end }}</p>
 
   <div class="view-toggle" role="group">
-    <button type="button" data-mode="perspective" class="active" aria-pressed="true">{{ if eq $lang "fa" }}پرسپکتیو{{ else if eq $lang "en" }}Perspective{{ else if eq $lang "hy" }}Հեռանկար{{ else if eq $lang "ar" }}المنظور{{ else if eq $lang "es" }}Perspectiva{{ else if eq $lang "fr" }}Perspective{{ else if eq $lang "pt" }}Perspectiva{{ else }}Перспектива{{ end }}</button>
-    <button type="button" data-mode="grid" aria-pressed="false">{{ if eq $lang "fa" }}جدول{{ else if eq $lang "en" }}Grid{{ else if eq $lang "hy" }}Ցանց{{ else if eq $lang "ar" }}الشبكة{{ else if eq $lang "es" }}Cuadrícula{{ else if eq $lang "fr" }}Grille{{ else if eq $lang "pt" }}Grade{{ else }}Сетка{{ end }}</button>
+    <button type="button" data-mode="grid" class="active" aria-pressed="true">{{ if eq $lang "fa" }}جدول{{ else if eq $lang "en" }}Grid{{ else if eq $lang "hy" }}Ցանց{{ else if eq $lang "ar" }}الشبكة{{ else if eq $lang "es" }}Cuadrícula{{ else if eq $lang "fr" }}Grille{{ else if eq $lang "pt" }}Grade{{ else }}Сетка{{ end }}</button>
+    <button type="button" data-mode="perspective" aria-pressed="false">{{ if eq $lang "fa" }}پرسپکتیو{{ else if eq $lang "en" }}Perspective{{ else if eq $lang "hy" }}Հեռանկար{{ else if eq $lang "ar" }}المنظور{{ else if eq $lang "es" }}Perspectiva{{ else if eq $lang "fr" }}Perspective{{ else if eq $lang "pt" }}Perspectiva{{ else }}Перспектива{{ end }}</button>
   </div>
 
-  <div id="perspective-view">
+  <div id="perspective-view" style="display:none;">
     <p class="perspective-hint" id="perspective-hint">{{ if eq $lang "fa" }}اسکرول یا درگ در فضای خالی برای رفتن به عمق — کلیدهای جهت‌نما هم کار می‌کنند{{ else if eq $lang "en" }}Scroll or drag in the empty space to go deeper — arrow keys also work{{ else if eq $lang "hy" }}Պտտեք կամ քաշեք դատարկ տարածքում ավելի խորք գնալու համար{{ else if eq $lang "ar" }}مرّر أو اسحب في المساحة الخالية للتعمّق أكثر — تعمل مفاتيح الأسهم أيضًا{{ else if eq $lang "es" }}Desplázate o arrastra en el espacio vacío para adentrarte — también funcionan las teclas de flecha{{ else if eq $lang "fr" }}Faites défiler ou glissez dans l'espace vide pour aller plus loin — les flèches du clavier fonctionnent aussi{{ else if eq $lang "pt" }}Role ou arraste no espaço vazio para ir mais fundo — as teclas de seta também funcionam{{ else }}Прокручивайте или перетаскивайте в пустом пространстве, чтобы уйти в глубину, — клавиши со стрелками тоже работают{{ end }}</p>
     <div class="perspective-viewport" id="perspective-viewport">
       <div class="perspective-world" id="perspective-world"></div>
     </div>
   </div>
 
-  <div id="grid-view" class="gallery-grid" style="display:none;">
+  <div id="grid-view" class="gallery-grid">
     {{ range .Pages.ByWeight }}
       <a href="{{ .RelPermalink }}" class="work">
         {{ if .Params.image }}
@@ -190,7 +190,7 @@ html[dir] body .perspective-hint, html[dir] body .page2 .page2-lead, html[dir] b
   const gridView = document.getElementById('grid-view');
   const viewport = document.getElementById('perspective-viewport');
   const world = document.getElementById('perspective-world');
-  let currentMode = 'perspective';
+  let currentMode = 'grid';
 
   /* Depth model ---------------------------------------------------------
      A fixed set of thumbnails lives at different depths (translateZ under a
@@ -430,6 +430,6 @@ html[dir] body .perspective-hint, html[dir] body .page2 .page2-lead, html[dir] b
 
   build();
   paintings.forEach(p => { const im = new Image(); im.src = p.img; });
-  setMode('perspective');
+  setMode('grid');
 })();
 </script>
