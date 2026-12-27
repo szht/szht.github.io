@@ -62,6 +62,8 @@
     .lang-dropdown.open .lang-menu,
     .lang-dropdown:focus-within .lang-menu { display: block; }
     .lang-menu { margin-top: 0; }
+    .lang-menu a { font-weight: 400 !important; }
+    .lang-menu a.current { font-weight: 700 !important; color: var(--text-bright); }
     .lang-menu::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
     nav ul a.active { color: var(--text-bright) !important; font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
     .lang-btn { display: inline-flex; align-items: center; justify-content: center; position: relative; min-width: 68px; padding-inline: 22px; box-sizing: border-box; }
@@ -133,14 +135,14 @@
             {{ end }}<span class="chev" aria-hidden="true">▾</span>
           </button>
           <div class="lang-menu">
-            <a href="{{ $faPath }}"><img src="https://flagcdn.com/w40/ir.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> فارسی</a>
-            <a href="/en{{ $faPath }}"><img src="https://flagcdn.com/w40/gb.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> English</a>
-            <a href="/hy{{ $faPath }}"><img src="https://flagcdn.com/w40/am.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Հայերեն</a>
-            <a href="/ar{{ $faPath }}"><img src="https://flagcdn.com/w40/sa.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> العربية</a>
-            <a href="/es{{ $faPath }}"><img src="https://flagcdn.com/w40/es.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Español</a>
-            <a href="/fr{{ $faPath }}"><img src="https://flagcdn.com/w40/fr.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Français</a>
-            <a href="/pt{{ $faPath }}"><img src="https://flagcdn.com/w40/pt.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Português</a>
-            <a href="/ru{{ $faPath }}"><img src="https://flagcdn.com/w40/ru.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Русский</a>
+            <a href="{{ $faPath }}"{{ if eq $lang "fa" }} class="current" aria-current="true"{{ end }}><img src="https://flagcdn.com/w40/ir.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> فارسی</a>
+            <a href="/en{{ $faPath }}"{{ if eq $lang "en" }} class="current" aria-current="true"{{ end }}><img src="https://flagcdn.com/w40/gb.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> English</a>
+            <a href="/hy{{ $faPath }}"{{ if eq $lang "hy" }} class="current" aria-current="true"{{ end }}><img src="https://flagcdn.com/w40/am.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Հայերեն</a>
+            <a href="/ar{{ $faPath }}"{{ if eq $lang "ar" }} class="current" aria-current="true"{{ end }}><img src="https://flagcdn.com/w40/sa.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> العربية</a>
+            <a href="/es{{ $faPath }}"{{ if eq $lang "es" }} class="current" aria-current="true"{{ end }}><img src="https://flagcdn.com/w40/es.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Español</a>
+            <a href="/fr{{ $faPath }}"{{ if eq $lang "fr" }} class="current" aria-current="true"{{ end }}><img src="https://flagcdn.com/w40/fr.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Français</a>
+            <a href="/pt{{ $faPath }}"{{ if eq $lang "pt" }} class="current" aria-current="true"{{ end }}><img src="https://flagcdn.com/w40/pt.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Português</a>
+            <a href="/ru{{ $faPath }}"{{ if eq $lang "ru" }} class="current" aria-current="true"{{ end }}><img src="https://flagcdn.com/w40/ru.png" alt="" width="20" height="14" style="border-radius:2px;vertical-align:middle;margin-inline-end:8px"> Русский</a>
           </div>
         </div>
       </div>
