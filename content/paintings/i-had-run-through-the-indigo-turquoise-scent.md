@@ -7,4 +7,5 @@ summary: "رنگ روغن روی بوم فشرده — ۳۰ × ۴۰ سانتی�
 medium: "رنگ روغن روی بوم فشرده"
 size: "30 × 40 cm"
 year: "1405 / 2026"
+description: "عنوان از [هانیه گرجی](https://www.instagram.com/ninoochkaa)"
 ---
